@@ -2,11 +2,10 @@
 
 ## En Progreso
 
-- [ ] OLW-004 — Build the isolated Hermes distribution, doctor, install, update and rollback.
+- [ ] OLW-005 — Implement the generic domain and Legal Control Plane.
 
 ## Pendientes
 
-- [ ] OLW-005 — Implement the generic domain and Legal Control Plane.
 - [ ] OLW-006 — Implement local storage, artifacts, ledger and migration.
 - [ ] OLW-007 — Author 11 roles, 39 skills and eight workflows clean-room.
 - [ ] OLW-008 — Implement packs, trust pipeline and onboarding.
@@ -19,7 +18,7 @@
 - [ ] OLW-015 — Clear license, CI matrix and release candidate.
 - [ ] OLW-016 — Run clean-install, replay and rollback canary.
 
-## Parking Lot (Do Not Implement During OLW-003)
+## Parking Lot (Do Not Implement During the Active Story)
 
 - [ ] Select the final public product name and visual identity.
 - [ ] Select the effective permissive license after chain-of-title review.
@@ -27,6 +26,7 @@
 
 ## Hecho
 
+- [x] OLW-004 — Built and verified the native Hermes distribution, isolated cross-platform launcher, integrity doctor, idempotent install/update, backup, rollback and symlink defenses.
 - [x] OLW-003 — Created the independent clean-room repository with governance, synthetic fixtures, publication scanning, tests and multiplatform CI.
 - [x] OLW-001 — Define the deep architecture and staged implementation program.
 - [x] OLW-002 — Complete the private clean-room ledger and neutral capability specification.

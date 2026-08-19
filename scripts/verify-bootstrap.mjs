@@ -10,6 +10,8 @@ const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const requiredFiles = [
   ".github/workflows/ci.yml",
   ".gitignore",
+  ".env.template",
+  ".hermes.md",
   "AGENTS.md",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
@@ -19,8 +21,10 @@ const requiredFiles = [
   "NOTICE",
   "README.md",
   "SECURITY.md",
+  "SOUL.md",
   "TODOS.md",
   "docs/decisions/ADR-0001-clean-room.md",
+  "docs/decisions/ADR-0002-profile-state-ownership.md",
   "docs/spec/CAPABILITY-SPEC.json",
   "fixtures/synthetic/client.json",
   "fixtures/synthetic/firm.json",
@@ -29,6 +33,12 @@ const requiredFiles = [
   "packs/synthetic-example/manifest.json",
   "policies/publication-denylist.json",
   "provenance/BUILD-ORIGIN.md",
+  "runtime/profile/distribution-files.json",
+  "runtime/profile/state-ownership.json",
+  "scripts/olw-hermes",
+  "scripts/olw-hermes.cmd",
+  "scripts/olw-launch.mjs",
+  "scripts/olw-profile.mjs",
   "scripts/scan-publication.mjs"
 ];
 

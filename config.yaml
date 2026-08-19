@@ -1,0 +1,102 @@
+_config_version: 34
+
+model:
+  provider: auto
+  default: ""
+  aliases: {}
+
+agent:
+  max_turns: 40
+  tool_use_enforcement: true
+  verify_on_stop: true
+
+terminal:
+  backend: local
+  cwd: "."
+  home_mode: profile
+  timeout: 300
+  env_passthrough:
+    - OLW_FIRM_ID
+    - OLW_WORKSPACE_ROOT
+
+browser:
+  backend: browser-use
+  engine: chrome
+  headed: true
+  inactivity_timeout: 300
+  record_sessions: false
+  allow_private_urls: false
+  restrict_evaluate: true
+  allow_unsafe_evaluate: false
+  dialog_policy: must_respond
+  dialog_timeout_s: 300
+
+computer_use:
+  cua_telemetry: false
+  max_image_dimension: 1456
+
+security:
+  redact_secrets: true
+  tirith_enabled: true
+  tirith_fail_open: false
+
+approvals:
+  mode: smart
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+
+checkpoints:
+  enabled: true
+
+goals:
+  max_turns: 12
+
+delegation:
+  max_iterations: 8
+  max_concurrent_children: 2
+  max_spawn_depth: 1
+  orchestrator_enabled: false
+  inherit_mcp_toolsets: false
+
+kanban:
+  dispatch_in_gateway: false
+  auto_decompose: false
+  review_dispatch: false
+  failure_limit: 2
+
+cron:
+  enabled: false
+
+hooks: {}
+hooks_auto_accept: false
+
+plugins:
+  enabled: []
+  disabled: []
+
+mcp_servers: {}
+
+platform_toolsets:
+  cli:
+    - clarify
+    - file
+    - terminal
+    - code_execution
+    - skills
+    - memory
+    - session_search
+    - todo
+    - web
+    - browser
+    - computer_use
+    - vision
+    - delegation
+    - kanban
+
+display:
+  compact: false
+  show_reasoning: true
+  streaming: true
+  busy_input_mode: interrupt

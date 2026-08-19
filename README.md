@@ -4,7 +4,7 @@ Open Legal Workbench is a clean-room, supervised legal-operations distribution d
 
 ## Current status
 
-This repository has completed its private bootstrap, but it is not a public release and is not ready for legal production. The effective open-source license, installable Hermes distribution, legal workflows, connectors and release artifacts will be added only after their dedicated verification gates.
+This repository contains a verified development Hermes distribution, but it is not a public release and is not ready for live legal work. The effective open-source license, legal workflows, connectors and release artifacts will be added only after their dedicated verification gates.
 
 The bootstrap currently provides:
 
@@ -12,7 +12,30 @@ The bootstrap currently provides:
 - a neutral capability specification;
 - governance and contribution policies;
 - synthetic fixtures containing no real client or matter data;
-- a publication scanner, deterministic bootstrap verifier and CI workflow.
+- a publication scanner, deterministic bootstrap verifier and CI workflow;
+- a neutral `distribution.yaml`, isolated launcher and lifecycle manager;
+- verified install, integrity diagnosis, idempotent update, backup and rollback.
+
+## Development installation
+
+Choose a new empty root for one firm. Do not point this command at an existing Hermes home.
+
+```bash
+node scripts/olw-profile.mjs install --root <isolated-root>
+node scripts/olw-profile.mjs doctor --root <isolated-root>
+<isolated-root>/profiles/open-legal-workbench/scripts/olw-hermes
+```
+
+On Windows use `scripts\\olw-hermes.cmd`; both platform wrappers use the same cross-platform Node launcher.
+
+Update and rollback are explicit and preserve user-owned state:
+
+```bash
+node scripts/olw-profile.mjs update --root <isolated-root> --source <repository>
+node scripts/olw-profile.mjs rollback --root <isolated-root> --backup <backup-id>
+```
+
+Hermes 0.20.0 also recognizes the repository as a native profile distribution. The dedicated lifecycle manager remains the required development path because it enforces the stronger one-firm/one-home boundary and produces integrity receipts.
 
 ## Safety boundary
 

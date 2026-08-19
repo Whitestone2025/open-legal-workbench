@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "open-legal-workbench",
+  "distributionOwnedManifest": "runtime/profile/distribution-files.json",
+  "userOwnedDirectories": [
+    "home",
+    "local",
+    "workspace",
+    "memories",
+    "sessions",
+    "logs",
+    "credentials",
+    "browser",
+    "packs/private",
+    "templates/private"
+  ],
+  "userOwnedFiles": [
+    ".env",
+    "auth.json"
+  ],
+  "forbiddenAtIsolatedRoot": [
+    "auth.json"
+  ],
+  "rules": {
+    "distributionMayOverwriteOnlyManifestPaths": true,
+    "userStateSurvivesInstallUpdateRollback": true,
+    "otherProfilesAreOutOfScope": true,
+    "globalHermesFallbackForbidden": true,
+    "symlinksForbidden": true
+  }
+}

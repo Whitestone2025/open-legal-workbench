@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "open-legal-workbench",
+  "paths": [
+    ".env.template",
+    ".hermes.md",
+    "SOUL.md",
+    "config.yaml",
+    "contracts",
+    "distribution.yaml",
+    "fixtures/synthetic",
+    "integrations",
+    "mcp.json",
+    "packs/synthetic-example",
+    "policies",
+    "profile.yaml",
+    "roles",
+    "runtime",
+    "schemas",
+    "scripts/olw-hermes",
+    "scripts/olw-hermes.cmd",
+    "scripts/olw-launch.mjs",
+    "scripts/olw-profile.mjs",
+    "skills",
+    "workflows"
+  ]
+}

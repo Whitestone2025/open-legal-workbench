@@ -1,0 +1,36 @@
+name: open-legal-workbench
+version: 0.1.0-dev
+description: "Supervised legal operations workbench for an isolated Hermes profile."
+hermes_requires: ">=0.20.0"
+author: "Open Legal Workbench contributors"
+license: "LicenseRef-Pending"
+env_requires:
+  - name: OLW_FIRM_ID
+    description: "Stable identifier selected by the installing firm."
+    required: false
+  - name: OLW_WORKSPACE_ROOT
+    description: "Firm-owned workspace path inside the isolated profile."
+    required: false
+    default: "workspace"
+distribution_owned:
+  - distribution.yaml
+  - SOUL.md
+  - .hermes.md
+  - config.yaml
+  - profile.yaml
+  - mcp.json
+  - .env.template
+  - contracts
+  - schemas
+  - policies
+  - roles
+  - skills
+  - workflows
+  - runtime
+  - integrations
+  - packs/synthetic-example
+  - fixtures/synthetic
+  - scripts/olw-profile.mjs
+  - scripts/olw-launch.mjs
+  - scripts/olw-hermes
+  - scripts/olw-hermes.cmd

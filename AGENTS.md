@@ -6,7 +6,7 @@ This repository builds a clean-room, installable and isolated Hermes distributio
 
 ## Current phase
 
-- Status: private clean-room construction.
+- Status: private clean-room construction; isolated Hermes distribution lifecycle implemented.
 - Release: prohibited until the license and release gate is complete.
 - Runtime: Node.js 22+ using ESM and the standard library unless a dependency is explicitly approved.
 - Repository: independent Git root; never nest or link it to a private predecessor.
@@ -77,12 +77,14 @@ No private predecessor file, product identity, client data, credential, account 
 npm test
 npm run scan
 npm run verify
+node scripts/olw-profile.mjs install --root <temporary-isolated-root>
+node scripts/olw-profile.mjs doctor --root <temporary-isolated-root>
 git diff --check
 ```
 
 ## Known boundaries
 
 - No effective open-source license exists yet.
-- The installable Hermes distribution is intentionally absent until its dedicated story.
+- The development Hermes distribution is installable and lifecycle-tested, but it is not a release candidate.
 - Google Workspace and other connectors are optional and disabled until explicitly configured.
 - Synthetic fixtures are demonstrations, not legal authority or production templates.
