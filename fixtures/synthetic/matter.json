@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "firm_id": "frm_demo001",
+  "client_id": "cli_demo001",
+  "matter_id": "mat_demo001",
+  "title": "Sample Services Matter",
+  "status": "prospect",
+  "jurisdiction": "XX-DEMO",
+  "facts": [],
+  "warning": "Synthetic fixture only; not legal authority or a production matter."
+}

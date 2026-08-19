@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "pack_id": "pack_demo001",
+  "pack_type": "product",
+  "name": "Synthetic Document Pack",
+  "version": "0.0.1",
+  "status": "fixture_only",
+  "jurisdiction": "XX-DEMO",
+  "contains_legal_authority": false,
+  "contains_production_templates": false,
+  "provenance": "independently-authored-synthetic-fixture",
+  "activation": "blocked"
+}

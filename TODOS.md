@@ -1,0 +1,32 @@
+# TODOS — Open Legal Workbench
+
+## En Progreso
+
+- [ ] OLW-004 — Build the isolated Hermes distribution, doctor, install, update and rollback.
+
+## Pendientes
+
+- [ ] OLW-005 — Implement the generic domain and Legal Control Plane.
+- [ ] OLW-006 — Implement local storage, artifacts, ledger and migration.
+- [ ] OLW-007 — Author 11 roles, 39 skills and eight workflows clean-room.
+- [ ] OLW-008 — Implement packs, trust pipeline and onboarding.
+- [ ] OLW-009 — Implement a neutral portable document factory.
+- [ ] OLW-010 — Implement Hermes Desktop and internal Browser experience.
+- [ ] OLW-011 — Implement optional governed Google Workspace integration.
+- [ ] OLW-012 — Implement complete supervised firm operation.
+- [ ] OLW-013 — Complete security and supply-chain controls.
+- [ ] OLW-014 — Publish a synthetic case and complete documentation.
+- [ ] OLW-015 — Clear license, CI matrix and release candidate.
+- [ ] OLW-016 — Run clean-install, replay and rollback canary.
+
+## Parking Lot (Do Not Implement During OLW-003)
+
+- [ ] Select the final public product name and visual identity.
+- [ ] Select the effective permissive license after chain-of-title review.
+- [ ] Evaluate additional storage and connector adapters after the local baseline.
+
+## Hecho
+
+- [x] OLW-003 — Created the independent clean-room repository with governance, synthetic fixtures, publication scanning, tests and multiplatform CI.
+- [x] OLW-001 — Define the deep architecture and staged implementation program.
+- [x] OLW-002 — Complete the private clean-room ledger and neutral capability specification.

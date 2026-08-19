@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { resolve } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { scanTree } from "../scripts/scan-publication.mjs";
+
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+test("repository passes its publication scanner", async () => {
+  const report = await scanTree(root);
+  assert.equal(report.ok, true, JSON.stringify(report.findings, null, 2));
+  assert.equal(report.findings.length, 0);
+});
+
+test("scanner rejects sensitive classes without returning matched values", async () => {
+  const temp = await mkdtemp(resolve(tmpdir(), "olw-scan-"));
+  try {
+    await mkdir(resolve(temp, "sample"));
+    const privateToken = ["We", "Law"].join("");
+    const privateCase = ["HW", "REAL", "-007"].join("");
+    const unsafePath = ["/", "Users", "/", "sample", "/private"].join("");
+    const secret = ["api", "_key", "=\"", "1234567890", "\""].join("");
+    const raw = [privateToken, privateCase, unsafePath, secret].join("\n");
+    await writeFile(resolve(temp, "sample", "unsafe.txt"), raw);
+    const report = await scanTree(temp);
+    assert.equal(report.ok, false);
+    const categories = new Set(report.findings.map((item) => item.category));
+    assert.ok(categories.has("private_brand_identity"));
+    assert.ok(categories.has("private_program_id"));
+    assert.ok(categories.has("absolute_user_path"));
+    assert.ok(categories.has("possible_secret"));
+    assert.equal(JSON.stringify(report).includes(raw), false);
+    for (const fragment of raw.split("\n")) {
+      assert.equal(JSON.stringify(report).includes(fragment), false);
+    }
+  } finally {
+    await rm(temp, { recursive: true });
+  }
+});

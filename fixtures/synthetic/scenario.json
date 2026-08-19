@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "scenario_id": "scn_demo001",
+  "firm_id": "frm_demo001",
+  "client_id": "cli_demo001",
+  "matter_id": "mat_demo001",
+  "requested_outcome": "Prepare a synthetic document plan without external effects.",
+  "expected_state": "awaiting_professional_review"
+}

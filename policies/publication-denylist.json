@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "policyId": "public-repository-publication-scan",
+  "description": "Detect prohibited identity, secrets, real operational state and non-source assets without storing sensitive match text.",
+  "excludedDirectories": [".git", "node_modules", "coverage", "dist", "tmp"],
+  "binaryExtensions": [".doc", ".docx", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".xlsx", ".xls", ".pptx", ".ppt", ".pyc", ".zip", ".tar", ".gz", ".db", ".sqlite"],
+  "fingerprints": [
+    {"mode": "normalized_token", "sha256": "be8f1869fc42bffb665554bc7705eaf6d6f6ace1799f79056473d7113609c437", "category": "private_brand_identity"},
+    {"mode": "normalized_token", "sha256": "da454b02b4700b1f5dc5f9de972a531934ccb666cd00ed832fe6a36ece8b9ec3", "category": "private_brand_identity"},
+    {"mode": "email_domain", "sha256": "46dfe3c4b6f3956fdf083b6fd881b7fefdd2db8e777231519e920e694a1b19fc", "category": "private_account_identity"},
+    {"mode": "exact_email", "sha256": "e867fc076cb6189e9331d76a808b6d486965132f0a33f9ee041904a5287a156e", "category": "private_account_identity"},
+    {"mode": "path_segment", "sha256": "3b7de1e581541995738c59220e916e137e6399e6f95b6c37f0b276d31e126faf", "category": "personal_path"}
+  ],
+  "rules": {
+    "rejectSymlinks": true,
+    "rejectBinaryAssets": true,
+    "rejectSecrets": true,
+    "rejectAbsoluteUserPaths": true,
+    "rejectExternalResourceIds": true,
+    "rejectPrivateProgramIds": true,
+    "allowLicenseNamesIn": ["NOTICE", "LICENSE-PENDING.md", "docs/compliance"]
+  }
+}

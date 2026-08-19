@@ -1,0 +1,16 @@
+{
+  "name": "open-legal-workbench",
+  "version": "0.0.0-private-bootstrap",
+  "private": true,
+  "description": "Clean-room bootstrap for a supervised legal operations distribution for Hermes.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "scan": "node scripts/scan-publication.mjs .",
+    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs ."
+  }
+}

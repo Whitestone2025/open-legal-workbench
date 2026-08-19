@@ -1,0 +1,13 @@
+Open Legal Workbench
+Copyright 2026 Open Legal Workbench contributors.
+
+This private bootstrap contains newly authored project material. It does not vendor third-party runtime or connector source code.
+
+Planned external integrations are tracked for later compatibility review:
+
+- Hermes Agent by Nous Research, MIT license, external runtime.
+- gogcli by OpenClaw, MIT license, optional external connector.
+- Claude for Legal by Anthropic, Apache-2.0 license, process-pattern reference only.
+- legal-skills by Gabor Fodor, GPL-3.0 license, clean-room pattern reference only; no code or text is imported.
+
+The effective release NOTICE will be generated from the verified dependency and source ledger at the release gate.

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "firm_id": "frm_demo001",
+  "display_name": "Example Legal Studio",
+  "jurisdictions": ["XX-DEMO"],
+  "storage_mode": "local",
+  "external_effects": "deny"
+}

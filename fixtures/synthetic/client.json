@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "firm_id": "frm_demo001",
+  "client_id": "cli_demo001",
+  "display_name": "Sample Client One",
+  "email": "client@example.invalid",
+  "confidentiality": "synthetic",
+  "conflict_status": "not_evaluated"
+}

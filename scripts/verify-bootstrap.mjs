@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+
+import assert from "node:assert/strict";
+import { access, lstat, readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+const requiredFiles = [
+  ".github/workflows/ci.yml",
+  ".gitignore",
+  "AGENTS.md",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "DCO.md",
+  "DISCLAIMER.md",
+  "LICENSE-PENDING.md",
+  "NOTICE",
+  "README.md",
+  "SECURITY.md",
+  "TODOS.md",
+  "docs/decisions/ADR-0001-clean-room.md",
+  "docs/spec/CAPABILITY-SPEC.json",
+  "fixtures/synthetic/client.json",
+  "fixtures/synthetic/firm.json",
+  "fixtures/synthetic/matter.json",
+  "fixtures/synthetic/scenario.json",
+  "packs/synthetic-example/manifest.json",
+  "policies/publication-denylist.json",
+  "provenance/BUILD-ORIGIN.md",
+  "scripts/scan-publication.mjs"
+];
+
+for (const relativePath of requiredFiles) {
+  await access(resolve(root, relativePath));
+  assert.equal((await lstat(resolve(root, relativePath))).isFile(), true, `${relativePath} must be a file`);
+}
+
+const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
+assert.equal(packageJson.name, "open-legal-workbench");
+assert.equal(packageJson.private, true, "bootstrap must remain private before the release gate");
+assert.equal(packageJson.license, "UNLICENSED");
+assert.equal(packageJson.type, "module");
+assert.match(packageJson.engines.node, />=22/);
+
+const spec = JSON.parse(await readFile(resolve(root, "docs/spec/CAPABILITY-SPEC.json"), "utf8"));
+assert.equal(spec.roles.length, 11, "capability contract must contain 11 roles");
+assert.equal(spec.skills.length, 39, "capability contract must contain 39 skills");
+assert.equal(spec.workflows.length, 8, "capability contract must contain eight workflows");
+assert.equal(new Set(spec.roles).size, spec.roles.length);
+assert.equal(new Set(spec.skills).size, spec.skills.length);
+assert.equal(new Set(spec.workflows).size, spec.workflows.length);
+
+const todos = await readFile(resolve(root, "TODOS.md"), "utf8");
+const progressSection = todos.match(/## En Progreso\s+([\s\S]*?)(?=\n## )/);
+assert.ok(progressSection, "TODOS must include En Progreso");
+assert.equal((progressSection[1].match(/^- \[ \]/gm) ?? []).length, 1, "exactly one story must be active");
+
+const fixtureFiles = ["firm.json", "client.json", "matter.json", "scenario.json"];
+for (const file of fixtureFiles) {
+  const fixture = JSON.parse(await readFile(resolve(root, "fixtures/synthetic", file), "utf8"));
+  assert.equal(fixture.fixture, true, `${file} must be marked synthetic`);
+  assert.doesNotMatch(JSON.stringify(fixture), /@(?!example\.(?:invalid|test))/i);
+}
+
+let effectiveLicensePresent = true;
+try {
+  await access(resolve(root, "LICENSE"));
+} catch {
+  effectiveLicensePresent = false;
+}
+assert.equal(effectiveLicensePresent, false, "an effective LICENSE is forbidden before OLW-015");
+
+process.stdout.write(`${JSON.stringify({ schemaVersion: "1.0", verifier: "bootstrap", requiredFiles: requiredFiles.length, roles: spec.roles.length, skills: spec.skills.length, workflows: spec.workflows.length, activeStories: 1, private: true, ok: true }, null, 2)}\n`);
