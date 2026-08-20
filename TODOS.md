@@ -2,11 +2,9 @@
 
 ## En Progreso
 
-- [ ] OLW-015 — Clear license, CI matrix and release candidate.
+- [ ] OLW-016 — Run clean-install, replay and rollback canary.
 
 ## Pendientes
-
-- [ ] OLW-016 — Run clean-install, replay and rollback canary.
 
 ## Parking Lot (Do Not Implement During the Active Story)
 
@@ -16,6 +14,7 @@
 
 ## Hecho
 
+- [x] OLW-015 — Cleared Apache-2.0 chain of title, added 3×2 core CI plus governed render/release CI, deterministic archive/checksums/SBOM/provenance, isolated release signer and an installable 0.1.0-rc.1 candidate.
 - [x] OLW-014 — Published lawyer, maintainer, pack-authoring and troubleshooting manuals plus a reproducible installed synthetic case; verified 22 Markdown files, all local links, 25 artifacts, replay +0 and zero external effects.
 - [x] OLW-013 — Added executable security and supply-chain controls: threat model, incident runbook, expanded privacy scanner, trusted Ed25519 pack gate, deterministic CycloneDX SBOM, zero-dependency/telemetry/direct-connector verifier and installed-profile validation.
 - [x] OLW-012 — Implemented and installed the complete supervised firm operation: 11 ordered stages, exact conflict/engagement gates, immutable intake and versions, cannot-assess research, independent review, 8 renders, pending final approval, delivery plan and replay with zero external effects.
