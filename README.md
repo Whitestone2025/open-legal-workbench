@@ -68,6 +68,8 @@ Hermes 0.20.0 also recognizes the repository as a native profile distribution. T
 
 The supported interactive surface is a dedicated Hermes Desktop application. See [HERMES-DESKTOP-RUNTIME.md](docs/architecture/HERMES-DESKTOP-RUNTIME.md) for model configuration, Browser boundaries and desktop installation.
 
+Google Workspace is optional and disabled until the lawyer binds an explicit account and Drive root. Its adapter is read-only/draft-only by default and requires exact approval, a separate executor, readback and receipts for controlled writes. See [GOOGLE-WORKSPACE.md](docs/architecture/GOOGLE-WORKSPACE.md).
+
 ## Safety boundary
 
 The workbench may organize evidence, prepare research and draft documents. A qualified professional remains responsible for advice, strategy, approval, signature, delivery and filing. External effects are denied by default and require a separate, exact authorization and executor.

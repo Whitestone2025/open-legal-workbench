@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "connectorId": "google-workspace-optional",
+  "default": "disabled",
+  "canonicalStorageModes": ["local", "google-workspace"],
+  "simultaneousCanonicalBackends": false,
+  "surfaces": ["gmail", "drive", "docs", "sheets", "slides", "forms", "calendar", "meet", "contacts", "tasks", "chat"],
+  "executionLayers": ["readonly", "prepare", "executor"],
+  "disabledLayers": ["admin", "discovery-generic-write"],
+  "invariants": [
+    "explicit-account-and-root",
+    "isolated-encrypted-file-keyring",
+    "no-credential-copy-or-fallback",
+    "exact-command-allowlist",
+    "gmail-draft-only",
+    "external-effects-require-exact-approval-and-separate-executor",
+    "readback-and-idempotent-receipt",
+    "contacts-and-transcripts-are-not-legal-facts",
+    "roles-and-skills-have-no-direct-connector-access"
+  ]
+}

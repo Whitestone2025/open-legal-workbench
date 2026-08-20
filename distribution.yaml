@@ -39,5 +39,6 @@ distribution_owned:
   - scripts/olw-render.mjs
   - scripts/olw-desktop.mjs
   - scripts/verify-hermes-runtime.mjs
+  - scripts/verify-google-workspace.mjs
   - scripts/olw-hermes
   - scripts/olw-hermes.cmd

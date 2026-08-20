@@ -8,6 +8,7 @@ import { atomicWriteFile } from "../runtime/profile/profile-state.mjs";
 import { installProfile, inspectProfile } from "./olw-profile.mjs";
 import { PackManager } from "../runtime/packs/pack-manager.mjs";
 import { configureModelSlots } from "../runtime/hermes/model-slots.mjs";
+import { validateGoogleWorkspaceConfig } from "../runtime/connectors/google-workspace-policy.mjs";
 
 async function exists(path) {
   try {
@@ -100,7 +101,25 @@ export async function runCli(argv = process.argv.slice(2)) {
     const configured = await configureModelSlots(profileRoot, JSON.parse(await readFile(resolve(options.file), "utf8")));
     return { schemaVersion: "1.0", command: "configure-models", profileId: "open-legal-workbench", slots: Object.keys(configured.slots), ok: true };
   }
-  throw new Error("usage: olw <init|configure-models|import-pack|activate-pack|rollback-pack|verify-packs> [options]");
+  if (options.command === "configure-google") {
+    exactOptions(options, ["root", "file"]);
+    const root = resolve(options.root);
+    const doctor = await inspectProfile({ root });
+    assert.equal(doctor.ok, true, "isolated profile failed verification");
+    const profileRoot = resolve(root, "profiles", "open-legal-workbench");
+    const desired = validateGoogleWorkspaceConfig(JSON.parse(await readFile(resolve(options.file), "utf8")), root);
+    const path = resolve(profileRoot, "state", "connectors", "google-workspace.json");
+    let replayed = false;
+    if (await exists(path)) {
+      const current = JSON.parse(await readFile(path, "utf8"));
+      assert.deepEqual(current, desired, "Google Workspace binding differs; migrate or explicitly replace it instead of overwriting");
+      replayed = true;
+    } else {
+      await atomicWriteFile(path, `${JSON.stringify(desired, null, 2)}\n`);
+    }
+    return { schemaVersion: "1.0", command: "configure-google", account: desired.account, driveRootId: desired.driveRootId, storageMode: desired.storageMode, replayed, ok: true };
+  }
+  throw new Error("usage: olw <init|configure-models|configure-google|import-pack|activate-pack|rollback-pack|verify-packs> [options]");
 }
 
 const invoked = process.argv[1] ? resolve(process.argv[1]) : "";

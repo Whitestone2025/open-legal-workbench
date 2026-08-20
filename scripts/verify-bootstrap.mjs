@@ -23,6 +23,7 @@ const requiredFiles = [
   "contracts/documents/factory.json",
   "contracts/storage/backend.json",
   "contracts/hermes/runtime.json",
+  "contracts/connectors/google-workspace.json",
   "DCO.md",
   "DISCLAIMER.md",
   "LICENSE-PENDING.md",
@@ -35,6 +36,7 @@ const requiredFiles = [
   "docs/decisions/ADR-0002-profile-state-ownership.md",
   "docs/decisions/ADR-0004-local-storage-ledger.md",
   "docs/architecture/LOCAL-STORAGE.md",
+  "docs/architecture/GOOGLE-WORKSPACE.md",
   "docs/architecture/PACKS.md",
   "docs/architecture/CAPABILITY-SYSTEM.md",
   "docs/architecture/DOCUMENT-FACTORY.md",
@@ -66,6 +68,8 @@ const requiredFiles = [
   "runtime/hermes/receipt-ledger.mjs",
   "runtime/hermes/desktop-profile.mjs",
   "runtime/browser/browser-policy.mjs",
+  "runtime/connectors/gogcli-toolchain.mjs",
+  "runtime/connectors/google-workspace-policy.mjs",
   "schemas/control/approvals.schema.json",
   "schemas/control/effects-events.schema.json",
   "schemas/capabilities/role.schema.json",
@@ -81,6 +85,7 @@ const requiredFiles = [
   "schemas/documents/render-manifest.schema.json",
   "schemas/hermes/model-slots.schema.json",
   "schemas/hermes/browser-session.schema.json",
+  "schemas/connectors/google-workspace.schema.json",
   "scripts/olw",
   "scripts/olw.cmd",
   "scripts/olw.mjs",
@@ -91,6 +96,7 @@ const requiredFiles = [
   "scripts/olw-profile.mjs",
   "scripts/olw-desktop.mjs",
   "scripts/verify-hermes-runtime.mjs",
+  "scripts/verify-google-workspace.mjs",
   "scripts/scan-publication.mjs"
 ];
 
@@ -146,6 +152,7 @@ const schemaPaths = [
   "schemas/documents/render-manifest.schema.json"
   ,"schemas/hermes/model-slots.schema.json"
   ,"schemas/hermes/browser-session.schema.json"
+  ,"schemas/connectors/google-workspace.schema.json"
 ];
 for (const schemaPath of schemaPaths) {
   const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));

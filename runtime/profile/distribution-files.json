@@ -28,6 +28,7 @@
     "scripts/olw-render.mjs",
     "scripts/olw-desktop.mjs",
     "scripts/verify-hermes-runtime.mjs",
+    "scripts/verify-google-workspace.mjs",
     "skills",
     "workflows"
   ]

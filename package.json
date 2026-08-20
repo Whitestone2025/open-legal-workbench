@@ -19,6 +19,7 @@
     "scan": "node scripts/scan-publication.mjs .",
     "documents:canary": "node scripts/verify-document-factory.mjs",
     "hermes:canary": "node scripts/verify-hermes-runtime.mjs",
+    "google:canary": "node scripts/verify-google-workspace.mjs",
     "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs ."
   }
 }

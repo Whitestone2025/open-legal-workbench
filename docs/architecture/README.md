@@ -21,3 +21,5 @@ Legal request
 The capability contract is in `docs/spec/CAPABILITY-SPEC.json`. Detailed runtime, data, connector and document-factory decisions are implemented in later stories, never inferred from this overview.
 
 The dedicated app, model-slot and internal Browser contract is documented in [HERMES-DESKTOP-RUNTIME.md](HERMES-DESKTOP-RUNTIME.md).
+
+The optional, account-bound Google adapter is documented in [GOOGLE-WORKSPACE.md](GOOGLE-WORKSPACE.md).

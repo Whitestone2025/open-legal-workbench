@@ -53,6 +53,7 @@ terminal:
     - OLW_VISION_MODEL
     - OLW_GOAL_JUDGE_PROVIDER
     - OLW_GOAL_JUDGE_MODEL
+    - OLW_GOG_KEYRING_PASSWORD
 
 browser:
   backend: browser-use
