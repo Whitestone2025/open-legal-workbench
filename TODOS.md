@@ -2,7 +2,7 @@
 
 ## En Progreso
 
-- None.
+- [ ] OLW-022 — Observe public rc.7 feedback and promote a stable release only after an explicit maintainer decision.
 
 ## Pendientes
 
