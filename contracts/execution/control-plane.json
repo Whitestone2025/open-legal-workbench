@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "contractId": "legal-control-plane",
+  "components": [
+    "context-resolver",
+    "policy-engine",
+    "approval-gateway",
+    "executor-boundary",
+    "event-ledger",
+    "effect-receipt-ledger"
+  ],
+  "executorRequirements": [
+    "separate-from-preparer",
+    "capability-registered-explicitly",
+    "exact-current-approval",
+    "idempotency-key",
+    "readback-verified",
+    "effect-receipt-recorded"
+  ],
+  "forbidden": [
+    "role-implies-tool-authority",
+    "approval-triggers-execution",
+    "silent-provider-or-executor-fallback",
+    "cross-matter-effect",
+    "duplicate-effect-on-replay",
+    "autonomous-human-only-action"
+  ]
+}

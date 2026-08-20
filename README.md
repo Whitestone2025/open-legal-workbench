@@ -14,7 +14,9 @@ The bootstrap currently provides:
 - synthetic fixtures containing no real client or matter data;
 - a publication scanner, deterministic bootstrap verifier and CI workflow;
 - a neutral `distribution.yaml`, isolated launcher and lifecycle manager;
-- verified install, integrity diagnosis, idempotent update, backup and rollback.
+- verified install, integrity diagnosis, idempotent update, backup and rollback;
+- an exact-scope Legal Control Plane with immutable versions and hash-chained events;
+- exact approvals, deny-by-default policy, separate executors, readback and idempotent receipts.
 
 ## Development installation
 

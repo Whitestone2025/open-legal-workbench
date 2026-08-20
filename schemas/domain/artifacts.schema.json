@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/domain/artifacts.schema.json",
+  "title": "Artifact and immutable version records",
+  "$defs": {
+    "scope": {"$ref": "scope.schema.json"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifactId", "scope", "kind", "currentVersionId", "createdAt"],
+      "properties": {
+        "artifactId": {"type": "string", "pattern": "^art_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "#/$defs/scope"},
+        "kind": {"type": "string", "minLength": 1},
+        "currentVersionId": {"type": "string", "pattern": "^ver_[a-z0-9]{6,64}$"},
+        "createdAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versionId", "artifactId", "scope", "versionNumber", "contentHash", "material", "createdAt", "createdBy"],
+      "properties": {
+        "versionId": {"type": "string", "pattern": "^ver_[a-z0-9]{6,64}$"},
+        "artifactId": {"type": "string", "pattern": "^art_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "#/$defs/scope"},
+        "versionNumber": {"type": "integer", "minimum": 1},
+        "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "material": {"type": "boolean"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "createdBy": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

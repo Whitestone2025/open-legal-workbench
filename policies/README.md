@@ -1,3 +1,3 @@
 # Policies
 
-Machine-readable policies govern publication and, in later stories, scope, confidentiality, approvals, retention, sources, connectors and external effects.
+Machine-readable policies govern publication and the default authority boundary. Scope, approvals and external effects now fail closed; confidentiality, retention, sources and connector-specific policies remain later stories.

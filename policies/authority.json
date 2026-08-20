@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "policyId": "default-authority-boundary",
+  "default": "deny",
+  "prepareOnly": [
+    "email-draft",
+    "sharing-plan",
+    "calendar-plan",
+    "chat-draft",
+    "filing-package"
+  ],
+  "humanOnly": [
+    "legal-advice",
+    "signature",
+    "delivery",
+    "filing",
+    "payment",
+    "destruction"
+  ],
+  "controlledExternal": [
+    "synthetic-test-effect"
+  ],
+  "requirements": {
+    "prepareOnly": ["exact-scope", "event"],
+    "humanOnly": ["exact-scope", "human-decision", "observed-receipt"],
+    "controlledExternal": ["exact-scope", "exact-approval", "separate-executor", "idempotency", "readback", "effect-receipt"]
+  }
+}

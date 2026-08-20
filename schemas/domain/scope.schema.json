@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/domain/scope.schema.json",
+  "title": "Exact legal work scope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["firmId", "clientId", "matterId", "runId"],
+  "properties": {
+    "firmId": {"type": "string", "pattern": "^frm_[a-z0-9]{6,64}$"},
+    "clientId": {"type": "string", "pattern": "^cli_[a-z0-9]{6,64}$"},
+    "matterId": {"type": "string", "pattern": "^mat_[a-z0-9]{6,64}$"},
+    "runId": {"type": "string", "pattern": "^run_[a-z0-9]{6,64}$"}
+  }
+}

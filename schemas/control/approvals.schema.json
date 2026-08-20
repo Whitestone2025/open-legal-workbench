@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/control/approvals.schema.json",
+  "title": "Exact approval records",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approvalId", "scope", "objectType", "objectId", "versionId", "actionKind", "destination", "contentHash", "preparedBy", "requestedBy", "createdAt", "expiresAt", "requestHash"],
+      "properties": {
+        "approvalId": {"type": "string", "pattern": "^apr_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "../domain/scope.schema.json"},
+        "objectType": {"const": "artifact"},
+        "objectId": {"type": "string", "pattern": "^art_[a-z0-9]{6,64}$"},
+        "versionId": {"type": "string", "pattern": "^ver_[a-z0-9]{6,64}$"},
+        "actionKind": {"type": "string", "minLength": 1},
+        "destination": {"type": "object"},
+        "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "preparedBy": {"type": "string", "minLength": 1},
+        "requestedBy": {"type": "string", "minLength": 1},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "expiresAt": {"type": "string", "format": "date-time"},
+        "requestHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decisionId", "approvalId", "scope", "outcome", "decidedBy", "decidedAt", "requestHash"],
+      "properties": {
+        "decisionId": {"type": "string", "pattern": "^dec_[a-z0-9]{6,64}$"},
+        "approvalId": {"type": "string", "pattern": "^apr_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "../domain/scope.schema.json"},
+        "outcome": {"enum": ["approved", "rejected"]},
+        "decidedBy": {"type": "string", "minLength": 1},
+        "decidedAt": {"type": "string", "format": "date-time"},
+        "requestHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

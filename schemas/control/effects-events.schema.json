@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/control/effects-events.schema.json",
+  "title": "External action, effect receipt and append-only event records",
+  "$defs": {
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actionId", "scope", "objectId", "versionId", "kind", "destination", "contentHash", "approvalId", "requestedBy", "idempotencyKey"],
+      "properties": {
+        "actionId": {"type": "string", "pattern": "^act_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "../domain/scope.schema.json"},
+        "objectId": {"type": "string", "pattern": "^art_[a-z0-9]{6,64}$"},
+        "versionId": {"type": "string", "pattern": "^ver_[a-z0-9]{6,64}$"},
+        "kind": {"type": "string", "minLength": 1},
+        "destination": {"type": "object"},
+        "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "approvalId": {"type": "string", "pattern": "^apr_[a-z0-9]{6,64}$"},
+        "requestedBy": {"type": "string", "minLength": 1},
+        "idempotencyKey": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receiptId", "actionId", "scope", "idempotencyKey", "executorId", "performedAt", "externalReferenceHash", "readbackHash", "verified"],
+      "properties": {
+        "receiptId": {"type": "string", "pattern": "^rcp_[a-z0-9]{6,64}$"},
+        "actionId": {"type": "string", "pattern": "^act_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "../domain/scope.schema.json"},
+        "idempotencyKey": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "executorId": {"type": "string", "minLength": 1},
+        "performedAt": {"type": "string", "format": "date-time"},
+        "externalReferenceHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "readbackHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "verified": {"const": true}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "scope", "sequence", "type", "actorId", "occurredAt", "payload", "payloadHash", "previousHash", "eventHash"],
+      "properties": {
+        "eventId": {"type": "string", "pattern": "^evt_[a-z0-9]{6,64}$"},
+        "scope": {"$ref": "../domain/scope.schema.json"},
+        "sequence": {"type": "integer", "minimum": 1},
+        "type": {"type": "string", "minLength": 1},
+        "actorId": {"type": "string", "minLength": 1},
+        "occurredAt": {"type": "string", "format": "date-time"},
+        "payload": {"type": "object"},
+        "payloadHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "previousHash": {"type": ["string", "null"]},
+        "eventHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

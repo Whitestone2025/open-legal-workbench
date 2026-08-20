@@ -15,6 +15,9 @@ const requiredFiles = [
   "AGENTS.md",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
+  "contracts/approvals/approval-binding.json",
+  "contracts/domain/entities.json",
+  "contracts/execution/control-plane.json",
   "DCO.md",
   "DISCLAIMER.md",
   "LICENSE-PENDING.md",
@@ -31,10 +34,25 @@ const requiredFiles = [
   "fixtures/synthetic/matter.json",
   "fixtures/synthetic/scenario.json",
   "packs/synthetic-example/manifest.json",
+  "policies/authority.json",
   "policies/publication-denylist.json",
   "provenance/BUILD-ORIGIN.md",
   "runtime/profile/distribution-files.json",
   "runtime/profile/state-ownership.json",
+  "runtime/core/approval-gateway.mjs",
+  "runtime/core/canonical-json.mjs",
+  "runtime/core/context-resolver.mjs",
+  "runtime/core/errors.mjs",
+  "runtime/core/executor-boundary.mjs",
+  "runtime/core/ids.mjs",
+  "runtime/core/in-memory-control-store.mjs",
+  "runtime/core/legal-control-plane.mjs",
+  "runtime/core/policy-engine.mjs",
+  "runtime/core/scope.mjs",
+  "schemas/control/approvals.schema.json",
+  "schemas/control/effects-events.schema.json",
+  "schemas/domain/artifacts.schema.json",
+  "schemas/domain/scope.schema.json",
   "scripts/olw-hermes",
   "scripts/olw-hermes.cmd",
   "scripts/olw-launch.mjs",
@@ -49,10 +67,13 @@ for (const relativePath of requiredFiles) {
 
 const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 assert.equal(packageJson.name, "open-legal-workbench");
+assert.equal(packageJson.version, "0.1.0-dev");
 assert.equal(packageJson.private, true, "bootstrap must remain private before the release gate");
 assert.equal(packageJson.license, "UNLICENSED");
 assert.equal(packageJson.type, "module");
 assert.match(packageJson.engines.node, />=22/);
+const distributionYaml = await readFile(resolve(root, "distribution.yaml"), "utf8");
+assert.match(distributionYaml, /^version: 0\.1\.0-dev$/m);
 
 const spec = JSON.parse(await readFile(resolve(root, "docs/spec/CAPABILITY-SPEC.json"), "utf8"));
 assert.equal(spec.roles.length, 11, "capability contract must contain 11 roles");
@@ -61,6 +82,32 @@ assert.equal(spec.workflows.length, 8, "capability contract must contain eight w
 assert.equal(new Set(spec.roles).size, spec.roles.length);
 assert.equal(new Set(spec.skills).size, spec.skills.length);
 assert.equal(new Set(spec.workflows).size, spec.workflows.length);
+
+const entities = JSON.parse(await readFile(resolve(root, "contracts/domain/entities.json"), "utf8"));
+assert.equal(Object.keys(entities.entities).length, 11, "domain contract must define 11 control-plane record types");
+assert.deepEqual(entities.scopeOrder, ["firmId", "clientId", "matterId", "runId"]);
+const authority = JSON.parse(await readFile(resolve(root, "policies/authority.json"), "utf8"));
+assert.equal(authority.default, "deny");
+const authorityKinds = [...authority.prepareOnly, ...authority.humanOnly, ...authority.controlledExternal];
+assert.equal(new Set(authorityKinds).size, authorityKinds.length, "authority classes must not overlap");
+
+const schemaPaths = [
+  "schemas/domain/scope.schema.json",
+  "schemas/domain/artifacts.schema.json",
+  "schemas/control/approvals.schema.json",
+  "schemas/control/effects-events.schema.json"
+];
+for (const schemaPath of schemaPaths) {
+  const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));
+  assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.match(schema.$id, /^https:\/\/openlegalworkbench\.example\.invalid\//);
+  const references = JSON.stringify(schema).match(/"\$ref":"([^"]+)"/g) ?? [];
+  for (const encoded of references) {
+    const reference = JSON.parse(`{${encoded}}`).$ref;
+    if (reference.startsWith("#")) continue;
+    await access(resolve(root, schemaPath, "..", reference.split("#")[0]));
+  }
+}
 
 const todos = await readFile(resolve(root, "TODOS.md"), "utf8");
 const progressSection = todos.match(/## En Progreso\s+([\s\S]*?)(?=\n## )/);
@@ -82,4 +129,4 @@ try {
 }
 assert.equal(effectiveLicensePresent, false, "an effective LICENSE is forbidden before OLW-015");
 
-process.stdout.write(`${JSON.stringify({ schemaVersion: "1.0", verifier: "bootstrap", requiredFiles: requiredFiles.length, roles: spec.roles.length, skills: spec.skills.length, workflows: spec.workflows.length, activeStories: 1, private: true, ok: true }, null, 2)}\n`);
+process.stdout.write(`${JSON.stringify({ schemaVersion: "1.0", verifier: "bootstrap", requiredFiles: requiredFiles.length, roles: spec.roles.length, skills: spec.skills.length, workflows: spec.workflows.length, domainRecordTypes: Object.keys(entities.entities).length, schemas: schemaPaths.length, activeStories: 1, private: true, ok: true }, null, 2)}\n`);

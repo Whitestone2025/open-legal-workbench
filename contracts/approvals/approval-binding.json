@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "contractId": "exact-approval-binding",
+  "bindingFields": [
+    "scope",
+    "objectType",
+    "objectId",
+    "versionId",
+    "actionKind",
+    "destination",
+    "contentHash",
+    "expiresAt"
+  ],
+  "rules": {
+    "approvalNeverExecutes": true,
+    "selfApprovalForbidden": true,
+    "decisionImmutable": true,
+    "expiredApprovalInvalid": true,
+    "materialChangeInvalidatesApproval": true,
+    "destinationMismatchInvalid": true,
+    "oneDecisionPerRequest": true
+  }
+}

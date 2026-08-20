@@ -1,3 +1,3 @@
 # Contracts
 
-Executable authority, scope and interface contracts will be introduced with the Legal Control Plane. A role declaration never grants tool or connector authority.
+Executable authority, scope and interface contracts define the domain records, exact approval binding and Legal Control Plane. A role declaration never grants tool or connector authority. Connector-specific contracts remain disabled until their dedicated integration story.

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "contractId": "olw-domain-entities",
+  "scopeOrder": ["firmId", "clientId", "matterId", "runId"],
+  "entities": {
+    "Firm": {"idPrefix": "frm", "scope": []},
+    "Client": {"idPrefix": "cli", "scope": ["firmId"]},
+    "Matter": {"idPrefix": "mat", "scope": ["firmId", "clientId"]},
+    "Run": {"idPrefix": "run", "scope": ["firmId", "clientId", "matterId"]},
+    "Artifact": {"idPrefix": "art", "scope": ["firmId", "clientId", "matterId", "runId"]},
+    "ArtifactVersion": {"idPrefix": "ver", "scope": ["firmId", "clientId", "matterId", "runId"]},
+    "ApprovalRequest": {"idPrefix": "apr", "scope": ["firmId", "clientId", "matterId", "runId"]},
+    "ApprovalDecision": {"idPrefix": "dec", "scope": ["firmId", "clientId", "matterId", "runId"]},
+    "ExternalAction": {"idPrefix": "act", "scope": ["firmId", "clientId", "matterId", "runId"]},
+    "EffectReceipt": {"idPrefix": "rcp", "scope": ["firmId", "clientId", "matterId", "runId"]},
+    "Event": {"idPrefix": "evt", "scope": ["firmId", "clientId", "matterId", "runId"]}
+  },
+  "invariants": [
+    "scope-relations-must-resolve-exactly",
+    "cross-scope-read-write-denied",
+    "original-artifact-identity-stable",
+    "artifact-versions-immutable",
+    "events-append-only-and-hash-chained",
+    "material-change-creates-new-version",
+    "memory-is-not-authority"
+  ]
+}

@@ -6,7 +6,7 @@ This repository builds a clean-room, installable and isolated Hermes distributio
 
 ## Current phase
 
-- Status: private clean-room construction; isolated Hermes distribution lifecycle implemented.
+- Status: private clean-room construction; isolated Hermes distribution and generic Legal Control Plane implemented.
 - Release: prohibited until the license and release gate is complete.
 - Runtime: Node.js 22+ using ESM and the standard library unless a dependency is explicitly approved.
 - Repository: independent Git root; never nest or link it to a private predecessor.
@@ -77,6 +77,7 @@ No private predecessor file, product identity, client data, credential, account 
 npm test
 npm run scan
 npm run verify
+node --test tests/control-plane.test.mjs
 node scripts/olw-profile.mjs install --root <temporary-isolated-root>
 node scripts/olw-profile.mjs doctor --root <temporary-isolated-root>
 git diff --check
@@ -86,5 +87,6 @@ git diff --check
 
 - No effective open-source license exists yet.
 - The development Hermes distribution is installable and lifecycle-tested, but it is not a release candidate.
+- The Legal Control Plane currently uses an in-memory contract store; durable storage and recovery belong to OLW-006.
 - Google Workspace and other connectors are optional and disabled until explicitly configured.
 - Synthetic fixtures are demonstrations, not legal authority or production templates.
