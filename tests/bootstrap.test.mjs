@@ -30,10 +30,13 @@ test("fixtures are synthetic and preserve explicit scope", async () => {
   assert.deepEqual(matter.facts, []);
 });
 
-test("repository remains private and unlicensed during bootstrap", async () => {
+test("repository has effective Apache-2.0 release-candidate metadata", async () => {
   const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
-  const pending = await readFile(resolve(root, "LICENSE-PENDING.md"), "utf8");
-  assert.equal(packageJson.private, true);
-  assert.equal(packageJson.license, "UNLICENSED");
-  assert.match(pending, /do not redistribute/i);
+  const license = await readFile(resolve(root, "LICENSE"), "utf8");
+  const clearance = await readFile(resolve(root, "docs/compliance/LICENSE-CLEARANCE.md"), "utf8");
+  assert.equal(packageJson.private, false);
+  assert.equal(packageJson.version, "0.1.0-rc.1");
+  assert.equal(packageJson.license, "Apache-2.0");
+  assert.match(license, /Apache License\s+Version 2\.0/);
+  assert.match(clearance, /Decision: Apache-2\.0/);
 });

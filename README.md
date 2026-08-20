@@ -4,7 +4,7 @@ Open Legal Workbench is a clean-room, supervised legal-operations distribution d
 
 ## Current status
 
-This repository contains a verified development Hermes distribution, but it is not a public release and is not ready for live legal work. The effective open-source license, legal workflows, connectors and release artifacts will be added only after their dedicated verification gates.
+This repository contains the Apache-2.0 licensed `0.1.0-rc.1` Hermes distribution. It is a release candidate for evaluation, not a declaration that the system is ready for an unsupervised or live legal matter. General-availability publication remains gated on the final clean-install canary.
 
 The bootstrap currently provides:
 
@@ -89,3 +89,11 @@ npm run verify
 ```
 
 See [AGENTS.md](AGENTS.md) for the repository contract and [DISCLAIMER.md](DISCLAIMER.md) for the current limitations.
+
+## License
+
+Repository source and bundled synthetic fixtures are licensed under Apache
+License 2.0. Lawyer-owned packs retain their own rights and are not relicensed
+by installation. External Hermes, `gogcli`, LibreOffice and Poppler components
+are not vendored. See [LICENSE](LICENSE), [NOTICE](NOTICE) and the
+[license clearance](docs/compliance/LICENSE-CLEARANCE.md).

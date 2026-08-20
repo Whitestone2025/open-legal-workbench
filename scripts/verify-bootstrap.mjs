@@ -28,7 +28,7 @@ const requiredFiles = [
   "contracts/security/security-baseline.json",
   "DCO.md",
   "DISCLAIMER.md",
-  "LICENSE-PENDING.md",
+  "LICENSE",
   "NOTICE",
   "README.md",
   "SECURITY.md",
@@ -42,6 +42,7 @@ const requiredFiles = [
   "docs/architecture/FIRM-OPERATION.md",
   "docs/security/THREAT-MODEL.md",
   "docs/security/INCIDENT-RESPONSE.md",
+  "docs/compliance/LICENSE-CLEARANCE.md",
   "docs/manuals/LAWYER-MANUAL.md",
   "docs/manuals/MAINTAINER-GUIDE.md",
   "docs/manuals/PACK-AUTHORING.md",
@@ -60,6 +61,8 @@ const requiredFiles = [
   "policies/authority.json",
   "policies/publication-denylist.json",
   "provenance/BUILD-ORIGIN.md",
+  "provenance/RELEASE-PROCESS.md",
+  "provenance/release-signers",
   "runtime/profile/distribution-files.json",
   "runtime/profile/state-ownership.json",
   "runtime/core/approval-gateway.mjs",
@@ -117,6 +120,8 @@ const requiredFiles = [
   "scripts/verify-security.mjs",
   "scripts/verify-documentation.mjs",
   "scripts/demo-synthetic-case.mjs",
+  "scripts/build-release.mjs",
+  "scripts/verify-release.mjs",
   "sbom.cdx.json",
   "scripts/scan-publication.mjs"
 ];
@@ -128,13 +133,14 @@ for (const relativePath of requiredFiles) {
 
 const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 assert.equal(packageJson.name, "open-legal-workbench");
-assert.equal(packageJson.version, "0.1.0-dev");
-assert.equal(packageJson.private, true, "bootstrap must remain private before the release gate");
-assert.equal(packageJson.license, "UNLICENSED");
+assert.equal(packageJson.version, "0.1.0-rc.1");
+assert.equal(packageJson.private, false, "release candidate package must be publishable");
+assert.equal(packageJson.license, "Apache-2.0");
 assert.equal(packageJson.type, "module");
 assert.match(packageJson.engines.node, />=22/);
 const distributionYaml = await readFile(resolve(root, "distribution.yaml"), "utf8");
-assert.match(distributionYaml, /^version: 0\.1\.0-dev$/m);
+assert.match(distributionYaml, /^version: 0\.1\.0-rc\.1$/m);
+assert.match(distributionYaml, /^license: "Apache-2\.0"$/m);
 
 const spec = JSON.parse(await readFile(resolve(root, "docs/spec/CAPABILITY-SPEC.json"), "utf8"));
 assert.equal(spec.roles.length, 11, "capability contract must contain 11 roles");
@@ -201,12 +207,8 @@ for (const file of fixtureFiles) {
   assert.doesNotMatch(JSON.stringify(fixture), /@(?!example\.(?:invalid|test))/i);
 }
 
-let effectiveLicensePresent = true;
-try {
-  await access(resolve(root, "LICENSE"));
-} catch {
-  effectiveLicensePresent = false;
-}
-assert.equal(effectiveLicensePresent, false, "an effective LICENSE is forbidden before OLW-015");
+const license = await readFile(resolve(root, "LICENSE"), "utf8");
+assert.match(license, /Apache License\s+Version 2\.0/);
+assert.match(await readFile(resolve(root, "docs/compliance/LICENSE-CLEARANCE.md"), "utf8"), /Decision: Apache-2\.0/);
 
-process.stdout.write(`${JSON.stringify({ schemaVersion: "1.0", verifier: "bootstrap", requiredFiles: requiredFiles.length, roles: spec.roles.length, skills: spec.skills.length, workflows: spec.workflows.length, domainRecordTypes: Object.keys(entities.entities).length, schemas: schemaPaths.length, activeStories: 1, private: true, ok: true }, null, 2)}\n`);
+process.stdout.write(`${JSON.stringify({ schemaVersion: "1.0", verifier: "bootstrap", requiredFiles: requiredFiles.length, roles: spec.roles.length, skills: spec.skills.length, workflows: spec.workflows.length, domainRecordTypes: Object.keys(entities.entities).length, schemas: schemaPaths.length, activeStories: 1, private: false, license: packageJson.license, releaseCandidate: packageJson.version, ok: true }, null, 2)}\n`);

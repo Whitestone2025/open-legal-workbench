@@ -155,7 +155,7 @@ function validateManifest(input) {
   text(input.provenance.source, "provenance source");
   dateTime(input.provenance.createdAt, "provenance.createdAt");
   exactKeys(input.compatibility, ["workbench", "jurisdictions"], "PACK_COMPATIBILITY_INVALID", "compatibility");
-  assertControl(input.compatibility.workbench === ">=0.1.0-dev" && Array.isArray(input.compatibility.jurisdictions) && input.compatibility.jurisdictions.length > 0, "PACK_COMPATIBILITY_INVALID", "pack compatibility is invalid");
+  assertControl(input.compatibility.workbench === ">=0.1.0-rc.1" && Array.isArray(input.compatibility.jurisdictions) && input.compatibility.jurisdictions.length > 0, "PACK_COMPATIBILITY_INVALID", "pack compatibility is invalid");
   for (const jurisdiction of input.compatibility.jurisdictions) assertControl(/^[A-Z0-9][A-Z0-9._-]{1,31}$/.test(jurisdiction), "PACK_COMPATIBILITY_INVALID", "jurisdiction identifier is invalid");
   assertControl(Array.isArray(input.dependencies), "PACK_MANIFEST_INVALID", "dependencies must be an array");
   for (const dependency of input.dependencies) {

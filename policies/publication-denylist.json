@@ -18,6 +18,6 @@
     "rejectAbsoluteUserPaths": true,
     "rejectExternalResourceIds": true,
     "rejectPrivateProgramIds": true,
-    "allowLicenseNamesIn": ["NOTICE", "LICENSE-PENDING.md", "docs/compliance"]
+    "allowLicenseNamesIn": ["LICENSE", "NOTICE", "docs/compliance"]
   }
 }

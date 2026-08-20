@@ -1,9 +1,9 @@
 name: open-legal-workbench
-version: 0.1.0-dev
+version: 0.1.0-rc.1
 description: "Supervised legal operations workbench for an isolated Hermes profile."
 hermes_requires: ">=0.20.0"
 author: "Open Legal Workbench contributors"
-license: "LicenseRef-Pending"
+license: "Apache-2.0"
 env_requires:
   - name: OLW_FIRM_ID
     description: "Stable identifier selected by the installing firm."
@@ -13,6 +13,7 @@ env_requires:
     required: false
     default: "workspace"
 distribution_owned:
+  - .github
   - distribution.yaml
   - SOUL.md
   - .hermes.md
@@ -25,6 +26,13 @@ distribution_owned:
   - schemas
   - policies
   - SECURITY.md
+  - LICENSE
+  - NOTICE
+  - DISCLAIMER.md
+  - DCO.md
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - provenance
   - docs
   - package.json
   - roles
@@ -49,6 +57,8 @@ distribution_owned:
   - scripts/verify-security.mjs
   - scripts/verify-documentation.mjs
   - scripts/demo-synthetic-case.mjs
+  - scripts/build-release.mjs
+  - scripts/verify-release.mjs
   - sbom.cdx.json
   - scripts/olw-hermes
   - scripts/olw-hermes.cmd

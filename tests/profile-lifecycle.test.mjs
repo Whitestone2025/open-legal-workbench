@@ -41,7 +41,7 @@ test("distribution declaration is complete, neutral and deterministic", async ()
   const yaml = await readFile(resolve(sourceRoot, "distribution.yaml"), "utf8");
   const yamlOwned = yaml.split("distribution_owned:\n")[1].match(/^  - (.+)$/gm).map((line) => line.slice(4));
   const config = await readFile(resolve(sourceRoot, "config.yaml"), "utf8");
-  assert.equal(first.version, "0.1.0-dev");
+  assert.equal(first.version, "0.1.0-rc.1");
   assert.equal(first.digest, second.digest);
   assert.deepEqual(first.files, second.files);
   assert.ok(Object.keys(first.files).length > 20);
@@ -88,7 +88,7 @@ test("installed Hermes runtime accepts the distribution inside an ephemeral home
     });
     assert.equal(info.status, 0, `${info.stdout}\n${info.stderr}`);
     assert.match(info.stdout, /open-legal-workbench/);
-    assert.match(info.stdout, /0\.1\.0-dev/);
+    assert.match(info.stdout, /0\.1\.0-rc\.1/);
     assert.equal(info.stdout.includes(resolve(homedir(), ".hermes", "profiles")), false, "ephemeral install must not target the real profile root");
   } finally {
     await cleanup(base);
@@ -171,7 +171,11 @@ test("update and rollback change only distribution files and preserve user state
     const mutableSource = resolve(sandbox.base, "source-v2");
     await cp(sourceRoot, mutableSource, {
       recursive: true,
-      filter: (path) => !path.includes(`${sourceRoot}/.git`) && !path.includes(`${sourceRoot}/node_modules`)
+      filter: (path) => {
+        const relativePath = path.slice(sourceRoot.length).replaceAll("\\", "/");
+        return relativePath !== "/.git" && !relativePath.startsWith("/.git/")
+          && relativePath !== "/node_modules" && !relativePath.startsWith("/node_modules/");
+      }
     });
     await mkdir(resolve(mutableSource, "release"), { recursive: true });
     await writeFile(resolve(mutableSource, "release/marker.txt"), "development-update\n");
@@ -181,7 +185,7 @@ test("update and rollback change only distribution files and preserve user state
     await writeFile(declarationPath, `${JSON.stringify(declaration, null, 2)}\n`);
     const distributionPath = resolve(mutableSource, "distribution.yaml");
     const distributionText = await readFile(distributionPath, "utf8");
-    await writeFile(distributionPath, distributionText.replace("version: 0.1.0-dev", "version: 0.1.1-dev"));
+    await writeFile(distributionPath, distributionText.replace("version: 0.1.0-rc.1", "version: 0.1.1-rc.1"));
     const soulPath = resolve(mutableSource, "SOUL.md");
     await writeFile(soulPath, `${await readFile(soulPath, "utf8")}\nDevelopment update marker.\n`);
 

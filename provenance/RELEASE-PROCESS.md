@@ -1,0 +1,26 @@
+# Reproducible release process
+
+Release archives are built from `runtime/profile/distribution-files.json`, the
+same allowlist used by the isolated profile installer. User-owned state,
+credentials, Git history, private packs and build output are never included.
+
+From a clean signed release-candidate commit:
+
+```bash
+node scripts/verify-release.mjs
+node scripts/build-release.mjs --output dist/release
+git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.1
+```
+
+The builder emits a deterministic `tar.gz`, `SHA256SUMS`, a file manifest and a
+SLSA-shaped provenance statement. Rebuilding the same commit and source tree
+must produce byte-identical archives. The provenance records the Git commit,
+distribution digest, SBOM digest, archive digest, builder identity and exact
+file hashes.
+
+The tag signs the Git object; release checksums bind the generated archive.
+Consumers must verify both and run the profile doctor after installation.
+
+The release signing key fingerprint for this candidate series is
+`SHA256:hgT+xV4iKWTlXFvwYsY3qcauMrlLKnK2rRpB6sbhxx4`. The private key is not
+stored in this repository or in any Hermes profile.

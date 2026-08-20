@@ -8,7 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  core:
+    name: Core / ${{ matrix.os }} / Node ${{ matrix.node }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,5 +21,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: npm run verify
+      - run: npm run test:core
+      - run: node scripts/verify-bootstrap.mjs
+      - run: npm run scan
       - run: npm run security:verify
+
+  render-and-release:
+    name: Render, complete verification and reproducible release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install governed document backends
+        run: sudo apt-get update && sudo apt-get install -y libreoffice poppler-utils
+      - run: npm run test:render
+      - run: npm run verify
+      - run: node scripts/verify-release.mjs
+      - run: node scripts/build-release.mjs --output dist/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-legal-workbench-release-candidate
+          path: dist/release/
+          if-no-files-found: error

@@ -1,10 +1,10 @@
 {
   "name": "open-legal-workbench",
-  "version": "0.1.0-dev",
-  "private": true,
-  "description": "Clean-room bootstrap for a supervised legal operations distribution for Hermes.",
+  "version": "0.1.0-rc.1",
+  "private": false,
+  "description": "Clean-room supervised legal operations distribution for an isolated Hermes profile.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=22"
   },
@@ -15,6 +15,8 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "test:core": "node --test tests/bootstrap.test.mjs tests/capabilities.test.mjs tests/control-plane.test.mjs tests/google-workspace.test.mjs tests/hermes-runtime.test.mjs tests/local-storage.test.mjs tests/packs.test.mjs tests/profile-lifecycle.test.mjs tests/publication-scan.test.mjs tests/release.test.mjs tests/security.test.mjs",
+    "test:render": "node --test tests/document-factory.test.mjs tests/firm-operation.test.mjs",
     "profile:doctor": "node scripts/olw-profile.mjs doctor",
     "scan": "node scripts/scan-publication.mjs .",
     "documents:canary": "node scripts/verify-document-factory.mjs",
@@ -25,6 +27,8 @@
     "security:verify": "node scripts/verify-security.mjs",
     "docs:verify": "node scripts/verify-documentation.mjs",
     "demo": "node scripts/demo-synthetic-case.mjs",
-    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs . && node scripts/generate-sbom.mjs --check && node scripts/verify-security.mjs && node scripts/verify-documentation.mjs"
+    "release:build": "node scripts/build-release.mjs --output dist/release",
+    "release:verify": "node scripts/verify-release.mjs",
+    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs . && node scripts/generate-sbom.mjs --check && node scripts/verify-security.mjs && node scripts/verify-documentation.mjs && node scripts/verify-release.mjs"
   }
 }

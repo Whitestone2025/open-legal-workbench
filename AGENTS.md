@@ -6,8 +6,8 @@ This repository builds a clean-room, installable and isolated Hermes distributio
 
 ## Current phase
 
-- Status: private clean-room construction; isolated Hermes distribution and generic Legal Control Plane implemented.
-- Release: prohibited until the license and release gate is complete.
+- Status: Apache-2.0 release-candidate construction; isolated Hermes distribution and supervised firm operation implemented.
+- Release: candidate artifacts require the OLW-015 release gate; general availability requires the OLW-016 clean-install canary.
 - Runtime: Node.js 22+ using ESM and the standard library unless a dependency is explicitly approved.
 - Repository: independent Git root; never nest or link it to a private predecessor.
 - Active work: exactly one item under `TODOS.md` → `En Progreso`.
@@ -60,7 +60,7 @@ No private predecessor file, product identity, client data, credential, account 
 - Never allow an agent to approve or execute its own external action.
 - Never send, share, invite, sign, file, pay, destroy or publish without the exact required human gate.
 - Never weaken a failing safety check to make a test pass.
-- Never publish while `LICENSE-PENDING.md` exists or `package.json` is private.
+- Never publish a tag whose license clearance, checksums, provenance or release verification is absent.
 
 ## Development workflow
 
@@ -85,8 +85,8 @@ git diff --check
 
 ## Known boundaries
 
-- No effective open-source license exists yet.
-- The development Hermes distribution is installable and lifecycle-tested, but it is not a release candidate.
-- The Legal Control Plane currently uses an in-memory contract store; durable storage and recovery belong to OLW-006.
+- Apache License 2.0 is effective for this independently authored repository; it does not license lawyer-owned packs or third-party software.
+- Version `0.1.0-rc.1` is an evaluation release candidate until OLW-016 passes.
+- The in-memory contract store is a test adapter; durable local storage is the operational baseline.
 - Google Workspace and other connectors are optional and disabled until explicitly configured.
 - Synthetic fixtures are demonstrations, not legal authority or production templates.

@@ -2,7 +2,9 @@
 
 ## Supported versions
 
-No public version is supported during the private bootstrap phase.
+The latest `0.1.x` release candidate receives security fixes. Release
+candidates are evaluation software and do not imply suitability for live legal
+work.
 
 ## Reporting a vulnerability
 
