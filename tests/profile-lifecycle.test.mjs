@@ -41,7 +41,7 @@ test("distribution declaration is complete, neutral and deterministic", async ()
   const yaml = await readFile(resolve(sourceRoot, "distribution.yaml"), "utf8");
   const yamlOwned = yaml.split("distribution_owned:\n")[1].match(/^  - (.+)$/gm).map((line) => line.slice(4));
   const config = await readFile(resolve(sourceRoot, "config.yaml"), "utf8");
-  assert.equal(first.version, "0.1.0-rc.2");
+  assert.equal(first.version, "0.1.0-rc.3");
   assert.equal(first.digest, second.digest);
   assert.deepEqual(first.files, second.files);
   assert.ok(Object.keys(first.files).length > 20);
@@ -88,7 +88,7 @@ test("installed Hermes runtime accepts the distribution inside an ephemeral home
     });
     assert.equal(info.status, 0, `${info.stdout}\n${info.stderr}`);
     assert.match(info.stdout, /open-legal-workbench/);
-    assert.match(info.stdout, /0\.1\.0-rc\.2/);
+    assert.match(info.stdout, /0\.1\.0-rc\.3/);
     assert.equal(info.stdout.includes(resolve(homedir(), ".hermes", "profiles")), false, "ephemeral install must not target the real profile root");
   } finally {
     await cleanup(base);
@@ -201,7 +201,7 @@ test("update and rollback change only distribution files and preserve user state
     await writeFile(declarationPath, `${JSON.stringify(declaration, null, 2)}\n`);
     const distributionPath = resolve(mutableSource, "distribution.yaml");
     const distributionText = await readFile(distributionPath, "utf8");
-    await writeFile(distributionPath, distributionText.replace("version: 0.1.0-rc.2", "version: 0.1.1-rc.1"));
+    await writeFile(distributionPath, distributionText.replace("version: 0.1.0-rc.3", "version: 0.1.1-rc.1"));
     const soulPath = resolve(mutableSource, "SOUL.md");
     await writeFile(soulPath, `${await readFile(soulPath, "utf8")}\nDevelopment update marker.\n`);
 

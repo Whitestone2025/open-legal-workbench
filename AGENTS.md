@@ -86,7 +86,7 @@ git diff --check
 ## Known boundaries
 
 - Apache License 2.0 is effective for this independently authored repository; it does not license lawyer-owned packs or third-party software.
-- Version `0.1.0-rc.2` is the corrected evaluation release candidate; `rc.1` is preserved as a failed canary and must not be promoted.
+- Version `0.1.0-rc.3` is the corrected evaluation release candidate; `rc.1` and `rc.2` are preserved failed canaries and must not be promoted.
 - The in-memory contract store is a test adapter; durable local storage is the operational baseline.
 - Google Workspace and other connectors are optional and disabled until explicitly configured.
 - Synthetic fixtures are demonstrations, not legal authority or production templates.

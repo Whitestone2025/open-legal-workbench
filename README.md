@@ -4,7 +4,7 @@ Open Legal Workbench is a clean-room, supervised legal-operations distribution d
 
 ## Current status
 
-This repository contains the Apache-2.0 licensed `0.1.0-rc.2` Hermes distribution. It is a release candidate for evaluation, not a declaration that the system is ready for an unsupervised or live legal matter. General-availability publication remains gated on the final clean-install canary.
+This repository contains the Apache-2.0 licensed `0.1.0-rc.3` Hermes distribution. It is a release candidate for evaluation, not a declaration that the system is ready for an unsupervised or live legal matter. General-availability publication remains gated on the final clean-install canary.
 
 The bootstrap currently provides:
 

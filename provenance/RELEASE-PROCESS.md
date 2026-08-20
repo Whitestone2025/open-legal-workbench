@@ -9,7 +9,7 @@ From a clean signed release-candidate commit:
 ```bash
 node scripts/verify-release.mjs
 node scripts/build-release.mjs --output dist/release
-git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.2
+git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.3
 ```
 
 The builder emits a deterministic `tar.gz`, `SHA256SUMS`, a file manifest and a

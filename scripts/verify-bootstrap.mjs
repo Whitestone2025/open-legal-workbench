@@ -133,13 +133,13 @@ for (const relativePath of requiredFiles) {
 
 const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 assert.equal(packageJson.name, "open-legal-workbench");
-assert.equal(packageJson.version, "0.1.0-rc.2");
+assert.equal(packageJson.version, "0.1.0-rc.3");
 assert.equal(packageJson.private, false, "release candidate package must be publishable");
 assert.equal(packageJson.license, "Apache-2.0");
 assert.equal(packageJson.type, "module");
 assert.match(packageJson.engines.node, />=22/);
 const distributionYaml = await readFile(resolve(root, "distribution.yaml"), "utf8");
-assert.match(distributionYaml, /^version: 0\.1\.0-rc\.1$/m);
+assert.match(distributionYaml, /^version: 0\.1\.0-rc\.3$/m);
 assert.match(distributionYaml, /^license: "Apache-2\.0"$/m);
 
 const spec = JSON.parse(await readFile(resolve(root, "docs/spec/CAPABILITY-SPEC.json"), "utf8"));
