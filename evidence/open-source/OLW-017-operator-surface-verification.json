@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "story": "OLW-017",
+  "date": "2026-08-19",
+  "releaseCandidate": "0.1.0-rc.4",
+  "publicCommands": [
+    "create-client",
+    "open-matter",
+    "list-clients",
+    "list-matters",
+    "ingest-source",
+    "run-package",
+    "run-status"
+  ],
+  "verification": {
+    "tests": { "passed": 88, "failed": 0 },
+    "bootstrap": { "requiredFiles": 119, "schemas": 19, "ok": true },
+    "documentation": { "markdownFiles": 24, "unresolvedMarkers": 0, "ok": true },
+    "publicationScan": { "filesInspected": 243, "findings": 0, "ok": true },
+    "security": { "npmDependencies": 0, "directConnectorAccessFindings": 0, "ok": true },
+    "gitDiffCheck": true
+  },
+  "scope": "Development source verification. Real isolated profile promotion is OLW-018."
+}

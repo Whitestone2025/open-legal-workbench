@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import test from "node:test";
 import { BrowserPolicy, EXTERNAL_EFFECT_ACTIONS } from "../runtime/browser/browser-policy.mjs";
-import { DESKTOP_TECHNICAL_NAME, desktopEnvironment, desktopPaths, doctorUpstreamDesktop } from "../runtime/hermes/desktop-profile.mjs";
+import { DESKTOP_TECHNICAL_NAME, desktopEnvironment, desktopPaths, doctorUpstreamDesktop, pinDesktopProfile } from "../runtime/hermes/desktop-profile.mjs";
+import { isolatedProcessEnvironment } from "../runtime/hermes/environment-policy.mjs";
 import { configureModelSlots, hermesModelEnvironment, loadModelSlots, recordModelUse, validateModelSlots } from "../runtime/hermes/model-slots.mjs";
 import { readReceiptLedger } from "../runtime/hermes/receipt-ledger.mjs";
 
@@ -111,6 +112,7 @@ test("Desktop environment pins profile, home, userData, workspace, source and mo
     await writeFile(resolve(app, "Contents", "Info.plist"), "fixture\n");
     await writeFile(resolve(app, "Contents", "Resources", "app.asar"), "fixture payload\n");
     await writeFile(resolve(app, "Contents", "MacOS", "Hermes"), "fixture executable\n");
+    await pinDesktopProfile(paths);
     const upstream = await doctorUpstreamDesktop({ root: box.root, appSource: app, hermesSource });
     assert.equal(upstream.ok, true);
     assert.equal(upstream.mode, "upstream-mounted");
@@ -119,4 +121,13 @@ test("Desktop environment pins profile, home, userData, workspace, source and mo
     await rm(box.root, { recursive: true, force: true });
     await rm(upstreamBase, { recursive: true, force: true });
   }
+});
+
+test("Desktop subprocess environment drops unrelated credentials and keeps explicit OLW inputs", () => {
+  const result = isolatedProcessEnvironment({ PATH: "/bin", LANG: "en_US.UTF-8", OPENROUTER_API_KEY: "fixture", RANDOM_TOKEN: "fixture", OLW_GOG_KEYRING_PASSWORD: "fixture" }, { HERMES_HOME: "/isolated/profile" });
+  assert.equal(result.PATH, "/bin");
+  assert.equal(result.HERMES_HOME, "/isolated/profile");
+  assert.equal(result.OLW_GOG_KEYRING_PASSWORD, "fixture");
+  assert.equal(Object.hasOwn(result, "OPENROUTER_API_KEY"), false);
+  assert.equal(Object.hasOwn(result, "RANDOM_TOKEN"), false);
 });

@@ -22,5 +22,6 @@ Do not open a public issue containing credentials, personal data, client facts, 
 - Public, community and registry packs require a trusted Ed25519 signature over the exact manifest digest.
 - Roles, skills and workflows cannot call connectors directly.
 - The committed CycloneDX SBOM must match the deterministic generator.
+- Optional NemoClaw/OpenShell mode must fail closed unless the exact reviewed source and every required sandbox control are attested; it never receives Google OAuth or keyring material.
 
-See [the threat model](docs/security/THREAT-MODEL.md) and [incident response runbook](docs/security/INCIDENT-RESPONSE.md).
+See [the threat model](docs/security/THREAT-MODEL.md), [NemoClaw hardening contract](docs/security/NEMOCLAW-HARDENING.md) and [incident response runbook](docs/security/INCIDENT-RESPONSE.md).

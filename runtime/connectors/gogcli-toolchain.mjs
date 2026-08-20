@@ -3,6 +3,7 @@ import { readFile, realpath } from "node:fs/promises";
 import { resolve } from "node:path";
 import { spawn } from "node:child_process";
 import { assertControl } from "../core/errors.mjs";
+import { isolatedProcessEnvironment } from "../hermes/environment-policy.mjs";
 
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -32,8 +33,7 @@ export function isolatedGogEnvironment({ isolatedRoot, gogHome, keyringPasswordE
   const home = resolve(gogHome);
   assertControl(home.startsWith(`${root}/`), "GOG_HOME_OUTSIDE_PROFILE", "GOG_HOME must be inside the isolated profile root");
   assertControl(parentEnv[keyringPasswordEnv], "MISSING_KEYRING_PASSWORD", "encrypted file keyring password environment is required");
-  return Object.freeze({
-    ...parentEnv,
+  return isolatedProcessEnvironment(parentEnv, {
     GOG_HOME: home,
     GOG_CONFIG_DIR: home,
     GOG_KEYRING_BACKEND: "file",
@@ -43,7 +43,7 @@ export function isolatedGogEnvironment({ isolatedRoot, gogHome, keyringPasswordE
   });
 }
 
-function spawnJson(binaryPath, args, env) {
+export function spawnJson(binaryPath, args, env) {
   return new Promise((resolvePromise, reject) => {
     const child = spawn(binaryPath, args, { env, shell: false, stdio: ["ignore", "pipe", "pipe"] });
     const stdout = [];
@@ -68,6 +68,21 @@ function spawnJson(binaryPath, args, env) {
       }
     });
   });
+}
+
+export async function inspectGogcliBinding({ binaryPath, isolatedRoot, config, parentEnv = process.env, invoke = spawnJson }) {
+  const path = resolve(binaryPath);
+  const env = isolatedGogEnvironment({ isolatedRoot, gogHome: config.gogHome, keyringPasswordEnv: config.keyring.passwordEnv }, parentEnv);
+  const listed = await invoke(path, ["auth", "list", "--json", "--no-input"], env);
+  const accounts = Array.isArray(listed?.accounts) ? listed.accounts : [];
+  const matches = accounts.filter((item) => item?.email === config.account);
+  assertControl(matches.length === 1, "GOOGLE_ACCOUNT_NOT_AUTHORIZED", "configured Google account is not authorized exactly once in the isolated keyring");
+  const runner = createGogcliRunner({ binaryPath: path, isolatedRoot, config, parentEnv, invoke });
+  const principal = await runner(["--account", config.account, "--readonly", "--gmail-no-send", "--no-input", "--json", "people", "me"]);
+  assertControl(principal?.email === config.account, "GOOGLE_ACCOUNT_MISMATCH", "Google principal readback differs from the configured account");
+  const driveRoot = await runner(["--account", config.account, "--readonly", "--gmail-no-send", "--no-input", "--json", "drive", "get", config.driveRootId]);
+  assertControl(driveRoot?.id === config.driveRootId, "DRIVE_ROOT_MISMATCH", "Google Drive root readback differs from the configured root");
+  return Object.freeze({ account: principal.email, driveRootId: driveRoot.id, isolatedAccounts: accounts.length, authorized: true, readbackVerified: true, ok: true });
 }
 
 export function createGogcliRunner({ binaryPath, isolatedRoot, config, parentEnv = process.env, invoke = spawnJson }) {

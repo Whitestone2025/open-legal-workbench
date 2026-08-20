@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "contractId": "olw-lawyer-operator-surface",
+  "commands": [
+    "init",
+    "create-client",
+    "open-matter",
+    "list-clients",
+    "list-matters",
+    "ingest-source",
+    "run-package",
+    "run-status",
+    "configure-models",
+    "install-google-connector",
+    "google-root-plan",
+    "google-root-create",
+    "bind-google",
+    "configure-google",
+    "google-auth",
+    "google-doctor",
+    "import-pack",
+    "activate-pack",
+    "rollback-pack",
+    "verify-packs"
+  ],
+  "requiredOrder": ["firm", "client", "conflict", "engagement", "matter", "run"],
+  "invariants": [
+    "registered-client-and-matter-before-run",
+    "qualified-human-conflict-and-engagement",
+    "operation-bound-to-registered-decision-hashes",
+    "original-is-content-addressed-and-immutable",
+    "source-symlinks-rejected",
+    "exact-scope-on-every-ingest-and-run",
+    "same-input-replay-adds-no-artifact-or-effect",
+    "render-directory-returned-to-operator",
+    "external-effects-remain-zero-before-exact-approval"
+  ]
+}

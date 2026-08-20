@@ -49,6 +49,14 @@ export class FirmOperationEngine {
     return immutable({ ...state, artifacts: [...state.artifacts, { stage, artifactId, versionId, blobId: stored.blobId, sha256: stored.sha256, mediaType: stored.mediaType }] });
   }
 
+  async status(scopeInput) {
+    const scope = exactScope(scopeInput);
+    const paths = this.#paths(scope);
+    assertControl(await exists(paths.state), "RUN_NOT_FOUND", "operation run does not exist");
+    const state = JSON.parse(await readFile(paths.state, "utf8"));
+    return immutable({ state, receipts: await readReceiptLedger(paths.receipts), renderDirectory: paths.output });
+  }
+
   async run(input) {
     const scope = exactScope(input.scope);
     const paths = this.#paths(scope);
@@ -57,7 +65,7 @@ export class FirmOperationEngine {
     if (await exists(paths.state)) {
       const current = JSON.parse(await readFile(paths.state, "utf8"));
       assertControl(current.inputHash === inputHash, "OPERATION_INPUT_CONFLICT", "run scope already binds different input");
-      if (current.status === "awaiting-professional-approval") return immutable({ state: current, receipts: await readReceiptLedger(paths.receipts), replayed: true });
+      if (current.status === "awaiting-professional-approval") return immutable({ state: current, receipts: await readReceiptLedger(paths.receipts), renderDirectory: paths.output, replayed: true });
     }
     assertControl(input.firm.firmId === scope.firmId && input.client.firmId === scope.firmId && input.client.clientId === scope.clientId, "OPERATION_SCOPE_MISMATCH", "firm or client scope mismatch");
     assertControl(input.matter.firmId === scope.firmId && input.matter.clientId === scope.clientId && input.matter.matterId === scope.matterId, "OPERATION_SCOPE_MISMATCH", "matter scope mismatch");
@@ -113,6 +121,6 @@ export class FirmOperationEngine {
     state = await this.#stage({ state, paths, stage: "delivery-plan", actor: input.actors.operator, payload: delivery, note: "Delivery plan prepared only; send and sharing remain unexecuted." });
     state = immutable({ ...state, status: "awaiting-professional-approval" });
     await this.#persist(paths.state, state);
-    return immutable({ state, receipts: await readReceiptLedger(paths.receipts), replayed: false });
+    return immutable({ state, receipts: await readReceiptLedger(paths.receipts), renderDirectory: paths.output, replayed: false });
   }
 }

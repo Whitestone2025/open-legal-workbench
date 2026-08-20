@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "scope": {"firmId":"frm_example001","clientId":"cli_example001","matterId":"mat_example001","runId":"run_example001"},
+  "firm": {"firmId":"frm_example001","displayName":"Example Legal Practice","storageMode":"local"},
+  "client": {"firmId":"frm_example001","clientId":"cli_example001","displayName":"Example Client Company"},
+  "conflict": {"decisionId":"dec_conflict001","outcome":"cleared","actorType":"qualified-human","decidedBy":"lawyer-conflicts","recordHash":"synthetic-conflict-v1"},
+  "engagement": {"decisionId":"dec_engagement001","outcome":"accepted","actorType":"qualified-human","decidedBy":"lawyer-owner","recordHash":"synthetic-engagement-v1"},
+  "matter": {"firmId":"frm_example001","clientId":"cli_example001","matterId":"mat_example001","runId":"run_example001","title":"Synthetic Professional Services Matter"},
+  "original": {"path":"source.txt","mediaType":"text/plain","sourceName":"synthetic-instructions.txt","observedAt":"2031-02-03T10:00:00.000Z"},
+  "intake": {"extractedFacts":[{"factId":"fact_demo001","text":"A synthetic document package was requested.","source":"synthetic-instructions.txt"}],"missing":["Real jurisdiction","Real party identity","Qualified-lawyer instructions"]},
+  "research": {"status":"cannot_assess","question":"Which substantive law applies?","propositions":[],"authorities":[],"reason":"XX-DEMO is synthetic and no legal authority may be inferred."},
+  "documentFiles": ["../documents/professional-services-agreement.json","../documents/statement-of-work.json"],
+  "consistencyKeys": ["providerName","clientName","effectiveDate","currency","fixedFee"],
+  "review": {"status":"review-complete","findings":[],"limitations":["Synthetic jurisdiction","No substantive legal approval"]},
+  "delivery": {"channel":"email-draft","recipient":"client@example.invalid","packageName":"Synthetic professional services package"},
+  "actors": {"operator":"operator","intake":"intake-specialist","researcher":"research-associate","drafter":"drafting-associate","reviewer":"review-lawyer","renderer":"document-specialist"}
+}

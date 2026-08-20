@@ -43,3 +43,22 @@ test("scanner rejects sensitive classes without returning matched values", async
     await rm(temp, { recursive: true });
   }
 });
+
+test("scanner rejects credential filenames, private state roots and private-key material without exposing content", async () => {
+  const temp = await mkdtemp(resolve(tmpdir(), "olw-credential-path-scan-"));
+  try {
+    await mkdir(resolve(temp, "credentials"));
+    await writeFile(resolve(temp, "client_secret_local.json"), "{}\n");
+    await writeFile(resolve(temp, "credentials", "placeholder.txt"), "no token-shaped value\n");
+    const privateKeyMarker = ["-----BEGIN ", "PRIVATE KEY-----"].join("");
+    await writeFile(resolve(temp, "signing.pem"), `${privateKeyMarker}\nsynthetic\n`);
+    const report = await scanTree(temp);
+    assert.equal(report.ok, false);
+    const categories = new Set(report.findings.map((item) => item.category));
+    assert.ok(categories.has("credential_file_path"));
+    assert.ok(categories.has("private_key_material"));
+    assert.equal(JSON.stringify(report).includes("synthetic"), false);
+  } finally {
+    await rm(temp, { recursive: true });
+  }
+});

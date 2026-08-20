@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "name": "NVIDIA NemoClaw",
+  "repository": "https://github.com/NVIDIA/NemoClaw",
+  "documentation": "https://docs.nvidia.com/nemoclaw/latest/",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "commit": "ee7a17696033749cb1e6d201367b6ce69ba0e271",
+  "commitSignatureVerified": true,
+  "maturity": "alpha",
+  "releaseArtifactAvailable": false,
+  "relationship": "optional-external-not-vendored",
+  "automaticInstall": false,
+  "sourcePolicy": "exact-commit-only"
+}

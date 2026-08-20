@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "modeId": "nemoclaw-openshell",
+  "agent": "hermes",
+  "assurance": "reinforced-optional",
+  "boundaries": {
+    "hostControlPlane": ["approvals", "connector-execution", "google-oauth", "receipts", "readback"],
+    "sandboxAgent": ["reasoning", "drafting", "tool-proposals", "workspace-scoped-file-access"],
+    "gateway": ["provider-credential-custody", "l7-egress-policy", "credential-injection"]
+  },
+  "mandatoryControls": [
+    "gatewayCredentialStore",
+    "placeholderSecretsOnly",
+    "l7CredentialInjection",
+    "networkDefaultDeny",
+    "manualApprovals",
+    "unsafeBrowserEvaluationDisabled",
+    "restrictedEvaluation",
+    "capabilityDropRequired",
+    "noNewPrivileges",
+    "readOnlyRoot",
+    "tmpfsForWritableRuntime",
+    "resourceLimits",
+    "exactWorkspaceMountOnly",
+    "dockerSocketAbsent",
+    "hostHomeAbsent",
+    "globalProfilesAbsent",
+    "loopbackDashboardOnly",
+    "googleExecutorHostOnly",
+    "messagingDisabledByDefault"
+  ],
+  "platformControls": {
+    "linux": ["landlockEnforced", "seccompEnforced", "networkNamespaceEnforced"],
+    "darwin": ["openShellSandboxAttested", "vmBoundaryAttested"]
+  },
+  "prohibitedMounts": ["host-home", "global-hermes-profile", "google-keyring", "docker-socket"],
+  "credentialRules": {
+    "rawSecretsInSandbox": false,
+    "googleOauthInSandbox": false,
+    "googleKeyringInSandbox": false,
+    "providerCredentialsReadableByAgent": false
+  },
+  "failurePolicy": "fail-closed",
+  "fallbackMode": "native-isolated-lower-assurance"
+}

@@ -25,12 +25,14 @@ const requiredFiles = [
   "contracts/hermes/runtime.json",
   "contracts/connectors/google-workspace.json",
   "contracts/operations/end-to-end.json",
+  "contracts/operations/lawyer-surface.json",
   "contracts/security/security-baseline.json",
   "DCO.md",
   "DISCLAIMER.md",
   "LICENSE",
   "NOTICE",
   "README.md",
+  "README.es.md",
   "SECURITY.md",
   "SOUL.md",
   "TODOS.md",
@@ -82,8 +84,11 @@ const requiredFiles = [
   "runtime/hermes/desktop-profile.mjs",
   "runtime/browser/browser-policy.mjs",
   "runtime/connectors/gogcli-toolchain.mjs",
+  "runtime/connectors/gogcli-installer.mjs",
+  "runtime/connectors/google-root-bootstrap.mjs",
   "runtime/connectors/google-workspace-policy.mjs",
   "runtime/operations/firm-operation-engine.mjs",
+  "runtime/operations/lawyer-workspace.mjs",
   "runtime/security/pack-signature.mjs",
   "runtime/security/sbom.mjs",
   "schemas/control/approvals.schema.json",
@@ -103,6 +108,7 @@ const requiredFiles = [
   "schemas/hermes/browser-session.schema.json",
   "schemas/connectors/google-workspace.schema.json",
   "schemas/operations/run-state.schema.json",
+  "schemas/operations/lawyer-workspace.schema.json",
   "schemas/security/pack-signature.schema.json",
   "scripts/olw",
   "scripts/olw.cmd",
@@ -133,13 +139,13 @@ for (const relativePath of requiredFiles) {
 
 const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 assert.equal(packageJson.name, "open-legal-workbench");
-assert.equal(packageJson.version, "0.1.0-rc.3");
+assert.equal(packageJson.version, "0.1.0-rc.4");
 assert.equal(packageJson.private, false, "release candidate package must be publishable");
 assert.equal(packageJson.license, "Apache-2.0");
 assert.equal(packageJson.type, "module");
 assert.match(packageJson.engines.node, />=22/);
 const distributionYaml = await readFile(resolve(root, "distribution.yaml"), "utf8");
-assert.match(distributionYaml, /^version: 0\.1\.0-rc\.3$/m);
+assert.match(distributionYaml, /^version: 0\.1\.0-rc\.4$/m);
 assert.match(distributionYaml, /^license: "Apache-2\.0"$/m);
 
 const spec = JSON.parse(await readFile(resolve(root, "docs/spec/CAPABILITY-SPEC.json"), "utf8"));
@@ -181,6 +187,7 @@ const schemaPaths = [
   ,"schemas/hermes/browser-session.schema.json"
   ,"schemas/connectors/google-workspace.schema.json"
   ,"schemas/operations/run-state.schema.json"
+  ,"schemas/operations/lawyer-workspace.schema.json"
   ,"schemas/security/pack-signature.schema.json"
 ];
 for (const schemaPath of schemaPaths) {

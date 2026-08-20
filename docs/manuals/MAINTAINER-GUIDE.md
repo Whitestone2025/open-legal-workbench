@@ -21,6 +21,8 @@ The full suite must remain clean-room: zero publication findings, symlinks or pr
 
 Change contracts and schemas before runtime behavior. Preserve exact scope, append-only/hash-chain records, immutable originals, current-version checks, human gates and readback. New roles or skills receive no connector access. New external dependencies require source, license, pin/checksum, SBOM entry and failure-mode tests.
 
+NemoClaw/OpenShell is an optional external security boundary, not a vendored dependency. Do not install it from a mutable branch or a pipe-to-shell command. Review and pin a signed upstream revision, keep provider credentials in the gateway, keep Google OAuth/keyrings in the host executor, and require the fail-closed `security-doctor` attestation described in [NEMOCLAW-HARDENING.md](../security/NEMOCLAW-HARDENING.md).
+
 ## Versioning and migration
 
 Never overwrite user-owned files during update. Add a migration manifest, dry-run, backup, exact readback, replay test and rollback. Stale distribution files may be removed only when manifest-owned; displaced user state goes to recovery. A schema change without a tested migration is unreleasable.

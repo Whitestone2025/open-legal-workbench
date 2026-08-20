@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "OLW-021",
+  "artifact": "bilingual-public-readme",
+  "observedAt": "2026-08-20T19:50:00Z",
+  "method": {
+    "source": "https://github.com/GLINCKER/claude-code-marketplace/blob/main/skills/documentation/readme-generator/SKILL.md",
+    "skillVersion": "1.0.0",
+    "principalLanguage": "en",
+    "secondaryLanguage": "es"
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "7f4f28cc5682b93d78093e79b41f2dd65761bb568d324905c1943e652303ea05"
+    },
+    {
+      "path": "README.es.md",
+      "sha256": "6d190ec02ad75058f1b9b337a0d74333fe50752d046065a44bac59c063ecc20f"
+    }
+  ],
+  "coverage": [
+    "description",
+    "features",
+    "safety-model",
+    "requirements",
+    "installation",
+    "usage",
+    "synthetic-demo",
+    "lawyer-owned-packs",
+    "document-factory",
+    "google-workspace",
+    "nemoclaw",
+    "update-rollback",
+    "repository-layout",
+    "development-testing",
+    "documentation",
+    "contributing",
+    "security",
+    "license",
+    "acknowledgments"
+  ],
+  "verification": {
+    "testsPassed": 108,
+    "testsFailed": 0,
+    "publicationFilesInspected": 268,
+    "publicationFindings": 0,
+    "markdownFilesInspected": 28,
+    "localLinksVerified": 72,
+    "installedProfileFiles": 240,
+    "installedProfileDigest": "d590122efc0c3e535812c1641a40b325c8113fc30383f97378e6c52ce13db9b1",
+    "installedHashesMatchSource": true,
+    "quickstartCanary": {
+      "stages": 11,
+      "artifacts": 25,
+      "rendered": 8,
+      "approvals": 3,
+      "status": "awaiting-professional-approval"
+    },
+    "externalEffects": 0
+  },
+  "ok": true
+}

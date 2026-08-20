@@ -20,11 +20,35 @@ Before launch, the lawyer configures exactly six slots in `local/model-slots.jso
 
 The configuration file contains no credentials. Provider authentication remains user-owned Hermes state.
 
+The launcher also starts the backend with `--profile open-legal-workbench` and
+passes a reduced environment. Unrelated variables whose names denote API keys,
+tokens, passwords or credentials are removed; only declared `OLW_*` inputs and
+the minimum operating-system environment survive. A provider cannot appear to
+work merely because the shell that launched Desktop contained another tool's
+credential.
+
 ## Internal Browser
 
-Browser sessions are bound to one firm, client, matter, run and purpose. Their state is stored under `browser/sessions/<session-id>`. Read-only navigation, reading, captures and opening artifacts inside the isolated workspace are allowed. Query strings and fragments are not persisted in receipts.
+The supported Desktop surface is Hermes' native preview Browser:
+`open_preview` opens a URL visibly in the in-app **BROWSER** pane and
+`read_preview` reads that same rendered page. External Browser Automation and
+Computer Use toolsets are disabled in this profile because they can start an
+OS browser or bind to an unrelated browser profile. There is no silent Chrome,
+Safari or Browser Use fallback.
+
+Browser observations are bound to one firm, client, matter, run and purpose by
+the control-plane receipt. Read-only navigation, reading, captures and opening
+artifacts inside the isolated workspace are allowed. Query strings and
+fragments are not persisted in receipts.
 
 The Browser policy stops `submit`, `send`, `sign`, `share`, `pay`, `publish`, `upload` and `delete` before execution. A later controlled executor may implement an approved effect, but only after an exact qualified-human approval and with post-effect readback. Browser observation never becomes authority to act.
+
+Model OAuth is the one unavoidable bootstrap boundary: an agent-driven Browser
+session cannot exist before the agent has a model. Hermes therefore uses the
+provider's official device flow under the named isolated profile. The human
+reviews and completes the grant; the resulting credential stays in that
+profile. A live Browser canary must pass immediately afterwards before the
+profile is promoted.
 
 ## Installation sequence
 
@@ -34,4 +58,5 @@ The Browser policy stops `submit`, `send`, `sign`, `share`, `pay`, `publish`, `u
 4. Run `olw-desktop doctor-upstream --root <isolated-root> --app-source <official-Hermes.app> --hermes-source <official-Hermes-source>`.
 5. Launch with `olw-desktop launch-upstream` and the same arguments. Optional distributors may use `install`, `doctor` and `launch` to create a separately identified application copy.
 
-The profile Browser and file preview are the only supported interactive surfaces for this runtime.
+The native Hermes Browser pane and file preview are the only supported
+interactive surfaces for this runtime.

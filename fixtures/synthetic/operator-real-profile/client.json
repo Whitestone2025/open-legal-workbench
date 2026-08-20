@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "firmId": "frm_canary001",
+  "clientId": "cli_rc4canary",
+  "displayName": "RC4 Synthetic Client",
+  "contacts": [{"contactId":"con_rc4canary","displayName":"RC4 Contact","email":"rc4@example.invalid"}],
+  "classification": "synthetic-profile-canary"
+}

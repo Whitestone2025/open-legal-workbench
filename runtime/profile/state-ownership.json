@@ -5,6 +5,7 @@
   "userOwnedDirectories": [
     "home",
     "local",
+    "state",
     "workspace",
     "memories",
     "sessions",

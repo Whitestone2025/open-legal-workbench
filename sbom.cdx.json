@@ -3,13 +3,14 @@
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000001",
   "version": 1,
-  "metadata": {"component":{"type":"application","bom-ref":"pkg:npm/open-legal-workbench@0.1.0-rc.3","name":"open-legal-workbench","version":"0.1.0-rc.3","licenses":[{"license":{"id":"Apache-2.0"}}]}},
+  "metadata": {"component":{"type":"application","bom-ref":"pkg:npm/open-legal-workbench@0.1.0-rc.4","name":"open-legal-workbench","version":"0.1.0-rc.4","licenses":[{"license":{"id":"Apache-2.0"}}]}},
   "components": [
     {"type":"framework","bom-ref":"pkg:generic/hermes-agent@0.20.0","name":"Hermes Agent","version":"0.20.0","licenses":[{"license":{"id":"MIT"}}],"properties":[{"name":"olw:relationship","value":"external-not-vendored"},{"name":"olw:version-policy","value":">=0.20.0"}]},
     {"type":"application","bom-ref":"pkg:github/openclaw/gogcli@0.37.0","name":"gogcli","version":"0.37.0","licenses":[{"license":{"id":"MIT"}}],"hashes":[{"alg":"SHA-256","content":"b17151e7701404a0fa12d4af129b36950904df9532b1a989a9542f704616777e"},{"alg":"SHA-256","content":"8a1c0c2c0264fdc602cce50b44431e10569269f98e054ab55033c652a96b7c61"},{"alg":"SHA-256","content":"905fed0bfabafa5dde7189e50642b3fa31d7fc4aad50a8d27d2b92071d875962"},{"alg":"SHA-256","content":"4abde90c4e74ceb125f3fdd87676ff7958e89f7820978ffa11de26aee06e721c"},{"alg":"SHA-256","content":"e6fc1904c86148f9fb11917e32778e97e0952c0ff2c6c9eef9c1f81125381607"},{"alg":"SHA-256","content":"0634291ba1b4b0cc8a1e37fc3f0c0a01494e6ae35bac6e0a406ebfb7003cffc8"}],"properties":[{"name":"olw:relationship","value":"optional-external-not-vendored"},{"name":"olw:commit","value":"45b5d766e1377cdfff477472832a2dc9e2b45d64"}]},
+    {"type":"framework","bom-ref":"pkg:github/NVIDIA/NemoClaw@0.1.0","name":"NVIDIA NemoClaw","version":"0.1.0","licenses":[{"license":{"id":"Apache-2.0"}}],"properties":[{"name":"olw:relationship","value":"optional-external-not-vendored"},{"name":"olw:commit","value":"ee7a17696033749cb1e6d201367b6ce69ba0e271"},{"name":"olw:maturity","value":"alpha"},{"name":"olw:automatic-install","value":"false"}]},
     {"type":"application","bom-ref":"pkg:generic/libreoffice@runtime","name":"LibreOffice","version":"runtime","properties":[{"name":"olw:relationship","value":"system-pdf-backend"}]},
     {"type":"application","bom-ref":"pkg:generic/poppler@runtime","name":"Poppler","version":"runtime","properties":[{"name":"olw:relationship","value":"system-visual-qa-backend"}]},
     {"type":"platform","bom-ref":"pkg:generic/node@22","name":"Node.js","version":">=22","properties":[{"name":"olw:relationship","value":"runtime"}]}
   ],
-  "dependencies": [{"ref":"pkg:npm/open-legal-workbench@0.1.0-rc.3","dependsOn":["pkg:generic/hermes-agent@0.20.0","pkg:github/openclaw/gogcli@0.37.0","pkg:generic/libreoffice@runtime","pkg:generic/poppler@runtime","pkg:generic/node@22"]}]
+  "dependencies": [{"ref":"pkg:npm/open-legal-workbench@0.1.0-rc.4","dependsOn":["pkg:generic/hermes-agent@0.20.0","pkg:github/openclaw/gogcli@0.37.0","pkg:github/NVIDIA/NemoClaw@0.1.0","pkg:generic/libreoffice@runtime","pkg:generic/poppler@runtime","pkg:generic/node@22"]}]
 }

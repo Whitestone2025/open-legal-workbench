@@ -28,5 +28,5 @@ test("SBOM is deterministic and declares every external runtime boundary", () =>
   const first = buildSbom();
   assert.deepEqual(buildSbom(), first);
   assert.equal(first.bomFormat, "CycloneDX");
-  assert.deepEqual(first.components.map((item) => item.name).sort(), ["Hermes Agent", "LibreOffice", "Node.js", "Poppler", "gogcli"]);
+  assert.deepEqual(first.components.map((item) => item.name).sort(), ["Hermes Agent", "LibreOffice", "NVIDIA NemoClaw", "Node.js", "Poppler", "gogcli"]);
 });

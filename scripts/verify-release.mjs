@@ -37,8 +37,8 @@ assert.equal(sbom.metadata.component.licenses[0].license.id, "Apache-2.0");
 const temporary = await mkdtemp(resolve(tmpdir(), "olw-release-verify-"));
 try {
   const commit = "0123456789abcdef0123456789abcdef01234567";
-  const one = await buildRelease({ sourceRoot: root, outputRoot: resolve(temporary, "one"), sourceCommit: commit, sourceEpoch: 1787097600 });
-  const two = await buildRelease({ sourceRoot: root, outputRoot: resolve(temporary, "two"), sourceCommit: commit, sourceEpoch: 1787097600 });
+  const one = await buildRelease({ sourceRoot: root, outputRoot: resolve(temporary, "one"), sourceCommit: commit, sourceEpoch: 1787097600, testOnlySourceOverride: true });
+  const two = await buildRelease({ sourceRoot: root, outputRoot: resolve(temporary, "two"), sourceCommit: commit, sourceEpoch: 1787097600, testOnlySourceOverride: true });
   assert.equal(one.archiveSha256, two.archiveSha256, "release archive is not reproducible");
   assert.equal(await readFile(resolve(temporary, "one", one.archive), "base64"), await readFile(resolve(temporary, "two", two.archive), "base64"), "release archive bytes differ");
   const requireTag = process.argv.includes("--require-tag");

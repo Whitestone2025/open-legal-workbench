@@ -4,12 +4,14 @@ Release archives are built from `runtime/profile/distribution-files.json`, the
 same allowlist used by the isolated profile installer. User-owned state,
 credentials, Git history, private packs and build output are never included.
 
-From a clean signed release-candidate commit:
+From a clean signed release-candidate commit. The builder itself checks tracked
+and untracked state and refuses to package a dirty tree or accept a caller-
+supplied production commit identity:
 
 ```bash
 node scripts/verify-release.mjs
 node scripts/build-release.mjs --output dist/release
-git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.3
+git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.4
 ```
 
 The builder emits a deterministic `tar.gz`, `SHA256SUMS`, a file manifest and a

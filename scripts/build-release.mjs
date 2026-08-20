@@ -34,6 +34,21 @@ function git(sourceRoot, args, fallback) {
   }
 }
 
+export function assertReleaseSourceState({ commit, epoch, status }) {
+  assert.match(commit, /^[a-f0-9]{40}$/, "release source must resolve to one exact Git commit");
+  assert.ok(Number.isSafeInteger(epoch) && epoch >= 0, "source epoch must be a non-negative integer");
+  assert.ok(status === "", "release source worktree must be clean, including untracked files");
+  return Object.freeze({ commit, epoch });
+}
+
+function liveReleaseSourceState(root) {
+  return assertReleaseSourceState({
+    commit: git(root, ["rev-parse", "HEAD"], "not-a-git-commit"),
+    epoch: Number(git(root, ["show", "-s", "--format=%ct", "HEAD"], "-1")),
+    status: git(root, ["status", "--porcelain=v1", "--untracked-files=all"], "git-status-unavailable")
+  });
+}
+
 function octal(value, width) {
   const encoded = Math.max(0, value).toString(8);
   assert.ok(encoded.length <= width - 1, `tar value ${value} exceeds field`);
@@ -87,14 +102,17 @@ function makeTar(entries) {
   return Buffer.concat(blocks);
 }
 
-export async function buildRelease({ sourceRoot = moduleRoot, outputRoot, sourceCommit, sourceEpoch } = {}) {
+export async function buildRelease({ sourceRoot = moduleRoot, outputRoot, sourceCommit, sourceEpoch, testOnlySourceOverride = false } = {}) {
   assert.ok(outputRoot, "release output root is required");
   const root = resolve(sourceRoot);
   const output = resolve(outputRoot);
   const distribution = await collectDistribution(root);
   assert.match(distribution.version, /^0\.1\.0-rc\.\d+$/, "only a release candidate may be packaged by this recipe");
-  const commit = sourceCommit ?? git(root, ["rev-parse", "HEAD"], "uncommitted-source");
-  const epoch = Number(sourceEpoch ?? git(root, ["show", "-s", "--format=%ct", "HEAD"], "0"));
+  const liveSource = sourceCommit === undefined && sourceEpoch === undefined ? liveReleaseSourceState(root) : null;
+  assert.ok(liveSource || testOnlySourceOverride === true, "source identity overrides are test-only; public builds must use a clean live Git source");
+  const commit = liveSource?.commit ?? sourceCommit;
+  const epoch = liveSource?.epoch ?? Number(sourceEpoch);
+  assert.match(commit, /^[a-f0-9]{40}$/, "source commit must be exact");
   assert.ok(Number.isSafeInteger(epoch) && epoch >= 0, "source epoch must be a non-negative integer");
   const prefix = `open-legal-workbench-${distribution.version}`;
   const files = [];

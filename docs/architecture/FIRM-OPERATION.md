@@ -2,6 +2,12 @@
 
 The operation engine joins the control, storage, research, document and delivery boundaries into one resumable matter-scoped run. It does not turn an agent into a lawyer and it never treats workflow completion as legal approval.
 
+The lawyer-facing entrypoints are `olw create-client`, `olw open-matter`,
+`olw ingest-source`, `olw run-package` and `olw run-status`. The CLI validates
+the installed profile, binds the run to registered conflict and engagement
+decisions, resolves referenced files relative to the operation specification,
+rejects symlinks and reports the exact render directory.
+
 ## Ordered lifecycle
 
 ```text

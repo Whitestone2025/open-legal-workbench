@@ -32,6 +32,9 @@ agent:
   max_turns: 40
   tool_use_enforcement: true
   verify_on_stop: true
+  disabled_toolsets:
+    - browser
+    - computer_use
 
 terminal:
   backend: local
@@ -56,8 +59,8 @@ terminal:
     - OLW_GOG_KEYRING_PASSWORD
 
 browser:
-  backend: browser-use
-  engine: chrome
+  backend: off
+  engine: none
   headed: true
   inactivity_timeout: 300
   record_sessions: false
@@ -125,8 +128,6 @@ platform_toolsets:
     - session_search
     - todo
     - web
-    - browser
-    - computer_use
     - vision
     - delegation
     - kanban

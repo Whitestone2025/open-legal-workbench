@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "OLW-020",
+  "observedAt": "2026-08-20T19:14:00Z",
+  "upstream": {
+    "repository": "https://github.com/NVIDIA/NemoClaw",
+    "documentation": "https://docs.nvidia.com/nemoclaw/latest/",
+    "license": "Apache-2.0",
+    "version": "0.1.0",
+    "commit": "ee7a17696033749cb1e6d201367b6ce69ba0e271",
+    "commitSignatureVerified": true,
+    "maturity": "alpha",
+    "releaseArtifactAvailable": false,
+    "vendored": false,
+    "automaticInstall": false
+  },
+  "architecture": {
+    "agentRuntime": "Hermes inside NemoClaw/OpenShell sandbox",
+    "hostAuthority": ["approvals", "Google OAuth", "connector execution", "receipts", "readback"],
+    "sandboxReceivesGoogleCredentials": false,
+    "sandboxReceivesProviderCredentials": false,
+    "unsafeMountsAllowed": false,
+    "failurePolicy": "fail-closed"
+  },
+  "verification": {
+    "testsPassed": 108,
+    "testsFailed": 0,
+    "publicationFilesInspected": 265,
+    "publicationFindings": 0,
+    "sbomComponents": 6,
+    "documentationMarkdownFiles": 25,
+    "releaseDistributionFiles": 238,
+    "releaseReproducible": true,
+    "installedProfileFiles": 238,
+    "installedProfileDigest": "a0115ae106ddbeb146ae345d54814d9536297aa49b6bfce419663861b014b8da",
+    "installedProfileDoctor": true,
+    "localNemoClawDoctor": "not-installed",
+    "reinforcedProtectionClaimedActive": false,
+    "externalEffects": 0
+  },
+  "ok": true
+}

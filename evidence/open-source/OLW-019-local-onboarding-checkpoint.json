@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "OLW-019",
+  "status": "checkpoint",
+  "observedAt": "2026-08-21T00:33:29Z",
+  "localOnboarding": {
+    "generatedFileKeyringSecret": true,
+    "secretMode": "0600",
+    "secretPrinted": false,
+    "keychainUsed": false,
+    "globalGogHomeUsed": false,
+    "ambientCredentialPropagation": false,
+    "restrictedAuthWrapper": true,
+    "isolatedAccounts": 0
+  },
+  "installedProfile": {
+    "distributionVersion": "0.1.0-rc.4",
+    "sourceDigest": "dd4afd9c49124a6cdb8d3369f9007457c2c0b839f15dfaac9c7830c23bb7761d",
+    "filesInstalled": 234,
+    "doctor": true,
+    "protectedProfileVerification": true
+  },
+  "verification": {
+    "testsPassed": 102,
+    "testsFailed": 0,
+    "publicationFindings": 0,
+    "documentation": true,
+    "security": true,
+    "diffCheck": true,
+    "credentialPathGuards": true,
+    "privateKeyMaterialGuards": true,
+    "repositoryCredentialArtifacts": 0,
+    "oauthDesktopStaging": true,
+    "authArgumentAllowlist": true,
+    "neutralOnboardingCanary": true
+  },
+  "cleanInstallCanary": {
+    "platform": "darwin-arm64",
+    "version": "0.37.0",
+    "commit": "45b5d766",
+    "archiveSha256": "8a1c0c2c0264fdc602cce50b44431e10569269f98e054ab55033c652a96b7c61",
+    "downloadedAfterChecksumPin": true,
+    "installedReadback": true,
+    "secondRunDownloaded": false,
+    "secondRunReplayed": true
+  },
+  "privateRootBootstrap": {
+    "twoPhaseExactHash": true,
+    "accountAuthorizationExact": true,
+    "createOnlyWhenAbsent": true,
+    "ambiguousMatchFailsClosed": true,
+    "liveReadbackRequired": true,
+    "receiptMode": "0600",
+    "syntheticReplayExternalEffects": 0,
+    "liveExecutionPending": true
+  },
+  "liveGoogle": {
+    "oauthAuthorized": false,
+    "driveRootBound": false,
+    "readbackVerified": false,
+    "externalEffects": 0,
+    "nextGate": "explicit contemporaneous authorization for persistent test-account access"
+  },
+  "ok": false
+}

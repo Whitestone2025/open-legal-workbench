@@ -35,8 +35,17 @@ test("repository has effective Apache-2.0 release-candidate metadata", async () 
   const license = await readFile(resolve(root, "LICENSE"), "utf8");
   const clearance = await readFile(resolve(root, "docs/compliance/LICENSE-CLEARANCE.md"), "utf8");
   assert.equal(packageJson.private, false);
-  assert.equal(packageJson.version, "0.1.0-rc.3");
+  assert.equal(packageJson.version, "0.1.0-rc.4");
   assert.equal(packageJson.license, "Apache-2.0");
   assert.match(license, /Apache License\s+Version 2\.0/);
   assert.match(clearance, /Decision: Apache-2\.0/);
+});
+
+test("Hermes Desktop is constrained to its native visible Browser pane", async () => {
+  const config = await readFile(resolve(root, "config.yaml"), "utf8");
+  const instructions = await readFile(resolve(root, ".hermes.md"), "utf8");
+  assert.match(config, /disabled_toolsets:\n\s+- browser\n\s+- computer_use/);
+  assert.match(config, /browser:\n\s+backend: off/);
+  assert.match(instructions, /native `open_preview` and `read_preview`/);
+  assert.match(instructions, /`browser_exec`,\nComputer Use, Chrome, Safari and any external browser are forbidden fallbacks/);
 });

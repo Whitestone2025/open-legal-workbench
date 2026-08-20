@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "scope": {"firmId":"frm_canary001","clientId":"cli_rc4canary","matterId":"mat_rc4canary","runId":"run_rc4canary"},
+  "firm": {"firmId":"frm_canary001","displayName":"Open Legal Workbench Canary","storageMode":"local"},
+  "client": {"firmId":"frm_canary001","clientId":"cli_rc4canary","displayName":"RC4 Synthetic Client"},
+  "conflict": {"decisionId":"dec_rc4conflict","outcome":"cleared","actorType":"qualified-human","decidedBy":"lawyer-conflicts","recordHash":"rc4-conflict-v1"},
+  "engagement": {"decisionId":"dec_rc4engagement","outcome":"accepted","actorType":"qualified-human","decidedBy":"lawyer-owner","recordHash":"rc4-engagement-v1"},
+  "matter": {"firmId":"frm_canary001","clientId":"cli_rc4canary","matterId":"mat_rc4canary","runId":"run_rc4canary","title":"RC4 Synthetic Profile Matter"},
+  "original": {"path":"source.txt","mediaType":"text/plain","sourceName":"rc4-synthetic-instructions.txt","observedAt":"2031-02-04T10:00:00.000Z"},
+  "intake": {"extractedFacts":[{"factId":"fact_rc4canary","text":"A synthetic profile-promotion package was requested.","source":"rc4-synthetic-instructions.txt"}],"missing":["Real jurisdiction","Real party identity","Qualified-lawyer instructions"]},
+  "research": {"status":"cannot_assess","question":"Which substantive law applies?","propositions":[],"authorities":[],"reason":"XX-DEMO is synthetic and no legal authority may be inferred."},
+  "documentFiles": ["../documents/professional-services-agreement.json","../documents/statement-of-work.json"],
+  "consistencyKeys": ["providerName","clientName","effectiveDate","currency","fixedFee"],
+  "review": {"status":"review-complete","findings":[],"limitations":["Synthetic jurisdiction","No substantive legal approval"]},
+  "delivery": {"channel":"email-draft","recipient":"rc4@example.invalid","packageName":"RC4 synthetic professional services package"},
+  "actors": {"operator":"operator","intake":"intake-specialist","researcher":"research-associate","drafter":"drafting-associate","reviewer":"review-lawyer","renderer":"document-specialist"}
+}

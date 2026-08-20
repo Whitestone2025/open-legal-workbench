@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/operations/lawyer-workspace.schema.json",
+  "title": "Lawyer workspace records",
+  "type": "object",
+  "required": ["schemaVersion", "recordType", "scope", "contentHash"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "recordType": {"enum": ["client", "matter", "run", "source"]},
+    "scope": {"$ref": "../domain/scope.schema.json"},
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

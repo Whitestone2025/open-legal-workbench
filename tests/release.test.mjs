@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildRelease } from "../scripts/build-release.mjs";
+import { assertReleaseSourceState, buildRelease } from "../scripts/build-release.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
 test("release archive, manifest, checksums and provenance are deterministic", async () => {
   const temporary = await mkdtemp(resolve(tmpdir(), "olw-release-test-"));
   try {
-    const options = { sourceRoot: root, sourceCommit: "0123456789abcdef0123456789abcdef01234567", sourceEpoch: 1787097600 };
+    const options = { sourceRoot: root, sourceCommit: "0123456789abcdef0123456789abcdef01234567", sourceEpoch: 1787097600, testOnlySourceOverride: true };
     const first = await buildRelease({ ...options, outputRoot: resolve(temporary, "first") });
     const second = await buildRelease({ ...options, outputRoot: resolve(temporary, "second") });
     assert.equal(first.archiveSha256, second.archiveSha256);
@@ -24,4 +24,12 @@ test("release archive, manifest, checksums and provenance are deterministic", as
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }
+});
+
+test("public release source identity is exact and rejects dirty or unavailable Git state", () => {
+  const clean = { commit: "a".repeat(40), epoch: 1787097600, status: "" };
+  assert.deepEqual(assertReleaseSourceState(clean), { commit: clean.commit, epoch: clean.epoch });
+  assert.throws(() => assertReleaseSourceState({ ...clean, status: " M README.md" }), /must be clean/);
+  assert.throws(() => assertReleaseSourceState({ ...clean, commit: "uncommitted-source" }), /exact Git commit/);
+  assert.throws(() => assertReleaseSourceState({ ...clean, epoch: -1 }), /non-negative/);
 });

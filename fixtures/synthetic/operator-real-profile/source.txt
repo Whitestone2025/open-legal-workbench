@@ -1,0 +1,1 @@
+Synthetic RC4 instructions supplied by the fictional client for a profile-promotion canary.

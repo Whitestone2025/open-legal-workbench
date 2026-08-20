@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "threatActors": ["malicious-pack-author", "compromised-dependency", "cross-matter-operator", "prompt-injection-source", "stolen-local-session", "overprivileged-connector"],
+  "threatActors": ["malicious-pack-author", "compromised-dependency", "cross-matter-operator", "prompt-injection-source", "stolen-local-session", "overprivileged-connector", "sandbox-escape"],
   "protectedAssets": ["client-confidentiality", "matter-isolation", "original-evidence", "legal-authority-lineage", "credentials", "approval-integrity", "artifact-integrity"],
-  "mandatoryControls": ["deny-by-default", "exact-scope", "immutable-originals", "hash-chained-ledgers", "signed-external-packs", "publication-scan", "deterministic-sbom", "no-sensitive-telemetry", "no-direct-connector-access", "incident-containment-without-destruction"],
+  "mandatoryControls": ["deny-by-default", "exact-scope", "immutable-originals", "hash-chained-ledgers", "signed-external-packs", "publication-scan", "deterministic-sbom", "no-sensitive-telemetry", "no-direct-connector-access", "incident-containment-without-destruction", "optional-sandbox-fails-closed"],
   "telemetry": {"sensitivePayloads": false, "clientIdentifiers": false, "matterIdentifiers": false, "browserState": false, "credentials": false},
   "connectorAuthority": {"roles": "none", "skills": "none", "workflows": "prepare-only", "executors": "exactly-allowlisted"}
 }

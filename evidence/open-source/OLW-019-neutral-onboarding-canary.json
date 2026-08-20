@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "OLW-019",
+  "observedAt": "2026-08-21T00:41:00Z",
+  "verifier": "neutral-onboarding",
+  "distributionVersion": "0.1.0-rc.4",
+  "filesInstalled": 234,
+  "connector": {
+    "version": "0.37.0",
+    "commit": "45b5d766",
+    "downloadedFromPinnedUpstream": true
+  },
+  "credentialBoundary": {
+    "inheritedGoogleAccounts": 0,
+    "repositoryCredentials": 0,
+    "stagedCredentialPrivate": true,
+    "credentialContentPrinted": false,
+    "keyringSecretPrinted": false,
+    "profileUpdatePreservedPrivateState": true
+  },
+  "gates": {
+    "unauthorizedDoctorResult": "GOOGLE_ACCOUNT_NOT_AUTHORIZED",
+    "profileDoctor": true,
+    "externalEffects": 0
+  },
+  "liveOptIn": {
+    "accountAuthorized": false,
+    "driveRootCreated": false,
+    "readonlyReadback": false,
+    "draftOnlyReplay": false,
+    "status": "lawyer-owned-post-install-opt-in-not-a-public-release-input"
+  },
+  "ok": true
+}

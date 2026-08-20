@@ -1,5 +1,5 @@
 name: open-legal-workbench
-version: 0.1.0-rc.3
+version: 0.1.0-rc.4
 description: "Supervised legal operations workbench for an isolated Hermes profile."
 hermes_requires: ">=0.20.0"
 author: "Open Legal Workbench contributors"
@@ -20,6 +20,7 @@ distribution_owned:
   - config.yaml
   - profile.yaml
   - README.md
+  - README.es.md
   - mcp.json
   - .env.template
   - contracts
@@ -48,10 +49,13 @@ distribution_owned:
   - scripts/olw
   - scripts/olw.cmd
   - scripts/olw.mjs
+  - scripts/olw-google-auth.mjs
   - scripts/olw-render.mjs
   - scripts/olw-desktop.mjs
   - scripts/verify-hermes-runtime.mjs
   - scripts/verify-google-workspace.mjs
+  - scripts/verify-neutral-onboarding.mjs
+  - scripts/verify-readme-quickstart.mjs
   - scripts/verify-firm-operation.mjs
   - scripts/generate-sbom.mjs
   - scripts/verify-security.mjs

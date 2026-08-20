@@ -47,6 +47,16 @@ function isLicenseContext(relativePath, allowed) {
   return allowed.some((entry) => relativePath === entry || relativePath.startsWith(`${entry}/`));
 }
 
+function credentialPathReason(relativePath, rules) {
+  const normalized = relativePath.replaceAll("\\", "/");
+  const segments = normalized.split("/");
+  const fileName = segments.at(-1).toLowerCase();
+  if ((rules.forbiddenExactPaths ?? []).some((entry) => normalized.toLowerCase() === entry.toLowerCase())) return "exact";
+  if ((rules.forbiddenRootDirectories ?? []).some((entry) => segments[0].toLowerCase() === entry.toLowerCase())) return "root-directory";
+  if ((rules.forbiddenFileNamePatterns ?? []).some((pattern) => new RegExp(pattern, "i").test(fileName))) return "filename";
+  return null;
+}
+
 function scanText(text, relativePath, policy) {
   const findings = [];
   const fingerprintIndex = new Map(policy.fingerprints.map((item) => [`${item.mode}:${item.sha256}`, item.category]));
@@ -85,6 +95,8 @@ function scanText(text, relativePath, policy) {
   for (const match of text.match(secretPattern) ?? []) {
     findings.push(finding("possible_secret", relativePath, match));
   }
+  const privateKeyPattern = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g;
+  for (const match of text.match(privateKeyPattern) ?? []) findings.push(finding("private_key_material", relativePath, match));
 
   const curpPattern = /\b[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]\b/g;
   for (const match of text.match(curpPattern) ?? []) findings.push(finding("possible_personal_identifier", relativePath, match.toLowerCase()));
@@ -122,6 +134,8 @@ export async function scanTree(inputRoot = moduleRoot) {
       findings.push(finding("symlink", entry.relativePath, entry.relativePath));
       continue;
     }
+    const credentialPath = credentialPathReason(entry.relativePath, policy.rules);
+    if (credentialPath) findings.push(finding("credential_file_path", entry.relativePath, credentialPath));
     const extension = extname(entry.relativePath).toLowerCase();
     if (binaryExtensions.has(extension)) {
       findings.push(finding("binary_asset", entry.relativePath, extension));

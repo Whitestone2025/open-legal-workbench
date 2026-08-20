@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "story": "OLW-018",
+  "date": "2026-08-19",
+  "profile": {
+    "root": "~/.hermes-open-legal-workbench",
+    "profileId": "open-legal-workbench",
+    "distributionVersion": "0.1.0-rc.4",
+    "sourceDigest": "1acf8f2f804c783f44c333cba64b395763f238513116386467cb3e44525fd4f3",
+    "filesInstalled": 228,
+    "updateCount": 15,
+    "backupIds": [
+      "update-20260820042526185-9a9bf98da1d4",
+      "update-20260820042845952-c053ec0916f2",
+      "update-20260820044630639-0ed57f5fa5e6",
+      "update-20260820044752176-ba67dfb501ce",
+      "update-20260820045449235-a524f5673a5b",
+      "update-20260820050104299-24f93c81cf8d",
+      "update-20260820051025951-f863fdb83938",
+      "update-20260820051800708-ea2da7868c09"
+    ],
+    "doctor": true,
+    "userStateUnchangedAcrossDistributionPromotion": true
+  },
+  "installedCliCanary": {
+    "clientCreated": true,
+    "matterOpened": true,
+    "immutableOriginalIngested": true,
+    "stages": 11,
+    "artifacts": 25,
+    "renders": 8,
+    "status": "awaiting-professional-approval",
+    "replay": true,
+    "externalEffects": 0
+  },
+  "desktop": {
+    "mode": "upstream-mounted",
+    "officialPayload": true,
+    "isolatedUserData": true,
+    "modelSlotsConfigured": true,
+    "profileVisible": true,
+    "workspaceRefreshShowsControlAndLegalStore": true,
+    "renderedAgreementVisible": true
+  },
+  "internalBrowser": {
+    "supportedSurface": "Hermes Desktop native BROWSER pane",
+    "openTool": "open_preview",
+    "readTool": "read_preview",
+    "browserAutomationToolsetDisabled": true,
+    "computerUseToolsetDisabled": true,
+    "externalOsBrowserFallbackForbidden": true,
+    "isolatedModelAuthentication": "openai-codex OAuth stored only in the named profile",
+    "sessionId": "20260819_231838_c0fd24",
+    "url": "https://example.com/",
+    "observedTitle": "Example Domain",
+    "nativeOpenSucceeded": true,
+    "nativeReadSucceeded": true,
+    "browserExecCalls": 0,
+    "computerUseCalls": 0,
+    "externalEffects": 0,
+    "conversationalCanary": "passed"
+  },
+  "isolation": {
+    "googleWorkspaceProfileFilesModified": 0,
+    "softwareEngineerProfileFilesModified": 0,
+    "privateLegalProfileFilesModified": 0,
+    "protectedFilesCompared": 1467,
+    "candidateFullVerificationPassedInsideIsolationAudit": true
+  },
+  "desktopIsolationRepair": {
+    "activeProfilePinned": "open-legal-workbench",
+    "backendProfileArgument": true,
+    "rootFallbackAuthAbsent": true,
+    "unrelatedCredentialEnvironmentScrubbed": true,
+    "misroutedDefaultProfileFilesQuarantinedRecoverably": 12
+  },
+  "rejectedBrowserPath": {
+    "finding": "browser_exec can start an external Chrome profile and is not the embedded Hermes Browser",
+    "action": "disabled Browser Automation and Computer Use toolsets; retained native open_preview/read_preview only",
+    "externalWritesObserved": 0
+  },
+  "regressionFixed": "Installed lawyer CLI no longer treats its own distribution path as a nested source repository.",
+  "ok": true
+}

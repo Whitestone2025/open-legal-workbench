@@ -18,6 +18,9 @@
     "rejectAbsoluteUserPaths": true,
     "rejectExternalResourceIds": true,
     "rejectPrivateProgramIds": true,
+    "forbiddenExactPaths": [".env", "auth.json"],
+    "forbiddenRootDirectories": ["credentials", "state", "workspace", "memories", "sessions", "logs", "browser", "local"],
+    "forbiddenFileNamePatterns": ["^client_secret.*\\.json$", "^credentials.*\\.json$", "^refresh_token.*\\.json$", "^oauth-token.*\\.json$", ".*\\.(?:pem|key)$"],
     "allowLicenseNamesIn": ["LICENSE", "NOTICE", "docs/compliance"]
   }
 }

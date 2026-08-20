@@ -59,14 +59,16 @@ function safeJoin(base, relativePath) {
   return output;
 }
 
-function validateIsolatedRoot(inputRoot, sourceRoot) {
+function validateIsolatedRoot(inputRoot, sourceRoot, { allowInstalledSource = false } = {}) {
   assert.ok(inputRoot, "--root is required");
   const root = resolve(inputRoot);
   assert.notEqual(root, parse(root).root, "filesystem root is not an allowed isolated root");
   assert.notEqual(root, resolve(homedir()), "user home is too broad for an isolated root");
-  assert.notEqual(root, resolve(sourceRoot), "source repository cannot be the isolated root");
-  assert.equal(within(sourceRoot, root), false, "isolated root cannot be nested in source repository");
-  assert.equal(within(root, sourceRoot), false, "source repository cannot be nested in the isolated root");
+  if (!allowInstalledSource) {
+    assert.notEqual(root, resolve(sourceRoot), "source repository cannot be the isolated root");
+    assert.equal(within(sourceRoot, root), false, "isolated root cannot be nested in source repository");
+    assert.equal(within(root, sourceRoot), false, "source repository cannot be nested in the isolated root");
+  }
   return root;
 }
 
@@ -199,7 +201,7 @@ function makeInstallManifest(distribution, previous = {}) {
 }
 
 export async function inspectProfile({ root: rootInput, source = scriptRoot } = {}) {
-  const root = validateIsolatedRoot(rootInput, source);
+  const root = validateIsolatedRoot(rootInput, source, { allowInstalledSource: true });
   const profileRoot = profileRootFor(root);
   const checks = {
     manifestPresent: await exists(manifestPath(profileRoot)),
@@ -299,6 +301,10 @@ export async function updateProfile({ root: rootInput, source = scriptRoot } = {
   const distribution = await collectDistribution(source);
   const root = validateIsolatedRoot(rootInput, distribution.sourceRoot);
   const profileRoot = profileRootFor(root);
+  // A newer distribution may add user-owned directories. Creating those
+  // empty directories is a safe, idempotent migration and must happen before
+  // the pre-update doctor evaluates the new ownership declaration.
+  await ensureUserState(profileRoot, distribution.ownership);
   const doctorBefore = await inspectProfile({ root, source: distribution.sourceRoot });
   assert.equal(doctorBefore.ok, true, `pre-update doctor failed: ${doctorBefore.errors.join("; ")}`);
   const current = await readJson(manifestPath(profileRoot));

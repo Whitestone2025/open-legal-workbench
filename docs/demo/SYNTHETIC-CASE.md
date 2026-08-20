@@ -6,6 +6,25 @@ This demo proves the operating path without using real law, clients, credentials
 node scripts/demo-synthetic-case.mjs --workspace ./demo-workspace
 ```
 
+To exercise the same lifecycle through the public lawyer surface, first install
+and initialize a temporary profile, then run:
+
+```sh
+scripts/olw create-client --root <isolated-root> \
+  --file fixtures/synthetic/operator/client.json --actor-id lawyer-owner
+scripts/olw open-matter --root <isolated-root> \
+  --file fixtures/synthetic/operator/matter.json --actor-id lawyer-owner
+scripts/olw ingest-source --root <isolated-root> \
+  --scope-file fixtures/synthetic/operator/scope.json \
+  --file fixtures/synthetic/operator/source.txt --media-type text/plain \
+  --source-name synthetic-instructions.txt \
+  --observed-at 2031-02-03T10:00:00.000Z --actor-id intake-specialist
+scripts/olw run-package --root <isolated-root> \
+  --file fixtures/synthetic/operator/run-package.json --actor-id lawyer-owner
+scripts/olw run-status --root <isolated-root> \
+  --scope-file fixtures/synthetic/operator/scope.json
+```
+
 Expected result:
 
 - 11 ordered stages;
