@@ -70,6 +70,8 @@ The supported interactive surface is a dedicated Hermes Desktop application. See
 
 Google Workspace is optional and disabled until the lawyer binds an explicit account and Drive root. Its adapter is read-only/draft-only by default and requires exact approval, a separate executor, readback and receipts for controlled writes. See [GOOGLE-WORKSPACE.md](docs/architecture/GOOGLE-WORKSPACE.md).
 
+The complete local operation—from firm/client/conflict/engagement through intake, research, drafting, independent review, render and delivery planning—is implemented as a replay-safe supervised run. See [FIRM-OPERATION.md](docs/architecture/FIRM-OPERATION.md).
+
 ## Safety boundary
 
 The workbench may organize evidence, prepare research and draft documents. A qualified professional remains responsible for advice, strategy, approval, signature, delivery and filing. External effects are denied by default and require a separate, exact authorization and executor.

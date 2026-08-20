@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "operationId": "complete-supervised-matter",
+  "stages": ["firm", "client", "conflict", "engagement", "matter", "ingest", "research", "draft", "review", "render", "delivery-plan"],
+  "gates": {
+    "conflict": "qualified-human-clearance",
+    "engagement": "qualified-human-acceptance",
+    "research": "sources-or-cannot-assess",
+    "review": "actor-separate-from-drafter",
+    "delivery-plan": "prepare-only-no-external-effect"
+  },
+  "requiredRecords": ["state", "notes", "events", "artifact-versions", "human-decisions", "receipts"],
+  "terminalState": "awaiting-professional-approval"
+}

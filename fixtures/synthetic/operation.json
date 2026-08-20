@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "scope": {"firmId":"frm_example001","clientId":"cli_example001","matterId":"mat_example001","runId":"run_example001"},
+  "conflict": {"decisionId":"dec_conflict001","outcome":"cleared","actorType":"qualified-human","decidedBy":"lawyer-conflicts","recordHash":"synthetic-conflict-v1"},
+  "engagement": {"decisionId":"dec_engagement001","outcome":"accepted","actorType":"qualified-human","decidedBy":"lawyer-owner","recordHash":"synthetic-engagement-v1"},
+  "actors": {"operator":"operator","intake":"intake-specialist","researcher":"research-associate","drafter":"drafting-associate","reviewer":"review-lawyer","renderer":"document-specialist"},
+  "disclaimer": "Synthetic operation only. It contains no real client, authority, advice, delivery or external effect."
+}
