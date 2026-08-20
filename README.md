@@ -17,6 +17,8 @@ The bootstrap currently provides:
 - verified install, integrity diagnosis, idempotent update, backup and rollback;
 - an exact-scope Legal Control Plane with immutable versions and hash-chained events;
 - exact approvals, deny-by-default policy, separate executors, readback and idempotent receipts.
+- local content-addressed originals and artifact versions with an append-only matter ledger;
+- reconstructible indexes, verified backups, reversible restore and read-only-source migration.
 
 ## Development installation
 

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "contractId": "canonical-storage-backend",
+  "operations": [
+    "initialize-matter",
+    "put-original",
+    "put-artifact-version",
+    "read-verified-blob",
+    "append-ledger-entry",
+    "rebuild-index",
+    "verify-matter",
+    "backup-matter",
+    "restore-matter",
+    "plan-migration",
+    "execute-migration"
+  ],
+  "invariants": [
+    "matter-scope-required",
+    "content-addressed-blobs",
+    "originals-never-overwritten",
+    "artifact-version-key-immutable",
+    "ledger-append-only-hash-chain",
+    "index-reconstructible-from-ledger",
+    "single-writer-matter-lock",
+    "backup-manifest-hash-readback",
+    "restore-preserves-displaced-state",
+    "migration-source-never-mutated",
+    "migration-replay-idempotent",
+    "path-traversal-and-symlink-denied"
+  ],
+  "persistenceBoundary": {
+    "canonical": ["ledger.ndjson", "blobs"],
+    "derived": ["index.json"],
+    "recoverable": ["backups", "recovery"],
+    "ephemeral": ["locks", "staging"]
+  }
+}
+

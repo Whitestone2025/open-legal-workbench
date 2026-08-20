@@ -18,6 +18,7 @@ const requiredFiles = [
   "contracts/approvals/approval-binding.json",
   "contracts/domain/entities.json",
   "contracts/execution/control-plane.json",
+  "contracts/storage/backend.json",
   "DCO.md",
   "DISCLAIMER.md",
   "LICENSE-PENDING.md",
@@ -28,6 +29,8 @@ const requiredFiles = [
   "TODOS.md",
   "docs/decisions/ADR-0001-clean-room.md",
   "docs/decisions/ADR-0002-profile-state-ownership.md",
+  "docs/decisions/ADR-0004-local-storage-ledger.md",
+  "docs/architecture/LOCAL-STORAGE.md",
   "docs/spec/CAPABILITY-SPEC.json",
   "fixtures/synthetic/client.json",
   "fixtures/synthetic/firm.json",
@@ -49,10 +52,14 @@ const requiredFiles = [
   "runtime/core/legal-control-plane.mjs",
   "runtime/core/policy-engine.mjs",
   "runtime/core/scope.mjs",
+  "runtime/storage/local-storage-backend.mjs",
   "schemas/control/approvals.schema.json",
   "schemas/control/effects-events.schema.json",
   "schemas/domain/artifacts.schema.json",
   "schemas/domain/scope.schema.json",
+  "schemas/storage/index.schema.json",
+  "schemas/storage/ledger.schema.json",
+  "schemas/storage/migration-manifest.schema.json",
   "scripts/olw-hermes",
   "scripts/olw-hermes.cmd",
   "scripts/olw-launch.mjs",
@@ -90,12 +97,20 @@ const authority = JSON.parse(await readFile(resolve(root, "policies/authority.js
 assert.equal(authority.default, "deny");
 const authorityKinds = [...authority.prepareOnly, ...authority.humanOnly, ...authority.controlledExternal];
 assert.equal(new Set(authorityKinds).size, authorityKinds.length, "authority classes must not overlap");
+const storage = JSON.parse(await readFile(resolve(root, "contracts/storage/backend.json"), "utf8"));
+assert.deepEqual(storage.persistenceBoundary.canonical, ["ledger.ndjson", "blobs"]);
+for (const invariant of ["originals-never-overwritten", "ledger-append-only-hash-chain", "index-reconstructible-from-ledger", "restore-preserves-displaced-state", "migration-source-never-mutated", "path-traversal-and-symlink-denied"]) {
+  assert.ok(storage.invariants.includes(invariant), `storage contract must include ${invariant}`);
+}
 
 const schemaPaths = [
   "schemas/domain/scope.schema.json",
   "schemas/domain/artifacts.schema.json",
   "schemas/control/approvals.schema.json",
-  "schemas/control/effects-events.schema.json"
+  "schemas/control/effects-events.schema.json",
+  "schemas/storage/index.schema.json",
+  "schemas/storage/ledger.schema.json",
+  "schemas/storage/migration-manifest.schema.json"
 ];
 for (const schemaPath of schemaPaths) {
   const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));

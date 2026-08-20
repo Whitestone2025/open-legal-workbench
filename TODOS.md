@@ -2,11 +2,10 @@
 
 ## En Progreso
 
-- [ ] OLW-006 — Implement local storage, artifacts, ledger and migration.
+- [ ] OLW-007 — Author 11 roles, 39 skills and eight workflows clean-room.
 
 ## Pendientes
 
-- [ ] OLW-007 — Author 11 roles, 39 skills and eight workflows clean-room.
 - [ ] OLW-008 — Implement packs, trust pipeline and onboarding.
 - [ ] OLW-009 — Implement a neutral portable document factory.
 - [ ] OLW-010 — Implement Hermes Desktop and internal Browser experience.
@@ -25,6 +24,7 @@
 
 ## Hecho
 
+- [x] OLW-006 — Implemented content-addressed originals and artifact versions, an append-only hash-chained matter ledger, reconstructible indexes, exact verified backups, reversible restore and read-only-source idempotent migration.
 - [x] OLW-005 — Implemented exact scope, immutable artifacts, hash-chained events, deny-by-default policy, exact approvals, separate executors, readback and idempotent receipts.
 - [x] OLW-004 — Built and verified the native Hermes distribution, isolated cross-platform launcher, integrity doctor, idempotent install/update, backup, rollback and symlink defenses.
 - [x] OLW-003 — Created the independent clean-room repository with governance, synthetic fixtures, publication scanning, tests and multiplatform CI.

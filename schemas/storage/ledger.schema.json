@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/storage/ledger.schema.json",
+  "title": "Append-only matter storage ledger entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ledgerVersion", "entryId", "scope", "sequence", "type", "actorId", "occurredAt", "payload", "payloadHash", "previousHash", "entryHash"],
+  "properties": {
+    "ledgerVersion": {"const": "1.0"},
+    "entryId": {"type": "string", "pattern": "^led_[a-z0-9]{6,64}$"},
+    "scope": {"$ref": "../domain/scope.schema.json"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "type": {"enum": ["original.stored", "artifact-version.stored", "backup.created", "storage.restored", "migration.completed"]},
+    "actorId": {"type": "string", "minLength": 1},
+    "occurredAt": {"type": "string", "format": "date-time"},
+    "payload": {"type": "object"},
+    "payloadHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "previousHash": {"type": ["string", "null"]},
+    "entryHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
+
