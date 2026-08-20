@@ -24,7 +24,7 @@ distribution_owned:
   - schemas
   - policies
   - SECURITY.md
-  - docs/security
+  - docs
   - package.json
   - roles
   - skills
@@ -46,6 +46,8 @@ distribution_owned:
   - scripts/verify-firm-operation.mjs
   - scripts/generate-sbom.mjs
   - scripts/verify-security.mjs
+  - scripts/verify-documentation.mjs
+  - scripts/demo-synthetic-case.mjs
   - sbom.cdx.json
   - scripts/olw-hermes
   - scripts/olw-hermes.cmd

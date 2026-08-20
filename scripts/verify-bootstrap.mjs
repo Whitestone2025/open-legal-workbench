@@ -42,6 +42,11 @@ const requiredFiles = [
   "docs/architecture/FIRM-OPERATION.md",
   "docs/security/THREAT-MODEL.md",
   "docs/security/INCIDENT-RESPONSE.md",
+  "docs/manuals/LAWYER-MANUAL.md",
+  "docs/manuals/MAINTAINER-GUIDE.md",
+  "docs/manuals/PACK-AUTHORING.md",
+  "docs/manuals/TROUBLESHOOTING.md",
+  "docs/demo/SYNTHETIC-CASE.md",
   "docs/architecture/PACKS.md",
   "docs/architecture/CAPABILITY-SYSTEM.md",
   "docs/architecture/DOCUMENT-FACTORY.md",
@@ -110,6 +115,8 @@ const requiredFiles = [
   "scripts/verify-firm-operation.mjs",
   "scripts/generate-sbom.mjs",
   "scripts/verify-security.mjs",
+  "scripts/verify-documentation.mjs",
+  "scripts/demo-synthetic-case.mjs",
   "sbom.cdx.json",
   "scripts/scan-publication.mjs"
 ];

@@ -16,7 +16,7 @@
     "package.json",
     "policies",
     "SECURITY.md",
-    "docs/security",
+    "docs",
     "profile.yaml",
     "roles",
     "runtime",
@@ -35,6 +35,8 @@
     "scripts/verify-firm-operation.mjs",
     "scripts/generate-sbom.mjs",
     "scripts/verify-security.mjs",
+    "scripts/verify-documentation.mjs",
+    "scripts/demo-synthetic-case.mjs",
     "sbom.cdx.json",
     "skills",
     "workflows"

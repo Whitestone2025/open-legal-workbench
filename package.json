@@ -23,6 +23,8 @@
     "operation:canary": "node scripts/verify-firm-operation.mjs",
     "sbom:check": "node scripts/generate-sbom.mjs --check",
     "security:verify": "node scripts/verify-security.mjs",
-    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs . && node scripts/generate-sbom.mjs --check && node scripts/verify-security.mjs"
+    "docs:verify": "node scripts/verify-documentation.mjs",
+    "demo": "node scripts/demo-synthetic-case.mjs",
+    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs . && node scripts/generate-sbom.mjs --check && node scripts/verify-security.mjs && node scripts/verify-documentation.mjs"
   }
 }
