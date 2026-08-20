@@ -79,10 +79,10 @@ test("import quarantines and validates all pack types without mutating source", 
     const results = [];
     for (const type of ["firm", "jurisdiction", "practice", "product", "template"]) results.push(await box.manager.importPack({ sourceRoot: resolve(fixtureRoot, type), actorId: "pack-importer" }));
     assert.equal(results.every((result) => result.stage === "qa-passed" && !result.replayed), true);
-    assert.equal((await box.manager.verify()).receipts, 20);
+    assert.equal((await box.manager.verify()).receipts, 25);
     const replay = await box.manager.importPack({ sourceRoot: resolve(fixtureRoot, "product"), actorId: "pack-importer" });
     assert.equal(replay.replayed, true);
-    assert.equal((await box.manager.verify()).receipts, 20);
+    assert.equal((await box.manager.verify()).receipts, 25);
     assert.equal(sha256(await readFile(resolve(fixtureRoot, "product", "manifest.json"))), sourceBefore);
   } finally {
     await cleanup(box.base);
@@ -95,7 +95,17 @@ test("concurrent identical imports are idempotent and preserve one trust sequenc
     const results = await Promise.all(Array.from({ length: 12 }, () => box.manager.importPack({ sourceRoot: resolve(fixtureRoot, "firm"), actorId: "pack-importer" })));
     assert.equal(results.filter((result) => !result.replayed).length, 1);
     assert.equal(new Set(results.map((result) => result.packDigest)).size, 1);
-    assert.equal((await box.manager.verify()).receipts, 4);
+    assert.equal((await box.manager.verify()).receipts, 5);
+  } finally {
+    await cleanup(box.base);
+  }
+});
+
+test("community or registry import cannot bypass the trusted signature gate", async () => {
+  const box = await sandbox();
+  try {
+    await assert.rejects(box.manager.importPack({ sourceRoot: resolve(fixtureRoot, "firm"), actorId: "pack-importer", distributionChannel: "community" }), expectCode("PACK_SIGNATURE_REQUIRED"));
+    assert.equal((await box.manager.verify()).receipts, 0);
   } finally {
     await cleanup(box.base);
   }
@@ -126,7 +136,7 @@ test("the complete synthetic suite activates in dependency order", async () => {
     for (const type of ["firm", "jurisdiction", "template", "practice", "product"]) await box.manager.activatePack({ packDigest: imported[type].packDigest, decision: approval(imported[type].packDigest, String(suffix += 1)) });
     const verified = await box.manager.verify();
     assert.equal(verified.activePointers, 5);
-    assert.equal(verified.receipts, 30);
+    assert.equal(verified.receipts, 35);
   } finally {
     await cleanup(box.base);
   }

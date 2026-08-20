@@ -25,6 +25,7 @@ const requiredFiles = [
   "contracts/hermes/runtime.json",
   "contracts/connectors/google-workspace.json",
   "contracts/operations/end-to-end.json",
+  "contracts/security/security-baseline.json",
   "DCO.md",
   "DISCLAIMER.md",
   "LICENSE-PENDING.md",
@@ -39,6 +40,8 @@ const requiredFiles = [
   "docs/architecture/LOCAL-STORAGE.md",
   "docs/architecture/GOOGLE-WORKSPACE.md",
   "docs/architecture/FIRM-OPERATION.md",
+  "docs/security/THREAT-MODEL.md",
+  "docs/security/INCIDENT-RESPONSE.md",
   "docs/architecture/PACKS.md",
   "docs/architecture/CAPABILITY-SYSTEM.md",
   "docs/architecture/DOCUMENT-FACTORY.md",
@@ -73,6 +76,8 @@ const requiredFiles = [
   "runtime/connectors/gogcli-toolchain.mjs",
   "runtime/connectors/google-workspace-policy.mjs",
   "runtime/operations/firm-operation-engine.mjs",
+  "runtime/security/pack-signature.mjs",
+  "runtime/security/sbom.mjs",
   "schemas/control/approvals.schema.json",
   "schemas/control/effects-events.schema.json",
   "schemas/capabilities/role.schema.json",
@@ -90,6 +95,7 @@ const requiredFiles = [
   "schemas/hermes/browser-session.schema.json",
   "schemas/connectors/google-workspace.schema.json",
   "schemas/operations/run-state.schema.json",
+  "schemas/security/pack-signature.schema.json",
   "scripts/olw",
   "scripts/olw.cmd",
   "scripts/olw.mjs",
@@ -102,6 +108,9 @@ const requiredFiles = [
   "scripts/verify-hermes-runtime.mjs",
   "scripts/verify-google-workspace.mjs",
   "scripts/verify-firm-operation.mjs",
+  "scripts/generate-sbom.mjs",
+  "scripts/verify-security.mjs",
+  "sbom.cdx.json",
   "scripts/scan-publication.mjs"
 ];
 
@@ -159,6 +168,7 @@ const schemaPaths = [
   ,"schemas/hermes/browser-session.schema.json"
   ,"schemas/connectors/google-workspace.schema.json"
   ,"schemas/operations/run-state.schema.json"
+  ,"schemas/security/pack-signature.schema.json"
 ];
 for (const schemaPath of schemaPaths) {
   const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));

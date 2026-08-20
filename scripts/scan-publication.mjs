@@ -85,6 +85,13 @@ function scanText(text, relativePath, policy) {
     findings.push(finding("possible_secret", relativePath, match));
   }
 
+  const curpPattern = /\b[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]\b/g;
+  for (const match of text.match(curpPattern) ?? []) findings.push(finding("possible_personal_identifier", relativePath, match.toLowerCase()));
+  const rfcPattern = /\b[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}\b/g;
+  for (const match of text.match(rfcPattern) ?? []) findings.push(finding("possible_tax_identifier", relativePath, match.toLowerCase()));
+  const phonePattern = /(?:^|[^0-9])\+[1-9][0-9]{9,14}(?![0-9])/g;
+  for (const match of text.match(phonePattern) ?? []) findings.push(finding("possible_phone_number", relativePath, match.trim()));
+
   const googleHost = ["(?:drive|docs)", "\\.google", "\\.com"].join("");
   const resourcePattern = new RegExp(`https?:\\/\\/${googleHost}\\/[^\\s)]+`, "gi");
   for (const match of text.match(resourcePattern) ?? []) {

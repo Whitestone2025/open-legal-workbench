@@ -30,6 +30,9 @@
     "scripts/verify-hermes-runtime.mjs",
     "scripts/verify-google-workspace.mjs",
     "scripts/verify-firm-operation.mjs",
+    "scripts/generate-sbom.mjs",
+    "scripts/verify-security.mjs",
+    "sbom.cdx.json",
     "skills",
     "workflows"
   ]

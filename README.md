@@ -72,6 +72,8 @@ Google Workspace is optional and disabled until the lawyer binds an explicit acc
 
 The complete local operation—from firm/client/conflict/engagement through intake, research, drafting, independent review, render and delivery planning—is implemented as a replay-safe supervised run. See [FIRM-OPERATION.md](docs/architecture/FIRM-OPERATION.md).
 
+The security baseline includes a threat model, private incident runbook, sensitive-data publication scan, deterministic CycloneDX SBOM, signed external-pack rules and a verifier proving roles and skills have no direct connector access. See [SECURITY.md](SECURITY.md).
+
 ## Safety boundary
 
 The workbench may organize evidence, prepare research and draft documents. A qualified professional remains responsible for advice, strategy, approval, signature, delivery and filing. External effects are denied by default and require a separate, exact authorization and executor.

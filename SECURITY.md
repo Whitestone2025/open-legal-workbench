@@ -17,3 +17,8 @@ Do not open a public issue containing credentials, personal data, client facts, 
 - An approval never executes its own action.
 - Sensitive logs contain identifiers and hashes, not confidential payloads.
 - Install, update and rollback preserve user-owned state.
+- Public, community and registry packs require a trusted Ed25519 signature over the exact manifest digest.
+- Roles, skills and workflows cannot call connectors directly.
+- The committed CycloneDX SBOM must match the deterministic generator.
+
+See [the threat model](docs/security/THREAT-MODEL.md) and [incident response runbook](docs/security/INCIDENT-RESPONSE.md).

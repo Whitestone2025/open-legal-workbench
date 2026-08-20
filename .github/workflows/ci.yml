@@ -21,3 +21,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm run verify
+      - run: npm run security:verify

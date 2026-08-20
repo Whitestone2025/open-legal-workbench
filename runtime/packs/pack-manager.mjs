@@ -5,6 +5,7 @@ import { dirname, extname, isAbsolute, parse, relative, resolve, sep } from "nod
 import { setTimeout as delay } from "node:timers/promises";
 import { canonicalJson, hashCanonical, immutable } from "../core/canonical-json.mjs";
 import { ControlPlaneError, assertControl } from "../core/errors.mjs";
+import { verifyPackSignature } from "../security/pack-signature.mjs";
 
 const packTypes = new Set(["firm", "jurisdiction", "practice", "product", "template"]);
 const classifications = new Set(["configuration", "authority-index", "guidance", "product-definition", "template", "style", "synthetic-fixture"]);
@@ -297,8 +298,9 @@ export class PackManager {
     return inspected;
   }
 
-  async importPack({ sourceRoot, actorId }) {
+  async importPack({ sourceRoot, actorId, distributionChannel = "local-owner", signatureEnvelope = null, trustedKeys = {} }) {
     const inspected = await this.#inspectSource(sourceRoot);
+    const signature = verifyPackSignature({ manifest: inspected.manifest, envelope: signatureEnvelope, trustedKeys, distributionChannel });
     const before = Object.fromEntries(await Promise.all(inspected.files.map(async (file) => [file.path, sha256(await readFile(file.absolute))])));
     return this.#withLock(async () => {
       const finalRoot = safeJoin(this.packRoot, `quarantine/${inspected.packDigest}`);
@@ -308,6 +310,7 @@ export class PackManager {
           "quarantined": ["source-copied-to-quarantine", "source-read-only"],
           "integrity-passed": ["exact-file-set", "sha256-and-byte-readback", "no-symlinks", "no-executables"],
           "license-passed": [inspected.manifest.usageMode === "public" ? "open-redistribution-rights" : "private-rights-basis"],
+          "signature-passed": [signature.verified ? `trusted-ed25519:${signature.keyId}` : "unsigned-private-local-owner"],
           "qa-passed": ["manifest-structure", "compatibility-declaration", "dependency-shape", "content-media-readability"]
         };
         const receipts = await this.#receiptsLocked();
@@ -331,6 +334,7 @@ export class PackManager {
           ["quarantined", ["source-copied-to-quarantine", "source-read-only"]],
           ["integrity-passed", ["exact-file-set", "sha256-and-byte-readback", "no-symlinks", "no-executables"]],
           ["license-passed", [inspected.manifest.usageMode === "public" ? "open-redistribution-rights" : "private-rights-basis"]],
+          ["signature-passed", [signature.verified ? `trusted-ed25519:${signature.keyId}` : "unsigned-private-local-owner"]],
           ["qa-passed", ["manifest-structure", "compatibility-declaration", "dependency-shape", "content-media-readability"]]
         ];
         for (const item of inspected.manifest.content) {

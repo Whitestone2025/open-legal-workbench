@@ -21,6 +21,8 @@
     "hermes:canary": "node scripts/verify-hermes-runtime.mjs",
     "google:canary": "node scripts/verify-google-workspace.mjs",
     "operation:canary": "node scripts/verify-firm-operation.mjs",
-    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs ."
+    "sbom:check": "node scripts/generate-sbom.mjs --check",
+    "security:verify": "node scripts/verify-security.mjs",
+    "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs . && node scripts/generate-sbom.mjs --check && node scripts/verify-security.mjs"
   }
 }
