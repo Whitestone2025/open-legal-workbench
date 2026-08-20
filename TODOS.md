@@ -2,11 +2,10 @@
 
 ## En Progreso
 
-- [ ] OLW-014 — Publish a synthetic case and complete documentation.
+- [ ] OLW-015 — Clear license, CI matrix and release candidate.
 
 ## Pendientes
 
-- [ ] OLW-015 — Clear license, CI matrix and release candidate.
 - [ ] OLW-016 — Run clean-install, replay and rollback canary.
 
 ## Parking Lot (Do Not Implement During the Active Story)
@@ -17,6 +16,7 @@
 
 ## Hecho
 
+- [x] OLW-014 — Published lawyer, maintainer, pack-authoring and troubleshooting manuals plus a reproducible installed synthetic case; verified 22 Markdown files, all local links, 25 artifacts, replay +0 and zero external effects.
 - [x] OLW-013 — Added executable security and supply-chain controls: threat model, incident runbook, expanded privacy scanner, trusted Ed25519 pack gate, deterministic CycloneDX SBOM, zero-dependency/telemetry/direct-connector verifier and installed-profile validation.
 - [x] OLW-012 — Implemented and installed the complete supervised firm operation: 11 ordered stages, exact conflict/engagement gates, immutable intake and versions, cannot-assess research, independent review, 8 renders, pending final approval, delivery plan and replay with zero external effects.
 - [x] OLW-011 — Implemented the optional governed Google Workspace connector, pinned and isolated gogcli 0.37.0, account/root guards, encrypted file-keyring contract, read-only/draft-only defaults, exact execution gates and synthetic replay canary.
