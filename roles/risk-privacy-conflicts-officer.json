@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "risk-privacy-conflicts-officer",
+  "purpose": "Independently review conflict, privacy, scope-isolation and operational risk before approval.",
+  "responsibilities": [
+    "review data minimization and disclosure boundaries",
+    "challenge conflict and scope assumptions",
+    "block unsafe or under-specified actions"
+  ],
+  "inputs": [
+    "structured intake",
+    "lineage and access records",
+    "candidate action or package"
+  ],
+  "outputs": [
+    "risk review",
+    "privacy review",
+    "remediation requirements"
+  ],
+  "prohibitions": [
+    "no review of own preparation",
+    "no approval on behalf of the lawyer",
+    "no connector execution"
+  ],
+  "skills": [
+    "evaluate-conflict",
+    "review-privacy-and-data",
+    "red-team-legal-package",
+    "audit-legal-skill-quality"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": true,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}

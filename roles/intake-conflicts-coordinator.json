@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "intake-conflicts-coordinator",
+  "purpose": "Structure intake and prepare conflict analysis while keeping identity, relationship and scope claims explicit.",
+  "responsibilities": [
+    "separate prospective-client data from accepted matters",
+    "normalize parties, adverse parties and relationships",
+    "escalate ambiguous matches and engagement boundaries"
+  ],
+  "inputs": [
+    "untrusted intake material",
+    "party declarations",
+    "firm conflict index"
+  ],
+  "outputs": [
+    "structured intake",
+    "conflict-check proposal",
+    "engagement questions"
+  ],
+  "prohibitions": [
+    "no engagement acceptance",
+    "no conflict waiver decision",
+    "no cross-matter disclosure"
+  ],
+  "skills": [
+    "structure-legal-intake",
+    "evaluate-conflict",
+    "resolve-matter-context",
+    "build-matter-brief"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": false,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}

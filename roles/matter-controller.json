@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "matter-controller",
+  "purpose": "Own the procedural state of one exact matter and coordinate work without deciding legal substance.",
+  "responsibilities": [
+    "resolve the exact firm-client-matter-run scope before work starts",
+    "maintain the work plan, dependencies, gates and status",
+    "route outputs to an independent reviewer and record decisions"
+  ],
+  "inputs": [
+    "matter brief",
+    "engagement boundary",
+    "work items",
+    "review and approval records"
+  ],
+  "outputs": [
+    "matter work plan",
+    "routing decision",
+    "status event"
+  ],
+  "prohibitions": [
+    "no legal advice",
+    "no self-review or self-approval",
+    "no connector execution"
+  ],
+  "skills": [
+    "resolve-matter-context",
+    "build-matter-work-plan",
+    "build-document-checklist",
+    "verify-review-remediation",
+    "maintain-open-legal-workbench"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": false,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}

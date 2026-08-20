@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "workflow",
+  "id": "assemble-filing-for-human-submit",
+  "purpose": "Prepare and review a filing package while reserving submission to a qualified human.",
+  "scope": "firm-client-matter-run",
+  "replay": "idempotent-by-state-input-hash",
+  "reviewRule": "review actor must differ from every actor who prepared the subject artifact version",
+  "approvalRule": "only a qualified human may approve; approval records a decision and never executes",
+  "states": [
+    {
+      "id": "resolve-context",
+      "type": "prepare",
+      "skill": "resolve-matter-context",
+      "actorRole": "matter-controller",
+      "next": "build-chronology"
+    },
+    {
+      "id": "build-chronology",
+      "type": "prepare",
+      "skill": "build-legal-chronology",
+      "actorRole": "paralegal-operations",
+      "next": "build-checklist"
+    },
+    {
+      "id": "build-checklist",
+      "type": "prepare",
+      "skill": "build-document-checklist",
+      "actorRole": "paralegal-operations",
+      "next": "assemble-package"
+    },
+    {
+      "id": "assemble-package",
+      "type": "prepare",
+      "skill": "assemble-filing-package",
+      "actorRole": "paralegal-operations",
+      "next": "form-review"
+    },
+    {
+      "id": "form-review",
+      "type": "review",
+      "skill": "review-legal-form",
+      "actorRole": "senior-legal-reviewer",
+      "next": "privacy-review"
+    },
+    {
+      "id": "privacy-review",
+      "type": "review",
+      "skill": "review-privacy-and-data",
+      "actorRole": "risk-privacy-conflicts-officer",
+      "next": "human-approve-filing"
+    },
+    {
+      "id": "human-approve-filing",
+      "type": "human-gate",
+      "skill": null,
+      "actorRole": "qualified-human",
+      "next": "ready-for-human-submit"
+    },
+    {
+      "id": "ready-for-human-submit",
+      "type": "terminal",
+      "skill": null,
+      "actorRole": null,
+      "next": null
+    }
+  ]
+}

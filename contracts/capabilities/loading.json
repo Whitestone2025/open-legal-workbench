@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "capability-loading",
+  "indexFields": [
+    "name",
+    "description"
+  ],
+  "detailPath": "skills/<skill-id>/SKILL.md",
+  "loadingRule": "Select from name and description, then load only the selected SKILL.md for the active work item.",
+  "rawIsolation": {
+    "untrustedInputSkills": [
+      "classify-and-lineage-artifact",
+      "retrieve-legal-authorities",
+      "structure-legal-intake",
+      "validate-legal-authority"
+    ],
+    "forbiddenConsumers": [
+      "draft-legal-document",
+      "generate-legal-package",
+      "render-legal-document",
+      "render-legal-package",
+      "prepare-legal-communication"
+    ],
+    "promotionRule": "Raw material must become a scope-bound lineage, structured-intake or validated-authority record before a forbidden consumer can receive it."
+  },
+  "universalRules": [
+    "exact-scope-required",
+    "roles-do-not-grant-tools",
+    "no-self-review",
+    "no-self-approval",
+    "material-change-resets-gates",
+    "external-effects-use-separate-executor"
+  ]
+}

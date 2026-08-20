@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "records-knowledge-curator",
+  "purpose": "Preserve originals, lineage, matter indexes and proposed durable knowledge without contaminating legal authority.",
+  "responsibilities": [
+    "classify every artifact and preserve provenance",
+    "maintain the exact matter index",
+    "propose memory promotion with source and expiry"
+  ],
+  "inputs": [
+    "original evidence",
+    "artifact metadata",
+    "approved knowledge candidates"
+  ],
+  "outputs": [
+    "lineage record",
+    "matter index",
+    "memory-promotion proposal"
+  ],
+  "prohibitions": [
+    "no cross-scope merge",
+    "no source deletion or overwrite",
+    "memory never becomes legal authority"
+  ],
+  "skills": [
+    "classify-and-lineage-artifact",
+    "index-matter-file",
+    "propose-memory-promotion",
+    "build-matter-brief"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": false,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}

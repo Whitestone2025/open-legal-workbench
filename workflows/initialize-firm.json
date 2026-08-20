@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "workflow",
+  "id": "initialize-firm",
+  "purpose": "Create an isolated firm workspace and verify readiness without importing another firm's state.",
+  "scope": "firm-client-matter-run",
+  "replay": "idempotent-by-state-input-hash",
+  "reviewRule": "review actor must differ from every actor who prepared the subject artifact version",
+  "approvalRule": "only a qualified human may approve; approval records a decision and never executes",
+  "states": [
+    {
+      "id": "resolve-install-root",
+      "type": "system",
+      "skill": "maintain-open-legal-workbench",
+      "actorRole": "matter-controller",
+      "next": "collect-firm-configuration"
+    },
+    {
+      "id": "collect-firm-configuration",
+      "type": "raw-isolation",
+      "skill": "structure-legal-intake",
+      "actorRole": "intake-conflicts-coordinator",
+      "next": "validate-capability-boundary"
+    },
+    {
+      "id": "validate-capability-boundary",
+      "type": "review",
+      "skill": "audit-legal-skill-quality",
+      "actorRole": "risk-privacy-conflicts-officer",
+      "next": "human-accept-firm-boundary"
+    },
+    {
+      "id": "human-accept-firm-boundary",
+      "type": "human-gate",
+      "skill": null,
+      "actorRole": "qualified-human",
+      "next": "initialize-local-records"
+    },
+    {
+      "id": "initialize-local-records",
+      "type": "prepare",
+      "skill": "index-matter-file",
+      "actorRole": "records-knowledge-curator",
+      "next": "ready"
+    },
+    {
+      "id": "ready",
+      "type": "terminal",
+      "skill": null,
+      "actorRole": null,
+      "next": null
+    }
+  ]
+}

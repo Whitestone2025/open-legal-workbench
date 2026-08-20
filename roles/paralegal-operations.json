@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "paralegal-operations",
+  "purpose": "Prepare chronologies, checklists and filing or delivery packages without performing the human act.",
+  "responsibilities": [
+    "assemble procedural records and exhibits",
+    "check completeness against requirements",
+    "prepare, but never submit, filing and delivery packages"
+  ],
+  "inputs": [
+    "validated evidence records",
+    "procedural requirements",
+    "reviewed artifact versions"
+  ],
+  "outputs": [
+    "chronology",
+    "document checklist",
+    "prepared package"
+  ],
+  "prohibitions": [
+    "no filing or delivery",
+    "no legal-strategy decision",
+    "no alteration of originals"
+  ],
+  "skills": [
+    "build-legal-chronology",
+    "build-document-checklist",
+    "assemble-filing-package",
+    "index-matter-file"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": false,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}

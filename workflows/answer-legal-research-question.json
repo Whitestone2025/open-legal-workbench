@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "workflow",
+  "id": "answer-legal-research-question",
+  "purpose": "Produce a reproducible legal research memo from validated authorities.",
+  "scope": "firm-client-matter-run",
+  "replay": "idempotent-by-state-input-hash",
+  "reviewRule": "review actor must differ from every actor who prepared the subject artifact version",
+  "approvalRule": "only a qualified human may approve; approval records a decision and never executes",
+  "states": [
+    {
+      "id": "resolve-context",
+      "type": "prepare",
+      "skill": "resolve-matter-context",
+      "actorRole": "matter-controller",
+      "next": "plan-research"
+    },
+    {
+      "id": "plan-research",
+      "type": "prepare",
+      "skill": "plan-legal-research",
+      "actorRole": "legal-research-associate",
+      "next": "retrieve-candidates"
+    },
+    {
+      "id": "retrieve-candidates",
+      "type": "raw-isolation",
+      "skill": "retrieve-legal-authorities",
+      "actorRole": "legal-research-associate",
+      "next": "validate-authorities"
+    },
+    {
+      "id": "validate-authorities",
+      "type": "normalize",
+      "skill": "validate-legal-authority",
+      "actorRole": "legal-research-associate",
+      "next": "synthesize-memo"
+    },
+    {
+      "id": "synthesize-memo",
+      "type": "prepare",
+      "skill": "synthesize-research-memo",
+      "actorRole": "legal-research-associate",
+      "next": "audit-coverage"
+    },
+    {
+      "id": "audit-coverage",
+      "type": "review",
+      "skill": "audit-claim-authority-coverage",
+      "actorRole": "legal-intelligence-specialist",
+      "next": "independent-substance-review"
+    },
+    {
+      "id": "independent-substance-review",
+      "type": "review",
+      "skill": "review-legal-substance",
+      "actorRole": "senior-legal-reviewer",
+      "next": "human-advice-decision"
+    },
+    {
+      "id": "human-advice-decision",
+      "type": "human-gate",
+      "skill": null,
+      "actorRole": "qualified-human",
+      "next": "complete"
+    },
+    {
+      "id": "complete",
+      "type": "terminal",
+      "skill": null,
+      "actorRole": null,
+      "next": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "legal-intelligence-specialist",
+  "purpose": "Map the matter, issues, claims, sources and product requirements before drafting begins.",
+  "responsibilities": [
+    "identify factual and legal issue gaps",
+    "build coverage matrices and document graphs",
+    "distinguish facts, assumptions, decisions and legal propositions"
+  ],
+  "inputs": [
+    "structured matter record",
+    "validated evidence metadata",
+    "approved product requirements"
+  ],
+  "outputs": [
+    "issue map",
+    "coverage matrix",
+    "package graph"
+  ],
+  "prohibitions": [
+    "no unsupported legal conclusion",
+    "no raw-source drafting",
+    "no approval"
+  ],
+  "skills": [
+    "spot-legal-issues",
+    "build-clause-coverage-matrix",
+    "build-package-document-graph",
+    "audit-claim-authority-coverage"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": false,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}

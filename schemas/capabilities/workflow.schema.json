@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/capabilities/workflow.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "contractType",
+    "id",
+    "purpose",
+    "scope",
+    "replay",
+    "reviewRule",
+    "approvalRule",
+    "states"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "contractType": {
+      "const": "workflow"
+    },
+    "id": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "scope": {
+      "const": "firm-client-matter-run"
+    },
+    "replay": {
+      "const": "idempotent-by-state-input-hash"
+    },
+    "reviewRule": {
+      "type": "string",
+      "minLength": 20
+    },
+    "approvalRule": {
+      "type": "string",
+      "minLength": 20
+    },
+    "states": {
+      "type": "array",
+      "minItems": 2
+    }
+  }
+}

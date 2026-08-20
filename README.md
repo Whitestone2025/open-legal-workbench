@@ -19,6 +19,8 @@ The bootstrap currently provides:
 - exact approvals, deny-by-default policy, separate executors, readback and idempotent receipts.
 - local content-addressed originals and artifact versions with an append-only matter ledger;
 - reconstructible indexes, verified backups, reversible restore and read-only-source migration.
+- 11 bounded role contracts, 39 progressively disclosed skills and eight idempotent supervised workflows;
+- explicit raw-input isolation, independent review and qualified-human approval gates.
 
 ## Development installation
 

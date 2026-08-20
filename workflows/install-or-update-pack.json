@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "workflow",
+  "id": "install-or-update-pack",
+  "purpose": "Quarantine, review and prepare activation or rollback of a versioned pack.",
+  "scope": "firm-client-matter-run",
+  "replay": "idempotent-by-state-input-hash",
+  "reviewRule": "review actor must differ from every actor who prepared the subject artifact version",
+  "approvalRule": "only a qualified human may approve; approval records a decision and never executes",
+  "states": [
+    {
+      "id": "classify-pack",
+      "type": "raw-isolation",
+      "skill": "classify-and-lineage-artifact",
+      "actorRole": "records-knowledge-curator",
+      "next": "audit-pack-capabilities"
+    },
+    {
+      "id": "audit-pack-capabilities",
+      "type": "review",
+      "skill": "audit-legal-skill-quality",
+      "actorRole": "risk-privacy-conflicts-officer",
+      "next": "adjudicate-version"
+    },
+    {
+      "id": "adjudicate-version",
+      "type": "review",
+      "skill": "adjudicate-product-version",
+      "actorRole": "senior-legal-reviewer",
+      "next": "human-approve-activation"
+    },
+    {
+      "id": "human-approve-activation",
+      "type": "human-gate",
+      "skill": null,
+      "actorRole": "qualified-human",
+      "next": "prepare-activation"
+    },
+    {
+      "id": "prepare-activation",
+      "type": "prepare",
+      "skill": "maintain-open-legal-workbench",
+      "actorRole": "matter-controller",
+      "next": "verify-installed-version"
+    },
+    {
+      "id": "verify-installed-version",
+      "type": "review",
+      "skill": "verify-review-remediation",
+      "actorRole": "senior-legal-reviewer",
+      "next": "active"
+    },
+    {
+      "id": "active",
+      "type": "terminal",
+      "skill": null,
+      "actorRole": null,
+      "next": null
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "workflow",
+  "id": "produce-legal-document",
+  "purpose": "Create, independently review, render and inspect a legal document without self-approval.",
+  "scope": "firm-client-matter-run",
+  "replay": "idempotent-by-state-input-hash",
+  "reviewRule": "review actor must differ from every actor who prepared the subject artifact version",
+  "approvalRule": "only a qualified human may approve; approval records a decision and never executes",
+  "states": [
+    {
+      "id": "resolve-context",
+      "type": "prepare",
+      "skill": "resolve-matter-context",
+      "actorRole": "matter-controller",
+      "next": "spot-issues"
+    },
+    {
+      "id": "spot-issues",
+      "type": "prepare",
+      "skill": "spot-legal-issues",
+      "actorRole": "legal-intelligence-specialist",
+      "next": "map-coverage"
+    },
+    {
+      "id": "map-coverage",
+      "type": "prepare",
+      "skill": "build-clause-coverage-matrix",
+      "actorRole": "legal-intelligence-specialist",
+      "next": "draft"
+    },
+    {
+      "id": "draft",
+      "type": "prepare",
+      "skill": "draft-legal-document",
+      "actorRole": "junior-drafting-associate",
+      "next": "form-review"
+    },
+    {
+      "id": "form-review",
+      "type": "review",
+      "skill": "review-legal-form",
+      "actorRole": "senior-legal-reviewer",
+      "next": "substance-review"
+    },
+    {
+      "id": "substance-review",
+      "type": "review",
+      "skill": "review-legal-substance",
+      "actorRole": "senior-legal-reviewer",
+      "next": "privacy-review"
+    },
+    {
+      "id": "privacy-review",
+      "type": "review",
+      "skill": "review-privacy-and-data",
+      "actorRole": "risk-privacy-conflicts-officer",
+      "next": "remediate"
+    },
+    {
+      "id": "remediate",
+      "type": "prepare",
+      "skill": "update-live-legal-document",
+      "actorRole": "junior-drafting-associate",
+      "next": "verify-remediation"
+    },
+    {
+      "id": "verify-remediation",
+      "type": "review",
+      "skill": "verify-review-remediation",
+      "actorRole": "senior-legal-reviewer",
+      "next": "render"
+    },
+    {
+      "id": "render",
+      "type": "prepare",
+      "skill": "render-legal-document",
+      "actorRole": "document-production-editor",
+      "next": "verify-preservation"
+    },
+    {
+      "id": "verify-preservation",
+      "type": "review",
+      "skill": "verify-document-preservation",
+      "actorRole": "document-production-editor",
+      "next": "inspect"
+    },
+    {
+      "id": "inspect",
+      "type": "review",
+      "skill": "inspect-rendered-package",
+      "actorRole": "document-production-editor",
+      "next": "human-approve-work-product"
+    },
+    {
+      "id": "human-approve-work-product",
+      "type": "human-gate",
+      "skill": null,
+      "actorRole": "qualified-human",
+      "next": "complete"
+    },
+    {
+      "id": "complete",
+      "type": "terminal",
+      "skill": null,
+      "actorRole": null,
+      "next": null
+    }
+  ]
+}

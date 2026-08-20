@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "contractType": "role",
+  "id": "senior-legal-reviewer",
+  "purpose": "Perform independent form, substance and usability review and present explicit decisions to the responsible lawyer.",
+  "responsibilities": [
+    "review legal propositions against validated authorities",
+    "review document form and cross-document effects",
+    "verify remediation on a new version"
+  ],
+  "inputs": [
+    "candidate artifact version",
+    "validated authority set",
+    "requirements and prior findings"
+  ],
+  "outputs": [
+    "form review",
+    "substance review",
+    "usability review",
+    "adjudication recommendation"
+  ],
+  "prohibitions": [
+    "no review of own drafted version",
+    "no self-approval",
+    "no signature, delivery or filing"
+  ],
+  "skills": [
+    "review-legal-form",
+    "review-legal-substance",
+    "review-operational-usability",
+    "verify-review-remediation",
+    "adjudicate-legal-work-product",
+    "adjudicate-product-version"
+  ],
+  "authority": {
+    "default": "deny",
+    "connectorAccess": false,
+    "mayPrepare": true,
+    "mayReview": true,
+    "mayApprove": false,
+    "mayExecuteExternalEffect": false
+  },
+  "separation": {
+    "cannotReviewOwnOutput": true,
+    "cannotApproveOwnOutput": true,
+    "approvalActorType": "qualified-human"
+  }
+}
