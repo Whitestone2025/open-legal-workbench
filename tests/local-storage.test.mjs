@@ -42,7 +42,7 @@ async function sandbox() {
 }
 
 async function cleanup(base) {
-  await rm(base, { recursive: true, force: true });
+  await rm(base, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 }
 
 test("content-addressed originals are immutable, deduplicated and provenance-aware", async () => {

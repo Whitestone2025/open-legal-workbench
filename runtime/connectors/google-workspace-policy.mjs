@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { hashCanonical, immutable } from "../core/canonical-json.mjs";
 import { assertControl } from "../core/errors.mjs";
+import { pathWithin } from "../core/path-safety.mjs";
 import { exactScope } from "../core/scope.mjs";
 import { appendReceipt, readReceiptLedger } from "../hermes/receipt-ledger.mjs";
 
@@ -26,7 +27,7 @@ export function validateGoogleWorkspaceConfig(config, isolatedRoot) {
   assertControl(config.keyring?.backend === "file" && /^[A-Z][A-Z0-9_]+$/.test(config.keyring?.passwordEnv ?? ""), "INVALID_KEYRING", "encrypted file keyring configuration is required");
   const root = resolve(isolatedRoot);
   const gogHome = resolve(config.gogHome);
-  assertControl(gogHome.startsWith(`${root}/`), "GOG_HOME_OUTSIDE_PROFILE", "GOG_HOME must be isolated");
+  assertControl(pathWithin(root, gogHome) && gogHome !== root, "GOG_HOME_OUTSIDE_PROFILE", "GOG_HOME must be isolated");
   assertControl(["local", "google-workspace"].includes(config.storageMode), "INVALID_STORAGE_MODE", "one canonical storage mode is required");
   return immutable({ ...config, gogHome });
 }

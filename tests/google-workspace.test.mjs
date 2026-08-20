@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { lstat, mkdir, mkdtemp, readFile, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { resolve } from "node:path";
+import { resolve, win32 } from "node:path";
 import test from "node:test";
 import release from "../integrations/google-workspace/gogcli-release.json" with { type: "json" };
 import { assertPinnedRelease, createGogcliRunner, doctorGogcli, inspectGogcliBinding, isolatedGogEnvironment, verifyReleaseAsset } from "../runtime/connectors/gogcli-toolchain.mjs";
@@ -12,8 +12,14 @@ import { parseGoogleAuthArguments } from "../scripts/olw-google-auth.mjs";
 import { gogcliPlatformKey, installPinnedGogcli, selectGogcliArchiveExecutable } from "../runtime/connectors/gogcli-installer.mjs";
 import { executeGoogleRoot, prepareGoogleRoot } from "../runtime/connectors/google-root-bootstrap.mjs";
 import { googleOauthCredentialPath, inspectStagedGoogleOauthCredentials, stageGoogleOauthCredentials } from "../runtime/connectors/google-oauth-credentials.mjs";
+import { pathWithin } from "../runtime/core/path-safety.mjs";
 
 const scope = { firmId: "frm_demo001", clientId: "cli_demo001", matterId: "mat_demo001", runId: "run_demo001" };
+
+test("path isolation recognizes native Windows separators and rejects sibling prefixes", () => {
+  assert.equal(pathWithin("C:\\Legal\\Profile", "C:\\Legal\\Profile\\gog", win32), true);
+  assert.equal(pathWithin("C:\\Legal\\Profile", "C:\\Legal\\Profile-other\\gog", win32), false);
+});
 
 async function fixture() {
   const root = await mkdtemp(resolve(tmpdir(), "olw-google-"));

@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { chmod, lstat, readFile, realpath } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { assertControl } from "../core/errors.mjs";
+import { pathWithin } from "../core/path-safety.mjs";
 import { atomicWriteFile } from "../profile/profile-state.mjs";
 
 export const GOOGLE_KEYRING_PASSWORD_ENV = "OLW_GOG_KEYRING_PASSWORD";
@@ -19,7 +20,7 @@ async function readExistingSecret(path, isolatedRoot) {
   }
   const canonical = await realpath(path);
   const root = await realpath(resolve(isolatedRoot));
-  assertControl(canonical.startsWith(`${root}/`), "KEYRING_SECRET_OUTSIDE_PROFILE", "Google keyring secret resolved outside the isolated profile");
+  assertControl(pathWithin(root, canonical) && canonical !== root, "KEYRING_SECRET_OUTSIDE_PROFILE", "Google keyring secret resolved outside the isolated profile");
   const value = (await readFile(path, "utf8")).trim();
   assertControl(value.length >= 32, "INVALID_KEYRING_SECRET", "Google keyring secret is empty or too short");
   return value;

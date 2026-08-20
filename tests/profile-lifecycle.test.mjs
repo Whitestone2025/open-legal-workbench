@@ -31,7 +31,7 @@ async function makeSandbox() {
 }
 
 async function cleanup(base) {
-  await rm(base, { recursive: true, force: true });
+  await rm(base, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 }
 
 test("distribution declaration is complete, neutral and deterministic", async () => {
@@ -41,7 +41,7 @@ test("distribution declaration is complete, neutral and deterministic", async ()
   const yaml = await readFile(resolve(sourceRoot, "distribution.yaml"), "utf8");
   const yamlOwned = yaml.split("distribution_owned:\n")[1].match(/^  - (.+)$/gm).map((line) => line.slice(4));
   const config = await readFile(resolve(sourceRoot, "config.yaml"), "utf8");
-  assert.equal(first.version, "0.1.0-rc.5");
+  assert.equal(first.version, "0.1.0-rc.6");
   assert.equal(first.digest, second.digest);
   assert.deepEqual(first.files, second.files);
   assert.ok(Object.keys(first.files).length > 20);
@@ -88,7 +88,7 @@ test("installed Hermes runtime accepts the distribution inside an ephemeral home
     });
     assert.equal(info.status, 0, `${info.stdout}\n${info.stderr}`);
     assert.match(info.stdout, /open-legal-workbench/);
-    assert.match(info.stdout, /0\.1\.0-rc\.5/);
+    assert.match(info.stdout, /0\.1\.0-rc\.6/);
     assert.equal(info.stdout.includes(resolve(homedir(), ".hermes", "profiles")), false, "ephemeral install must not target the real profile root");
   } finally {
     await cleanup(base);
@@ -142,7 +142,10 @@ test("lawyer CLI runs from the installed profile without treating itself as a ne
     await installProfile({ root: sandbox.isolatedRoot, source: sourceRoot });
     const profileRoot = resolve(sandbox.isolatedRoot, "profiles", "open-legal-workbench");
     const cli = process.platform === "win32" ? resolve(profileRoot, "scripts/olw.cmd") : resolve(profileRoot, "scripts/olw");
-    const invoked = spawnSync(cli, ["init", "--root", sandbox.isolatedRoot, "--firm-id", "frm_installed01", "--firm-name", "Installed Synthetic Firm", "--jurisdiction", "XX-DEMO"], { encoding: "utf8", timeout: 30000 });
+    const args = ["init", "--root", sandbox.isolatedRoot, "--firm-id", "frm_installed01", "--firm-name", "Installed Synthetic Firm", "--jurisdiction", "XX-DEMO"];
+    const invoked = process.platform === "win32"
+      ? spawnSync("cmd.exe", ["/d", "/s", "/c", cli, ...args], { encoding: "utf8", timeout: 30000 })
+      : spawnSync(cli, args, { encoding: "utf8", timeout: 30000 });
     assert.equal(invoked.status, 0, invoked.stderr || invoked.stdout);
     const result = JSON.parse(invoked.stdout);
     assert.equal(result.ok, true);
@@ -169,8 +172,10 @@ test("cross-platform launcher encapsulates both Hermes home and subprocess home"
       env: { ...process.env, HERMES_EXECUTABLE: process.execPath }
     });
     assert.equal(launched.status, 0, launched.stderr);
-    const canonicalProfileRoot = await realpath(profileRoot);
-    assert.deepEqual(launched.stdout.trim().split("\n"), [canonicalProfileRoot, resolve(canonicalProfileRoot, "home"), "fixture-provider", "fixture-primary", "probe"]);
+    const output = launched.stdout.trim().split(/\r?\n/);
+    assert.equal(await realpath(output[0]), await realpath(profileRoot));
+    assert.equal(await realpath(output[1]), await realpath(resolve(profileRoot, "home")));
+    assert.deepEqual(output.slice(2), ["fixture-provider", "fixture-primary", "probe"]);
     assert.equal(hash(await readFile(sandbox.neighbor)), sandbox.neighborHash);
   } finally {
     await cleanup(sandbox.base);

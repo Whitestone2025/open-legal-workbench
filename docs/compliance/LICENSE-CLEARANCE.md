@@ -1,8 +1,8 @@
-# License clearance — 0.1.0-rc.5
+# License clearance — 0.1.0-rc.6
 
 Decision: Apache-2.0 is the effective license for the independently authored
 repository source and bundled synthetic fixtures in release candidate
-`0.1.0-rc.5`. The same source clearance applies to the preserved `rc.1` and
+`0.1.0-rc.6`. The same source clearance applies to the preserved `rc.1` and
 `rc.2` tags, which are not promotable because their final clean-install gates
 found a symlinked-entrypoint defect and a stale verifier marker respectively.
 

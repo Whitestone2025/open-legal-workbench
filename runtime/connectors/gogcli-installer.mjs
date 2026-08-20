@@ -4,6 +4,7 @@ import { chmod, lstat, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 
 import { tmpdir } from "node:os";
 import { basename, resolve } from "node:path";
 import { assertControl } from "../core/errors.mjs";
+import { pathWithin } from "../core/path-safety.mjs";
 import { atomicWriteFile } from "../profile/profile-state.mjs";
 import { assertPinnedRelease, verifyReleaseAsset } from "./gogcli-toolchain.mjs";
 
@@ -70,7 +71,7 @@ export async function extractPinnedGogcli(archivePath, destination, platformKey)
   assertControl(metadata.isFile() && !metadata.isSymbolicLink(), "UNSAFE_GOGCLI_EXECUTABLE", "extracted gogcli executable is not a regular file");
   const canonicalRoot = await realpath(destination);
   const canonicalExecutable = await realpath(extracted);
-  assertControl(canonicalExecutable.startsWith(`${canonicalRoot}/`), "UNSAFE_GOGCLI_EXECUTABLE", "gogcli executable resolved outside the extraction root");
+  assertControl(pathWithin(canonicalRoot, canonicalExecutable) && canonicalExecutable !== canonicalRoot, "UNSAFE_GOGCLI_EXECUTABLE", "gogcli executable resolved outside the extraction root");
   return canonicalExecutable;
 }
 
@@ -95,7 +96,7 @@ async function assertSafeInstallTarget(root, target) {
     const binMetadata = await lstat(bin);
     assertControl(binMetadata.isDirectory() && !binMetadata.isSymbolicLink(), "UNSAFE_GOGCLI_BIN_DIRECTORY", "gogcli bin path must be a real directory inside the isolated root");
     const canonicalBin = await realpath(bin);
-    assertControl(canonicalBin.startsWith(`${canonicalRoot}/`), "UNSAFE_GOGCLI_BIN_DIRECTORY", "gogcli bin directory resolved outside the isolated root");
+    assertControl(pathWithin(canonicalRoot, canonicalBin) && canonicalBin !== canonicalRoot, "UNSAFE_GOGCLI_BIN_DIRECTORY", "gogcli bin directory resolved outside the isolated root");
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
   }
@@ -103,7 +104,7 @@ async function assertSafeInstallTarget(root, target) {
     const targetMetadata = await lstat(target);
     assertControl(targetMetadata.isFile() && !targetMetadata.isSymbolicLink(), "UNSAFE_GOGCLI_TARGET", "gogcli target must be a regular file, never a symlink");
     const canonicalTarget = await realpath(target);
-    assertControl(canonicalTarget.startsWith(`${canonicalRoot}/`), "UNSAFE_GOGCLI_TARGET", "gogcli target resolved outside the isolated root");
+    assertControl(pathWithin(canonicalRoot, canonicalTarget) && canonicalTarget !== canonicalRoot, "UNSAFE_GOGCLI_TARGET", "gogcli target resolved outside the isolated root");
     return true;
   } catch (error) {
     if (error?.code === "ENOENT") return false;

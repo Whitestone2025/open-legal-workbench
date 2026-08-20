@@ -180,7 +180,7 @@ function validateManifest(input) {
 }
 
 export class PackManager {
-  constructor({ isolatedRoot, clock = () => new Date(), lockAttempts = 500, lockDelayMs = 2 }) {
+  constructor({ isolatedRoot, clock = () => new Date(), lockAttempts = 5000, lockDelayMs = 2 }) {
     this.isolatedRoot = validateRoot(isolatedRoot);
     this.profileRoot = resolve(this.isolatedRoot, "profiles", "open-legal-workbench");
     this.packRoot = resolve(this.profileRoot, "workspace", ".olw", "packs");
@@ -219,7 +219,7 @@ export class PackManager {
     try {
       return await operation();
     } finally {
-      await rm(lock, { recursive: true, force: true });
+      await rm(lock, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   }
 

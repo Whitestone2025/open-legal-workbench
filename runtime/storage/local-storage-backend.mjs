@@ -196,7 +196,7 @@ function applyLedger(scope, entries) {
 }
 
 export class LocalStorageBackend {
-  constructor({ workspaceRoot, clock = () => new Date(), lockAttempts = 500, lockDelayMs = 2 }) {
+  constructor({ workspaceRoot, clock = () => new Date(), lockAttempts = 5000, lockDelayMs = 2 }) {
     this.workspaceRoot = validateWorkspaceRoot(workspaceRoot);
     this.clock = clock;
     this.lockAttempts = lockAttempts;
@@ -246,7 +246,7 @@ export class LocalStorageBackend {
       await atomicJson(resolve(lockRoot, "owner.json"), { pid: process.pid, acquiredAt: this.clock().toISOString() });
       return await operation(scope);
     } finally {
-      await rm(lockRoot, { recursive: true, force: true });
+      await rm(lockRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
     }
   }
 

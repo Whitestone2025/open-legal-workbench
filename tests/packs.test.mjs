@@ -28,7 +28,7 @@ async function sandbox() {
 }
 
 async function cleanup(base) {
-  await rm(base, { recursive: true, force: true });
+  await rm(base, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 }
 
 function approval(packDigest, suffix = "001") {

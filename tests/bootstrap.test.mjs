@@ -35,7 +35,7 @@ test("repository has effective Apache-2.0 release-candidate metadata", async () 
   const license = await readFile(resolve(root, "LICENSE"), "utf8");
   const clearance = await readFile(resolve(root, "docs/compliance/LICENSE-CLEARANCE.md"), "utf8");
   assert.equal(packageJson.private, false);
-  assert.equal(packageJson.version, "0.1.0-rc.5");
+  assert.equal(packageJson.version, "0.1.0-rc.6");
   assert.equal(packageJson.license, "Apache-2.0");
   assert.match(license, /Apache License\s+Version 2\.0/);
   assert.match(clearance, /Decision: Apache-2\.0/);

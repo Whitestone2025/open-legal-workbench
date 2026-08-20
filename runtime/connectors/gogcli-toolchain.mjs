@@ -3,6 +3,7 @@ import { readFile, realpath } from "node:fs/promises";
 import { resolve } from "node:path";
 import { spawn } from "node:child_process";
 import { assertControl } from "../core/errors.mjs";
+import { pathWithin } from "../core/path-safety.mjs";
 import { isolatedProcessEnvironment } from "../hermes/environment-policy.mjs";
 
 function sha256(value) {
@@ -31,7 +32,7 @@ export function assertPinnedRelease(release) {
 export function isolatedGogEnvironment({ isolatedRoot, gogHome, keyringPasswordEnv }, parentEnv = process.env) {
   const root = resolve(isolatedRoot);
   const home = resolve(gogHome);
-  assertControl(home.startsWith(`${root}/`), "GOG_HOME_OUTSIDE_PROFILE", "GOG_HOME must be inside the isolated profile root");
+  assertControl(pathWithin(root, home) && home !== root, "GOG_HOME_OUTSIDE_PROFILE", "GOG_HOME must be inside the isolated profile root");
   assertControl(parentEnv[keyringPasswordEnv], "MISSING_KEYRING_PASSWORD", "encrypted file keyring password environment is required");
   return isolatedProcessEnvironment(parentEnv, {
     GOG_HOME: home,
