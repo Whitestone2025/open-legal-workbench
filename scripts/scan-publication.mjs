@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
 import { createHash } from "node:crypto";
+import { realpathSync } from "node:fs";
 import { lstat, readFile, readdir } from "node:fs/promises";
 import { extname, relative, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const moduleRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -147,8 +148,8 @@ export async function scanTree(inputRoot = moduleRoot) {
   };
 }
 
-const invokedPath = process.argv[1] ? resolve(process.argv[1]) : "";
-if (invokedPath && pathToFileURL(invokedPath).href === import.meta.url) {
+const invokedPath = process.argv[1] ? realpathSync(process.argv[1]) : "";
+if (invokedPath && invokedPath === realpathSync(fileURLToPath(import.meta.url))) {
   const report = await scanTree(process.argv[2] ?? moduleRoot);
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   if (!report.ok) process.exitCode = 1;

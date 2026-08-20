@@ -3,10 +3,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { realpathSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { collectDistribution } from "./olw-profile.mjs";
 
 const moduleRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -143,8 +144,8 @@ function parseArgs(argv) {
   return { outputRoot: index >= 0 ? argv[index + 1] : resolve(moduleRoot, "dist", "release") };
 }
 
-const invoked = process.argv[1] ? resolve(process.argv[1]) : "";
-if (invoked && pathToFileURL(invoked).href === import.meta.url) {
+const invoked = process.argv[1] ? realpathSync(process.argv[1]) : "";
+if (invoked && invoked === realpathSync(fileURLToPath(import.meta.url))) {
   const result = await buildRelease(parseArgs(process.argv.slice(2)));
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }

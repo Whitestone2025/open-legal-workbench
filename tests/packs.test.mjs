@@ -49,7 +49,7 @@ async function createPack(root, { packId = "pak_dynamic-product", version = "1.0
     usageMode,
     license: { spdx: usageMode === "public" ? "Apache-2.0" : "LicenseRef-Owner-Authored", redistributionAllowed, rightsBasis, notice: null },
     provenance: { createdAt: "2031-01-01T00:00:00.000Z", authors: ["Synthetic Test Author"], source: "synthetic-test" },
-    compatibility: { workbench: ">=0.1.0-rc.1", jurisdictions: ["XX-DEMO"] },
+    compatibility: { workbench: ">=0.1.0-rc.2", jurisdictions: ["XX-DEMO"] },
     dependencies,
     content: [{ path: "content/product.json", sha256: sha256(bytes), bytes: bytes.length, mediaType: "application/json", classification: "product-definition" }]
   };

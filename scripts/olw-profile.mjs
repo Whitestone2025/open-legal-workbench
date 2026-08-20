@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
-import { constants } from "node:fs";
+import { constants, realpathSync } from "node:fs";
 import {
   access,
   chmod,
@@ -18,7 +18,7 @@ import {
 } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, parse, relative, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 export const PROFILE_ID = "open-legal-workbench";
 const scriptRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -379,8 +379,8 @@ export async function runCli(argv = process.argv.slice(2)) {
   throw new Error("usage: olw-profile.mjs <install|doctor|update|rollback> --root <isolated-root> [--source <repository>] [--backup <backup-id>]");
 }
 
-const invokedPath = process.argv[1] ? resolve(process.argv[1]) : "";
-if (invokedPath && pathToFileURL(invokedPath).href === import.meta.url) {
+const invokedPath = process.argv[1] ? realpathSync(process.argv[1]) : "";
+if (invokedPath && invokedPath === realpathSync(fileURLToPath(import.meta.url))) {
   try {
     const result = await runCli();
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { realpathSync } from "node:fs";
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { atomicWriteFile } from "../runtime/profile/profile-state.mjs";
 import { installProfile, inspectProfile } from "./olw-profile.mjs";
 import { PackManager } from "../runtime/packs/pack-manager.mjs";
@@ -122,8 +123,8 @@ export async function runCli(argv = process.argv.slice(2)) {
   throw new Error("usage: olw <init|configure-models|configure-google|import-pack|activate-pack|rollback-pack|verify-packs> [options]");
 }
 
-const invoked = process.argv[1] ? resolve(process.argv[1]) : "";
-if (invoked && pathToFileURL(invoked).href === import.meta.url) {
+const invoked = process.argv[1] ? realpathSync(process.argv[1]) : "";
+if (invoked && invoked === realpathSync(fileURLToPath(import.meta.url))) {
   try {
     const result = await runCli();
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

@@ -1,6 +1,6 @@
 {
   "name": "open-legal-workbench",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "private": false,
   "description": "Clean-room supervised legal operations distribution for an isolated Hermes profile.",
   "type": "module",

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { doctorDesktop, doctorUpstreamDesktop, installDesktop, launchDesktop, launchUpstreamDesktop } from "../runtime/hermes/desktop-profile.mjs";
 
 function parse(argv) {
@@ -37,7 +38,7 @@ export async function runDesktopCli(argv = process.argv.slice(2)) {
   throw new Error("usage: olw-desktop <doctor-upstream|launch-upstream|install|doctor|launch> --root PATH --hermes-source PATH [--app-source APP]");
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   try { process.stdout.write(`${JSON.stringify(await runDesktopCli(), null, 2)}\n`); }
   catch (error) { process.stderr.write(`${JSON.stringify({ ok: false, error: error.message }, null, 2)}\n`); process.exitCode = 1; }
 }
