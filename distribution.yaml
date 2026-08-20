@@ -23,6 +23,9 @@ distribution_owned:
   - contracts
   - schemas
   - policies
+  - SECURITY.md
+  - docs/security
+  - package.json
   - roles
   - skills
   - workflows
