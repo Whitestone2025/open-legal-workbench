@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "canonicalModel": "schemas/documents/canonical-document.schema.json",
+  "formats": ["html", "docx", "pdf"],
+  "page": {
+    "size": "US-Letter",
+    "widthInches": 8.5,
+    "heightInches": 11,
+    "marginsInches": 1
+  },
+  "invariants": [
+    "one-canonical-model-per-document-version",
+    "stable-unique-section-anchors",
+    "final-output-rejects-unresolved-placeholders",
+    "all-renderers-preserve-canonical-semantic-hash",
+    "shared-values-match-across-a-package",
+    "page-floor-is-enforced",
+    "docx-uses-real-numbering-and-explicit-table-geometry",
+    "pdf-retains-named-destinations",
+    "visual-qa-covers-every-rendered-page"
+  ],
+  "renderBackends": {
+    "html": "node-stdlib",
+    "docx": "node-stdlib-ooxml",
+    "pdf": "libreoffice-headless-from-docx"
+  },
+  "style": {
+    "preset": "cleanroom-legal-brief-v1",
+    "brand": "#1B365D",
+    "paper": "#F7F5EF",
+    "ink": "#171716",
+    "muted": "#68665F",
+    "border": "#DFDCD2",
+    "bodyFont": "Liberation Serif",
+    "headingFont": "Liberation Sans",
+    "bodyPoints": 11,
+    "minimumPdfTextPoints": 9
+  },
+  "releaseBoundary": {
+    "templates": "synthetic-only",
+    "legalAuthority": "none-bundled",
+    "legalApproval": "qualified-human-required",
+    "privateBrandAssets": "forbidden"
+  }
+}

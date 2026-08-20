@@ -20,6 +20,7 @@ const requiredFiles = [
   "contracts/domain/entities.json",
   "contracts/execution/control-plane.json",
   "contracts/packs/trust-pipeline.json",
+  "contracts/documents/factory.json",
   "contracts/storage/backend.json",
   "DCO.md",
   "DISCLAIMER.md",
@@ -35,11 +36,13 @@ const requiredFiles = [
   "docs/architecture/LOCAL-STORAGE.md",
   "docs/architecture/PACKS.md",
   "docs/architecture/CAPABILITY-SYSTEM.md",
+  "docs/architecture/DOCUMENT-FACTORY.md",
   "docs/spec/CAPABILITY-SPEC.json",
   "fixtures/synthetic/client.json",
   "fixtures/synthetic/firm.json",
   "fixtures/synthetic/matter.json",
   "fixtures/synthetic/scenario.json",
+  "fixtures/synthetic/documents/golden.json",
   "packs/synthetic-example/manifest.json",
   "policies/authority.json",
   "policies/publication-denylist.json",
@@ -69,9 +72,12 @@ const requiredFiles = [
   "schemas/storage/migration-manifest.schema.json",
   "schemas/packs/manifest.schema.json",
   "schemas/packs/receipt.schema.json",
+  "schemas/documents/canonical-document.schema.json",
+  "schemas/documents/render-manifest.schema.json",
   "scripts/olw",
   "scripts/olw.cmd",
   "scripts/olw.mjs",
+  "scripts/olw-render.mjs",
   "scripts/olw-hermes",
   "scripts/olw-hermes.cmd",
   "scripts/olw-launch.mjs",
@@ -126,7 +132,9 @@ const schemaPaths = [
   "schemas/storage/ledger.schema.json",
   "schemas/storage/migration-manifest.schema.json",
   "schemas/packs/manifest.schema.json",
-  "schemas/packs/receipt.schema.json"
+  "schemas/packs/receipt.schema.json",
+  "schemas/documents/canonical-document.schema.json",
+  "schemas/documents/render-manifest.schema.json"
 ];
 for (const schemaPath of schemaPaths) {
   const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));

@@ -36,5 +36,6 @@ distribution_owned:
   - scripts/olw
   - scripts/olw.cmd
   - scripts/olw.mjs
+  - scripts/olw-render.mjs
   - scripts/olw-hermes
   - scripts/olw-hermes.cmd

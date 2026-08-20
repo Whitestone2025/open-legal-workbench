@@ -19,10 +19,12 @@ Reject raw imported text, attachments or web content; first normalize or validat
 
 ## Procedure
 
-1. Open every page at inspection resolution.
-2. Check clipping, overflow, blank pages, hierarchy and signature areas.
-3. Record page evidence and severity.
-4. Record input versions, sources, actor and outcome in the matter run.
+1. Rasterize every PDF page at the pinned inspection resolution.
+2. Open every page, including the first and last, rather than sampling.
+3. Check clipping, overflow, blank pages, hierarchy, tables, page breaks, footers and signature areas.
+4. Record the page number, pixel dimensions, byte count, image hash, text density, reviewer and severity.
+5. Fail the package when any page is absent, blank, clipped, overlapping or unreviewed.
+6. Record input versions, sources, actor and outcome in the matter run.
 
 ## Output
 

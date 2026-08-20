@@ -25,6 +25,7 @@
     "scripts/olw.cmd",
     "scripts/olw.mjs",
     "scripts/olw-profile.mjs",
+    "scripts/olw-render.mjs",
     "skills",
     "workflows"
   ]

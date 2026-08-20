@@ -9,12 +9,14 @@
     "node": ">=22"
   },
   "bin": {
-    "olw": "scripts/olw"
+    "olw": "scripts/olw",
+    "olw-render": "scripts/olw-render.mjs"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "profile:doctor": "node scripts/olw-profile.mjs doctor",
     "scan": "node scripts/scan-publication.mjs .",
+    "documents:canary": "node scripts/verify-document-factory.mjs",
     "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs ."
   }
 }

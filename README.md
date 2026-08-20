@@ -21,6 +21,9 @@ The bootstrap currently provides:
 - reconstructible indexes, verified backups, reversible restore and read-only-source migration.
 - 11 bounded role contracts, 39 progressively disclosed skills and eight idempotent supervised workflows;
 - explicit raw-input isolation, independent review and qualified-human approval gates.
+- five lawyer-owned pack types with quarantined import, exact activation and recoverable rollback;
+- a canonical-first document factory for deterministic HTML and DOCX plus governed PDF conversion;
+- stable anchors, semantic preservation, package-consistency checks, page floors and page-by-page visual QA.
 
 ## Development installation
 
@@ -43,6 +46,15 @@ scripts/olw verify-packs --root <isolated-root>
 ```
 
 Import never activates content. Activation requires a separate, current qualified-human decision bound to the reported pack digest. See [PACKS.md](docs/architecture/PACKS.md).
+
+Render the bundled synthetic document package after installing LibreOffice and Poppler:
+
+```bash
+node scripts/olw-render.mjs --input fixtures/synthetic/documents/professional-services-agreement.json --output ./out
+node scripts/verify-document-factory.mjs ./out/canary
+```
+
+HTML and DOCX use Node.js only. PDF production requires `soffice`; page-by-page QA requires `pdfinfo`, `pdftotext` and `pdftoppm`. The renderer fails closed when those explicit backends are unavailable. See [DOCUMENT-FACTORY.md](docs/architecture/DOCUMENT-FACTORY.md).
 
 Update and rollback are explicit and preserve user-owned state:
 

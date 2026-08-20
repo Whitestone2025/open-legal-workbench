@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "documents": {
+    "doc_services001": {
+      "semanticHash": "1295881c25e4555359a0dd23d0713095939d9589c4655827e96bc5b4c441589f",
+      "htmlSha256": "9cb738f21c96c9bba402965b53dd27242987d2044279fac08d4bce15e45a8994",
+      "docxSha256": "6e8b84b62fb40015262d0a815683830f806b897b0350c5ecd4cad9d85f33ab0d",
+      "pdfPages": 2,
+      "anchors": 22
+    },
+    "doc_sow000001": {
+      "semanticHash": "20cf7734e7203efe59b171bfa6da93f5a3eba77d670786c050cf9ca1bc10d2ac",
+      "htmlSha256": "99de3173e055640ad0d6b427379f18721e95507827216ff7ec20a53e83eefdad",
+      "docxSha256": "518a3168789fe6f404dce6be56ed298f5f569ed7a1c79c1fe4c01c319f438501",
+      "pdfPages": 1,
+      "anchors": 10
+    }
+  }
+}

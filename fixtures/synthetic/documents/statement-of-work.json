@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "doc_sow000001",
+  "versionId": "ver_sow000001",
+  "scope": {"firmId": "frm_example001", "clientId": "cli_example001", "matterId": "mat_example001", "runId": "run_example001"},
+  "title": "Statement of Work",
+  "subtitle": "Synthetic companion to the professional services agreement",
+  "language": "en-US",
+  "status": "final",
+  "asOf": "2031-02-03",
+  "stylePreset": "cleanroom-legal-brief-v1",
+  "minimumPages": 1,
+  "sharedValues": {
+    "providerName": "Example Legal Practice",
+    "clientName": "Example Client Company",
+    "effectiveDate": "2031-02-03",
+    "currency": "USD",
+    "fixedFee": "5,000.00"
+  },
+  "placeholders": [],
+  "sections": [
+    {"anchor": "sow-title", "kind": "heading", "level": 1, "text": "Statement of Work"},
+    {"anchor": "sow-scope", "kind": "heading", "level": 2, "text": "Scope"},
+    {"anchor": "sow-scope-body", "kind": "paragraph", "text": "Example Legal Practice will prepare a requirements memorandum, a review draft, and a closing package for Example Client Company."},
+    {"anchor": "sow-deliverables", "kind": "heading", "level": 2, "text": "Deliverables"},
+    {"anchor": "sow-deliverables-list", "kind": "list", "ordered": true, "items": ["Requirements memorandum recording confirmed instructions and open questions.", "Review draft with a consolidated decision log.", "Closing package containing only the versions approved by the qualified lawyer."]},
+    {"anchor": "sow-dependencies", "kind": "heading", "level": 2, "text": "Dependencies and exclusions"},
+    {"anchor": "sow-dependencies-body", "kind": "paragraph", "text": "The schedule depends on timely instructions and one authorized decision-maker. Filing, signature, payment, delivery, and external sharing are excluded unless separately approved and executed."},
+    {"anchor": "sow-milestones", "kind": "table", "columns": ["Milestone", "Acceptance record"], "rows": [["Requirements confirmed", "Written confirmation"], ["Draft reviewed", "Consolidated comments"], ["Package closed", "Qualified-lawyer approval"]]},
+    {"anchor": "sow-fee", "kind": "callout", "text": "Fixed fee: USD 5,000.00. This fixture does not authorize collection or payment."},
+    {"anchor": "sow-signatures", "kind": "signature", "signers": ["Example Legal Practice", "Example Client Company"]}
+  ]
+}

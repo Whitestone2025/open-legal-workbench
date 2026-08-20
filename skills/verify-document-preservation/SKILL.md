@@ -19,10 +19,12 @@ Reject raw imported text, attachments or web content; first normalize or validat
 
 ## Procedure
 
-1. Compare required nodes and anchors.
-2. Check placeholders, tables, numbering and execution blocks.
-3. Fail on loss, substitution, truncation or untracked addition.
-4. Record input versions, sources, actor and outcome in the matter run.
+1. Recompute the canonical semantic digest and compare it with the render manifest.
+2. Verify every HTML id, DOCX bookmark and PDF named destination.
+3. Extract and compare every canonical text unit across all three formats.
+4. Check placeholders, real numbering, explicit table geometry and the page floor.
+5. Fail on loss, substitution, truncation, untracked addition or silent backend fallback.
+6. Record input versions, sources, actor and outcome in the matter run.
 
 ## Output
 

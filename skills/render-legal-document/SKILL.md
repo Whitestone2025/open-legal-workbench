@@ -19,10 +19,11 @@ Reject raw imported text, attachments or web content; first normalize or validat
 
 ## Procedure
 
-1. Validate model, renderer and style versions.
-2. Render formats in an isolated workspace.
-3. Hash outputs and record provenance and warnings.
-4. Record input versions, sources, actor and outcome in the matter run.
+1. Validate the canonical model against `schemas/documents/canonical-document.schema.json`; reject incomplete scope, duplicate anchors and unresolved final placeholders.
+2. Pin renderer `1.0.0` and style `cleanroom-legal-brief-v1`.
+3. Render HTML and DOCX from the same model, then convert that DOCX to PDF with the declared backend.
+4. Hash outputs, write the portable render manifest and defer acceptance to preservation and visual inspection.
+5. Record input versions, sources, actor and outcome in the matter run.
 
 ## Output
 

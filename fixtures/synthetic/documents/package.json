@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "packageId": "pkg_services001",
+  "documents": ["professional-services-agreement.json", "statement-of-work.json"],
+  "consistencyKeys": ["providerName", "clientName", "effectiveDate", "currency", "fixedFee"],
+  "disclaimer": "Synthetic demonstration only; no bundled legal authority or production-ready legal form."
+}
