@@ -18,6 +18,7 @@ distribution_owned:
   - .hermes.md
   - config.yaml
   - profile.yaml
+  - README.md
   - mcp.json
   - .env.template
   - contracts
