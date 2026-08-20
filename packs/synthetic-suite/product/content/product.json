@@ -1,0 +1,6 @@
+{
+  "fixture": true,
+  "productId": "professional-services-demo",
+  "documents": ["services-agreement"],
+  "status": "synthetic-only"
+}

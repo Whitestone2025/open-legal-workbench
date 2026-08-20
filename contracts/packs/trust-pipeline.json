@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "contractId": "pack-trust-pipeline",
+  "packTypes": ["firm", "jurisdiction", "practice", "product", "template"],
+  "stages": ["quarantined", "integrity-passed", "license-passed", "qa-passed", "human-approved", "activated"],
+  "invariants": [
+    "source-is-read-only",
+    "quarantine-before-validation",
+    "exact-content-manifest",
+    "symlinks-and-traversal-denied",
+    "public-pack-needs-redistribution-rights",
+    "private-pack-needs-rights-basis",
+    "qa-is-structural-not-legal-approval",
+    "activation-needs-exact-qualified-human-decision",
+    "activation-is-versioned",
+    "rollback-preserves-displaced-state",
+    "receipts-are-hash-chained",
+    "replay-is-idempotent"
+  ],
+  "userStateRoot": "workspace/.olw/packs"
+}

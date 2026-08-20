@@ -104,7 +104,7 @@ async function walkSource(sourceRoot, currentRelative) {
   const metadata = await lstat(absolute);
   assert.equal(metadata.isSymbolicLink(), false, `distribution symlink rejected: ${currentRelative}`);
   if (metadata.isFile()) {
-    const mode = currentRelative === "scripts/olw-hermes" ? 0o755 : metadata.mode & 0o777;
+    const mode = ["scripts/olw-hermes", "scripts/olw"].includes(currentRelative) ? 0o755 : metadata.mode & 0o777;
     return [{ relativePath: currentRelative, absolute, mode }];
   }
   assert.equal(metadata.isDirectory(), true, `unsupported distribution entry: ${currentRelative}`);

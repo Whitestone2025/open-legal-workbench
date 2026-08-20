@@ -1,0 +1,6 @@
+{
+  "fixture": true,
+  "templateId": "services-agreement-demo",
+  "sections": ["parties", "services", "fees", "term", "termination", "notices", "signatures"],
+  "placeholders": ["provider-name", "client-name", "effective-date"]
+}

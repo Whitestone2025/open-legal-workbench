@@ -12,6 +12,7 @@
     "integrations",
     "mcp.json",
     "packs/synthetic-example",
+    "packs/synthetic-suite",
     "policies",
     "profile.yaml",
     "roles",
@@ -20,6 +21,9 @@
     "scripts/olw-hermes",
     "scripts/olw-hermes.cmd",
     "scripts/olw-launch.mjs",
+    "scripts/olw",
+    "scripts/olw.cmd",
+    "scripts/olw.mjs",
     "scripts/olw-profile.mjs",
     "skills",
     "workflows"

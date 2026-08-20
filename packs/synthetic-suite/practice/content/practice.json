@@ -1,0 +1,5 @@
+{
+  "fixture": true,
+  "practiceId": "general-contracts-demo",
+  "issues": ["party-identity", "scope", "fees", "term", "termination", "notices"]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/packs/receipt.schema.json",
+  "title": "Pack trust and activation receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "receiptId", "sequence", "packId", "version", "packDigest", "stage", "actorId", "occurredAt", "checks", "details", "previousHash", "receiptHash"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "receiptId": {"type": "string"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "packId": {"type": "string"},
+    "version": {"type": "string"},
+    "packDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "stage": {"enum": ["quarantined", "integrity-passed", "license-passed", "qa-passed", "human-approved", "activated", "rolled-back"]},
+    "actorId": {"type": "string"},
+    "occurredAt": {"type": "string", "format": "date-time"},
+    "checks": {"type": "array", "items": {"type": "string"}},
+    "details": {"type": "object"},
+    "previousHash": {"type": ["string", "null"]},
+    "receiptHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

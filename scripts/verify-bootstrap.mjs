@@ -19,6 +19,7 @@ const requiredFiles = [
   "contracts/capabilities/loading.json",
   "contracts/domain/entities.json",
   "contracts/execution/control-plane.json",
+  "contracts/packs/trust-pipeline.json",
   "contracts/storage/backend.json",
   "DCO.md",
   "DISCLAIMER.md",
@@ -32,6 +33,7 @@ const requiredFiles = [
   "docs/decisions/ADR-0002-profile-state-ownership.md",
   "docs/decisions/ADR-0004-local-storage-ledger.md",
   "docs/architecture/LOCAL-STORAGE.md",
+  "docs/architecture/PACKS.md",
   "docs/architecture/CAPABILITY-SYSTEM.md",
   "docs/spec/CAPABILITY-SPEC.json",
   "fixtures/synthetic/client.json",
@@ -55,6 +57,7 @@ const requiredFiles = [
   "runtime/core/policy-engine.mjs",
   "runtime/core/scope.mjs",
   "runtime/storage/local-storage-backend.mjs",
+  "runtime/packs/pack-manager.mjs",
   "schemas/control/approvals.schema.json",
   "schemas/control/effects-events.schema.json",
   "schemas/capabilities/role.schema.json",
@@ -64,6 +67,11 @@ const requiredFiles = [
   "schemas/storage/index.schema.json",
   "schemas/storage/ledger.schema.json",
   "schemas/storage/migration-manifest.schema.json",
+  "schemas/packs/manifest.schema.json",
+  "schemas/packs/receipt.schema.json",
+  "scripts/olw",
+  "scripts/olw.cmd",
+  "scripts/olw.mjs",
   "scripts/olw-hermes",
   "scripts/olw-hermes.cmd",
   "scripts/olw-launch.mjs",
@@ -116,7 +124,9 @@ const schemaPaths = [
   "schemas/capabilities/workflow.schema.json",
   "schemas/storage/index.schema.json",
   "schemas/storage/ledger.schema.json",
-  "schemas/storage/migration-manifest.schema.json"
+  "schemas/storage/migration-manifest.schema.json",
+  "schemas/packs/manifest.schema.json",
+  "schemas/packs/receipt.schema.json"
 ];
 for (const schemaPath of schemaPaths) {
   const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));

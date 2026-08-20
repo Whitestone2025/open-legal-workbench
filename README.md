@@ -34,6 +34,16 @@ node scripts/olw-profile.mjs doctor --root <isolated-root>
 
 On Windows use `scripts\\olw-hermes.cmd`; both platform wrappers use the same cross-platform Node launcher.
 
+Initialize one new firm workspace, then import a lawyer-owned pack into quarantine:
+
+```bash
+scripts/olw init --root <isolated-root> --firm-id frm_example001 --firm-name "Example Practice" --jurisdiction XX-DEMO
+scripts/olw import-pack --root <isolated-root> --source <pack-directory> --actor-id <operator-id>
+scripts/olw verify-packs --root <isolated-root>
+```
+
+Import never activates content. Activation requires a separate, current qualified-human decision bound to the reported pack digest. See [PACKS.md](docs/architecture/PACKS.md).
+
 Update and rollback are explicit and preserve user-owned state:
 
 ```bash

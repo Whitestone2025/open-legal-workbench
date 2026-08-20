@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pak_example-template",
+  "packType": "template",
+  "name": "Example Template Fixture",
+  "version": "0.0.1",
+  "usageMode": "private",
+  "license": {
+    "spdx": "LicenseRef-Owner-Authored",
+    "redistributionAllowed": false,
+    "rightsBasis": "owner-authored",
+    "notice": "Synthetic development fixture; not licensed for external redistribution before the repository release gate."
+  },
+  "provenance": {
+    "createdAt": "2026-08-19T00:00:00.000Z",
+    "authors": [
+      "Open Legal Workbench contributors"
+    ],
+    "source": "independently-authored-synthetic-fixture"
+  },
+  "compatibility": {
+    "workbench": ">=0.1.0-dev",
+    "jurisdictions": [
+      "XX-DEMO"
+    ]
+  },
+  "dependencies": [],
+  "content": [
+    {
+      "path": "content/services-agreement.json",
+      "sha256": "e53073e707933784434e7d4517e21d4a1e92bff90d03130ef4e5122882b3f6a5",
+      "bytes": 230,
+      "mediaType": "application/json",
+      "classification": "template"
+    }
+  ]
+}

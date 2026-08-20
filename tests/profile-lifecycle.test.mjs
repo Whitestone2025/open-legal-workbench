@@ -48,7 +48,11 @@ test("distribution declaration is complete, neutral and deterministic", async ()
   assert.ok(Object.hasOwn(first.files, "scripts/olw-hermes"));
   assert.ok(Object.hasOwn(first.files, "scripts/olw-hermes.cmd"));
   assert.ok(Object.hasOwn(first.files, "scripts/olw-launch.mjs"));
+  assert.ok(Object.hasOwn(first.files, "scripts/olw"));
+  assert.ok(Object.hasOwn(first.files, "scripts/olw.cmd"));
+  assert.ok(Object.hasOwn(first.files, "scripts/olw.mjs"));
   assert.equal(first.files["scripts/olw-hermes"].mode, 0o755);
+  assert.equal(first.files["scripts/olw"].mode, 0o755);
   assert.ok(first.ownership.userOwnedDirectories.includes("workspace"));
   assert.ok(first.ownership.userOwnedFiles.includes("auth.json"));
   assert.deepEqual(new Set(yamlOwned), new Set(declaration.paths));

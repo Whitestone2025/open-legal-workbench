@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pak_example-firm",
+  "packType": "firm",
+  "name": "Example Firm Fixture",
+  "version": "0.0.1",
+  "usageMode": "private",
+  "license": {
+    "spdx": "LicenseRef-Owner-Authored",
+    "redistributionAllowed": false,
+    "rightsBasis": "owner-authored",
+    "notice": "Synthetic development fixture; not licensed for external redistribution before the repository release gate."
+  },
+  "provenance": {
+    "createdAt": "2026-08-19T00:00:00.000Z",
+    "authors": [
+      "Open Legal Workbench contributors"
+    ],
+    "source": "independently-authored-synthetic-fixture"
+  },
+  "compatibility": {
+    "workbench": ">=0.1.0-dev",
+    "jurisdictions": [
+      "XX-DEMO"
+    ]
+  },
+  "dependencies": [],
+  "content": [
+    {
+      "path": "content/firm.json",
+      "sha256": "b75fd5e4b720c9814099f202b73cfda4c6859e56099b0ba6e9ab64b64f26024e",
+      "bytes": 124,
+      "mediaType": "application/json",
+      "classification": "configuration"
+    }
+  ]
+}
