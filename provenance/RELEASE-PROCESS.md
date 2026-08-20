@@ -11,7 +11,7 @@ supplied production commit identity:
 ```bash
 node scripts/verify-release.mjs
 node scripts/build-release.mjs --output dist/release
-git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.4
+git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.5
 ```
 
 The builder emits a deterministic `tar.gz`, `SHA256SUMS`, a file manifest and a
@@ -26,3 +26,8 @@ Consumers must verify both and run the profile doctor after installation.
 The release signing key fingerprint for this candidate series is
 `SHA256:hgT+xV4iKWTlXFvwYsY3qcauMrlLKnK2rRpB6sbhxx4`. The private key is not
 stored in this repository or in any Hermes profile.
+
+`rc.4` is preserved as a failed local canary: its source distribution referenced
+`.env.template`, but the file was ignored by Git and therefore absent from the
+public checkout. `rc.5` adds an explicit tracking exception and makes the
+release builder reject every distribution file that is not tracked by Git.

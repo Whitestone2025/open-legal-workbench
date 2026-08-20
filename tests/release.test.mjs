@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { assertReleaseSourceState, buildRelease } from "../scripts/build-release.mjs";
+import { assertReleaseFilesTracked, assertReleaseSourceState, buildRelease } from "../scripts/build-release.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -32,4 +32,9 @@ test("public release source identity is exact and rejects dirty or unavailable G
   assert.throws(() => assertReleaseSourceState({ ...clean, status: " M README.md" }), /must be clean/);
   assert.throws(() => assertReleaseSourceState({ ...clean, commit: "uncommitted-source" }), /exact Git commit/);
   assert.throws(() => assertReleaseSourceState({ ...clean, epoch: -1 }), /non-negative/);
+});
+
+test("public release rejects a distribution file ignored or absent from Git", () => {
+  assert.equal(assertReleaseFilesTracked({ paths: ["README.md", ".env.template"], trackedPaths: new Set(["README.md", ".env.template"]) }), true);
+  assert.throws(() => assertReleaseFilesTracked({ paths: ["README.md", ".env.template"], trackedPaths: new Set(["README.md"]) }), /not tracked by Git: \.env\.template/);
 });

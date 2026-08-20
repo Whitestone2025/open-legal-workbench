@@ -41,6 +41,18 @@ export function assertReleaseSourceState({ commit, epoch, status }) {
   return Object.freeze({ commit, epoch });
 }
 
+export function assertReleaseFilesTracked({ paths, trackedPaths }) {
+  const tracked = trackedPaths instanceof Set ? trackedPaths : new Set(trackedPaths);
+  const missing = [...paths].filter((path) => !tracked.has(path)).sort();
+  assert.deepEqual(missing, [], `release distribution contains files not tracked by Git: ${missing.join(", ")}`);
+  return true;
+}
+
+function liveTrackedPaths(root) {
+  const output = execFileSync("git", ["-C", root, "ls-files", "-z"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  return new Set(output.split("\0").filter(Boolean));
+}
+
 function liveReleaseSourceState(root) {
   return assertReleaseSourceState({
     commit: git(root, ["rev-parse", "HEAD"], "not-a-git-commit"),
@@ -110,6 +122,7 @@ export async function buildRelease({ sourceRoot = moduleRoot, outputRoot, source
   assert.match(distribution.version, /^0\.1\.0-rc\.\d+$/, "only a release candidate may be packaged by this recipe");
   const liveSource = sourceCommit === undefined && sourceEpoch === undefined ? liveReleaseSourceState(root) : null;
   assert.ok(liveSource || testOnlySourceOverride === true, "source identity overrides are test-only; public builds must use a clean live Git source");
+  if (liveSource) assertReleaseFilesTracked({ paths: distribution.entries.map((entry) => entry.relativePath), trackedPaths: liveTrackedPaths(root) });
   const commit = liveSource?.commit ?? sourceCommit;
   const epoch = liveSource?.epoch ?? Number(sourceEpoch);
   assert.match(commit, /^[a-f0-9]{40}$/, "source commit must be exact");

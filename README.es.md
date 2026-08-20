@@ -11,7 +11,7 @@ Open Legal Workbench es un sistema open source de operaciones jurídicas, constr
 
 Es una mesa de trabajo para abogados, no una fuente de asesoría jurídica. No incluye derecho sustantivo de una jurisdicción, datos de clientes, identidad de una firma, plantillas privadas, cuentas cloud, credenciales OAuth ni tokens de autorización.
 
-> **Estado de la versión:** `0.1.0-rc.4` es un candidato de release bajo auditoría final de distribución pública. Utiliza datos sintéticos o no productivos hasta que estén disponibles la release publicada y su evidencia de instalación.
+> **Estado de la versión:** `0.1.0-rc.5` es un candidato de release bajo auditoría final de distribución pública. Utiliza datos sintéticos o no productivos hasta que estén disponibles la release publicada y su evidencia de instalación.
 
 ## Por qué existe
 
