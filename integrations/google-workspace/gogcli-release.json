@@ -3,7 +3,8 @@
   "dependency": "github.com/openclaw/gogcli",
   "license": "MIT",
   "version": "0.37.0",
-  "tagCommit": "bceefbf8baae80867b7b5a0e7fd9b3b37f470a73",
+  "tagObject": "bceefbf8baae80867b7b5a0e7fd9b3b37f470a73",
+  "tagCommit": "45b5d766e1377cdfff477472832a2dc9e2b45d64",
   "releaseAssets": {
     "darwin-amd64": {"name":"gogcli_0.37.0_darwin_amd64.tar.gz","sha256":"b17151e7701404a0fa12d4af129b36950904df9532b1a989a9542f704616777e"},
     "darwin-arm64": {"name":"gogcli_0.37.0_darwin_arm64.tar.gz","sha256":"8a1c0c2c0264fdc602cce50b44431e10569269f98e054ab55033c652a96b7c61"},
