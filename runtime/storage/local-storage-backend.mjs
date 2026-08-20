@@ -19,6 +19,7 @@ import { canonicalJson, hashCanonical, immutable } from "../core/canonical-json.
 import { ControlPlaneError, assertControl } from "../core/errors.mjs";
 import { assertId } from "../core/ids.mjs";
 import { assertSameScope, exactScope } from "../core/scope.mjs";
+import { isLockContention } from "../core/lock-retry.mjs";
 
 const shaPattern = /^[a-f0-9]{64}$/;
 const backupPattern = /^bkp_[a-z0-9]{16,64}$/;
@@ -237,7 +238,7 @@ export class LocalStorageBackend {
         acquired = true;
         break;
       } catch (error) {
-        if (error.code !== "EEXIST") throw error;
+        if (!isLockContention(error)) throw error;
         await delay(this.lockDelayMs);
       }
     }

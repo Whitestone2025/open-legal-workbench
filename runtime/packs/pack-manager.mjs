@@ -6,6 +6,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { canonicalJson, hashCanonical, immutable } from "../core/canonical-json.mjs";
 import { ControlPlaneError, assertControl } from "../core/errors.mjs";
 import { verifyPackSignature } from "../security/pack-signature.mjs";
+import { isLockContention } from "../core/lock-retry.mjs";
 
 const packTypes = new Set(["firm", "jurisdiction", "practice", "product", "template"]);
 const classifications = new Set(["configuration", "authority-index", "guidance", "product-definition", "template", "style", "synthetic-fixture"]);
@@ -211,7 +212,7 @@ export class PackManager {
         acquired = true;
         break;
       } catch (error) {
-        if (error.code !== "EEXIST") throw error;
+        if (!isLockContention(error)) throw error;
         await delay(this.lockDelayMs);
       }
     }

@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 import test from "node:test";
 import { hashCanonical } from "../runtime/core/canonical-json.mjs";
 import { LocalStorageBackend } from "../runtime/storage/local-storage-backend.mjs";
+import { isLockContention } from "../runtime/core/lock-retry.mjs";
 
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -21,6 +22,13 @@ const scope = {
   matterId: "mat_store001",
   runId: "run_store001"
 };
+
+test("lock contention retries Windows EPERM but rejects it on other platforms", () => {
+  assert.equal(isLockContention({ code: "EEXIST" }, "linux"), true);
+  assert.equal(isLockContention({ code: "EPERM" }, "win32"), true);
+  assert.equal(isLockContention({ code: "EPERM" }, "linux"), false);
+  assert.equal(isLockContention({ code: "EACCES" }, "win32"), false);
+});
 
 function matterRoot(workspace) {
   return resolve(workspace, "firms", scope.firmId, "clients", scope.clientId, "matters", scope.matterId, "runs", scope.runId);

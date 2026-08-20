@@ -11,7 +11,7 @@ supplied production commit identity:
 ```bash
 node scripts/verify-release.mjs
 node scripts/build-release.mjs --output dist/release
-git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.6
+git -c gpg.ssh.allowedSignersFile=provenance/release-signers tag -v v0.1.0-rc.7
 ```
 
 The builder emits a deterministic `tar.gz`, `SHA256SUMS`, a file manifest and a
@@ -36,3 +36,8 @@ release builder reject every distribution file that is not tracked by Git.
 previous checkout policy allowed CRLF conversion on Windows and that several
 path-containment checks assumed POSIX separators. `rc.6` enforces LF source
 bytes and uses native relative-path containment checks across platforms.
+
+`rc.6` is preserved as a failed public-CI canary. It reduced Windows failures
+to two concurrent lock acquisitions where Windows reported transient `EPERM`
+instead of POSIX `EEXIST`. `rc.7` retries only those two documented contention
+signals and continues to reject every other filesystem error.

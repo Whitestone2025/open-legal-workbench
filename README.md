@@ -11,7 +11,7 @@ Open Legal Workbench is an open-source, clean-room legal operations system for a
 
 It is a workbench for lawyers, not a source of legal advice. It includes no jurisdiction-specific law, client data, firm identity, private template, cloud account, OAuth credential, or authorization token.
 
-> **Release status:** `0.1.0-rc.6` is a release candidate under final public-distribution audit. Use synthetic or non-production data until the published release and its installation evidence are available.
+> **Release status:** `0.1.0-rc.7` is a release candidate under final public-distribution audit. Use synthetic or non-production data until the published release and its installation evidence are available.
 
 ## Why Open Legal Workbench
 
