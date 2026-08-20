@@ -2,7 +2,7 @@
 
 ## En Progreso
 
-- [ ] OLW-021 — Publish the correctly owned public repository and run the final external install audit.
+- None.
 
 ## Pendientes
 
@@ -15,6 +15,7 @@
 
 ## Hecho
 
+- [x] OLW-021 — Published commit `570d44c`, signed tag and prerelease `v0.1.0-rc.7`; GitHub Actions passed 7/7 across Linux, macOS and Windows; a fresh install from the public archive passed checksum, quickstart, Workspace, onboarding, firm-operation, security and Hermes Browser audits with zero external effects.
 - [x] OLW-020 — Integrated optional NVIDIA NemoClaw/OpenShell hardening: Apache-2.0 alpha source pinned to a reviewed signed commit, no vendoring or automatic install, exact host/sandbox/gateway boundaries, Google credentials host-only, fail-closed attestation doctor, negative tests, SBOM and truthful local `not-installed` status.
 - [x] OLW-019 — Verified credential-neutral Google Workspace onboarding: clean install contains zero accounts/keys/tokens, Desktop OAuth can only be staged into private mode-0600 user state, authorization rejects credential escapes, pre-opt-in doctor fails closed, updates preserve private state and the installing lawyer supplies their own account. A maintainer-owned live Google account is explicitly not a public release requirement.
 - [x] OLW-018 — Promoted rc.4 into the real isolated profile; fixed named-profile and credential-environment isolation; authenticated Codex only inside that profile; disabled external Browser Automation/Computer Use; native Hermes `open_preview` + `read_preview` displayed and read `Example Domain` with zero external effects; 1,467 protected files remained unchanged.
