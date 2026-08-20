@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "runtime": "Hermes Desktop",
+  "desktopModes": {
+    "default": "upstream-mounted",
+    "upstream-mounted": "one immutable official Hermes application may serve multiple explicitly isolated state roots",
+    "reidentified-copy": "optional packager mode with payload hash preservation and separate bundle identity"
+  },
+  "profileIsolation": {
+    "hermesHome": "profile-root",
+    "subprocessHome": "profile-root/home",
+    "desktopUserData": "isolated-root/desktop/user-data",
+    "browserSessions": "profile-root/browser/sessions",
+    "globalFallback": "forbidden"
+  },
+  "modelSlots": ["primary", "research", "review", "fast", "vision", "goal_judge"],
+  "modelRules": ["explicit-provider", "explicit-model", "no-auto-provider", "record-effective-selection", "no-silent-fallback"],
+  "browserMode": "observe-only-until-controlled-executor",
+  "browserExternalEffects": ["submit", "send", "sign", "share", "pay", "publish", "upload", "delete"]
+}

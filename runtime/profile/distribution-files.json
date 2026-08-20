@@ -26,6 +26,8 @@
     "scripts/olw.mjs",
     "scripts/olw-profile.mjs",
     "scripts/olw-render.mjs",
+    "scripts/olw-desktop.mjs",
+    "scripts/verify-hermes-runtime.mjs",
     "skills",
     "workflows"
   ]

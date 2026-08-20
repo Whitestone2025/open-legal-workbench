@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/hermes/browser-session.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sessionId", "scope", "purpose", "mode"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "sessionId": { "type": "string", "pattern": "^brs_[A-Za-z0-9_-]{6,128}$" },
+    "scope": { "$ref": "../domain/scope.schema.json" },
+    "purpose": { "type": "string", "minLength": 1 },
+    "mode": { "const": "observe-only" }
+  }
+}

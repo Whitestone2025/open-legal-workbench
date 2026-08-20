@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlegalworkbench.example.invalid/schemas/hermes/model-slots.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "slots"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "research", "review", "fast", "vision", "goal_judge"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/slot" }, "research": { "$ref": "#/$defs/slot" },
+        "review": { "$ref": "#/$defs/slot" }, "fast": { "$ref": "#/$defs/slot" },
+        "vision": { "$ref": "#/$defs/slot" }, "goal_judge": { "$ref": "#/$defs/slot" }
+      }
+    }
+  },
+  "$defs": { "slot": { "type": "object", "additionalProperties": false, "required": ["provider", "model"], "properties": { "provider": { "type": "string", "minLength": 1, "not": { "const": "auto" } }, "model": { "type": "string", "minLength": 1 } } } }
+}

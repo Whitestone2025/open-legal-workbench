@@ -22,6 +22,7 @@ const requiredFiles = [
   "contracts/packs/trust-pipeline.json",
   "contracts/documents/factory.json",
   "contracts/storage/backend.json",
+  "contracts/hermes/runtime.json",
   "DCO.md",
   "DISCLAIMER.md",
   "LICENSE-PENDING.md",
@@ -61,6 +62,10 @@ const requiredFiles = [
   "runtime/core/scope.mjs",
   "runtime/storage/local-storage-backend.mjs",
   "runtime/packs/pack-manager.mjs",
+  "runtime/hermes/model-slots.mjs",
+  "runtime/hermes/receipt-ledger.mjs",
+  "runtime/hermes/desktop-profile.mjs",
+  "runtime/browser/browser-policy.mjs",
   "schemas/control/approvals.schema.json",
   "schemas/control/effects-events.schema.json",
   "schemas/capabilities/role.schema.json",
@@ -74,6 +79,8 @@ const requiredFiles = [
   "schemas/packs/receipt.schema.json",
   "schemas/documents/canonical-document.schema.json",
   "schemas/documents/render-manifest.schema.json",
+  "schemas/hermes/model-slots.schema.json",
+  "schemas/hermes/browser-session.schema.json",
   "scripts/olw",
   "scripts/olw.cmd",
   "scripts/olw.mjs",
@@ -82,6 +89,8 @@ const requiredFiles = [
   "scripts/olw-hermes.cmd",
   "scripts/olw-launch.mjs",
   "scripts/olw-profile.mjs",
+  "scripts/olw-desktop.mjs",
+  "scripts/verify-hermes-runtime.mjs",
   "scripts/scan-publication.mjs"
 ];
 
@@ -135,6 +144,8 @@ const schemaPaths = [
   "schemas/packs/receipt.schema.json",
   "schemas/documents/canonical-document.schema.json",
   "schemas/documents/render-manifest.schema.json"
+  ,"schemas/hermes/model-slots.schema.json"
+  ,"schemas/hermes/browser-session.schema.json"
 ];
 for (const schemaPath of schemaPaths) {
   const schema = JSON.parse(await readFile(resolve(root, schemaPath), "utf8"));

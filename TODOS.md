@@ -2,11 +2,10 @@
 
 ## En Progreso
 
-- [ ] OLW-010 — Implement Hermes Desktop and internal Browser experience.
+- [ ] OLW-011 — Implement optional governed Google Workspace integration.
 
 ## Pendientes
 
-- [ ] OLW-011 — Implement optional governed Google Workspace integration.
 - [ ] OLW-012 — Implement complete supervised firm operation.
 - [ ] OLW-013 — Complete security and supply-chain controls.
 - [ ] OLW-014 — Publish a synthetic case and complete documentation.
@@ -21,6 +20,7 @@
 
 ## Hecho
 
+- [x] OLW-010 — Implemented an isolated upstream-mounted Hermes Desktop runtime, six explicit model slots, scoped Browser observations, stop-before-effect controls, hash-chained receipts and a visible synthetic canary without copying credentials or changing another profile.
 - [x] OLW-009 — Implemented canonical-first HTML/DOCX/PDF rendering, semantic preservation, package consistency, page floors, named destinations, deterministic goldens and page-by-page visual QA.
 - [x] OLW-008 — Implemented `olw init`, five versioned pack types, source-immutable quarantine, exact integrity and rights checks, structural QA, dependency-aware human activation, hash-chained receipts and recoverable rollback.
 - [x] OLW-007 — Authored and validated 11 deny-by-default role contracts, 39 progressively disclosed skills and eight idempotent workflows with raw isolation, independent review and qualified-human gates.

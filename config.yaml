@@ -1,9 +1,32 @@
 _config_version: 34
 
 model:
-  provider: auto
-  default: ""
+  provider: ${OLW_PRIMARY_PROVIDER}
+  default: ${OLW_PRIMARY_MODEL}
   aliases: {}
+
+auxiliary:
+  web_extract:
+    provider: ${OLW_RESEARCH_PROVIDER}
+    model: ${OLW_RESEARCH_MODEL}
+  background_review:
+    provider: ${OLW_REVIEW_PROVIDER}
+    model: ${OLW_REVIEW_MODEL}
+  approval:
+    provider: ${OLW_REVIEW_PROVIDER}
+    model: ${OLW_REVIEW_MODEL}
+  compression:
+    provider: ${OLW_FAST_PROVIDER}
+    model: ${OLW_FAST_MODEL}
+  title_generation:
+    provider: ${OLW_FAST_PROVIDER}
+    model: ${OLW_FAST_MODEL}
+  vision:
+    provider: ${OLW_VISION_PROVIDER}
+    model: ${OLW_VISION_MODEL}
+  goal_judge:
+    provider: ${OLW_GOAL_JUDGE_PROVIDER}
+    model: ${OLW_GOAL_JUDGE_MODEL}
 
 agent:
   max_turns: 40
@@ -18,6 +41,18 @@ terminal:
   env_passthrough:
     - OLW_FIRM_ID
     - OLW_WORKSPACE_ROOT
+    - OLW_PRIMARY_PROVIDER
+    - OLW_PRIMARY_MODEL
+    - OLW_RESEARCH_PROVIDER
+    - OLW_RESEARCH_MODEL
+    - OLW_REVIEW_PROVIDER
+    - OLW_REVIEW_MODEL
+    - OLW_FAST_PROVIDER
+    - OLW_FAST_MODEL
+    - OLW_VISION_PROVIDER
+    - OLW_VISION_MODEL
+    - OLW_GOAL_JUDGE_PROVIDER
+    - OLW_GOAL_JUDGE_MODEL
 
 browser:
   backend: browser-use

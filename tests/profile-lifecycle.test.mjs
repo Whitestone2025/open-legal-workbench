@@ -13,6 +13,7 @@ import {
   rollbackProfile,
   updateProfile
 } from "../scripts/olw-profile.mjs";
+import { configureModelSlots } from "../runtime/hermes/model-slots.mjs";
 
 const sourceRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -123,16 +124,20 @@ test("cross-platform launcher encapsulates both Hermes home and subprocess home"
   const sandbox = await makeSandbox();
   try {
     await installProfile({ root: sandbox.isolatedRoot, source: sourceRoot });
-    const fakeHermes = resolve(sandbox.base, "fake-hermes.mjs");
-    await writeFile(fakeHermes, "process.stdout.write([process.env.HERMES_HOME, process.env.HOME, process.argv[2]].join('\\n') + '\\n');\n");
     const profileRoot = resolve(sandbox.isolatedRoot, "profiles", "open-legal-workbench");
+    await configureModelSlots(profileRoot, {
+      schemaVersion: "1.0",
+      slots: Object.fromEntries(["primary", "research", "review", "fast", "vision", "goal_judge"].map((id) => [id, { provider: "fixture-provider", model: `fixture-${id}` }]))
+    });
+    const fakeHermes = resolve(sandbox.base, "fake-hermes.mjs");
+    await writeFile(fakeHermes, "process.stdout.write([process.env.HERMES_HOME, process.env.HOME, process.env.OLW_PRIMARY_PROVIDER, process.env.OLW_PRIMARY_MODEL, process.argv[2]].join('\\n') + '\\n');\n");
     const launched = spawnSync(process.execPath, [resolve(profileRoot, "scripts/olw-launch.mjs"), fakeHermes, "probe"], {
       encoding: "utf8",
       env: { ...process.env, HERMES_EXECUTABLE: process.execPath }
     });
     assert.equal(launched.status, 0, launched.stderr);
     const canonicalProfileRoot = await realpath(profileRoot);
-    assert.deepEqual(launched.stdout.trim().split("\n"), [canonicalProfileRoot, resolve(canonicalProfileRoot, "home"), "probe"]);
+    assert.deepEqual(launched.stdout.trim().split("\n"), [canonicalProfileRoot, resolve(canonicalProfileRoot, "home"), "fixture-provider", "fixture-primary", "probe"]);
     assert.equal(hash(await readFile(sandbox.neighbor)), sandbox.neighborHash);
   } finally {
     await cleanup(sandbox.base);

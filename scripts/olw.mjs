@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 import { atomicWriteFile } from "../runtime/profile/profile-state.mjs";
 import { installProfile, inspectProfile } from "./olw-profile.mjs";
 import { PackManager } from "../runtime/packs/pack-manager.mjs";
+import { configureModelSlots } from "../runtime/hermes/model-slots.mjs";
 
 async function exists(path) {
   try {
@@ -93,7 +94,13 @@ export async function runCli(argv = process.argv.slice(2)) {
     exactOptions(options, ["root"]);
     return new PackManager({ isolatedRoot: options.root }).verify();
   }
-  throw new Error("usage: olw <init|import-pack|activate-pack|rollback-pack|verify-packs> [options]");
+  if (options.command === "configure-models") {
+    exactOptions(options, ["root", "file"]);
+    const profileRoot = resolve(options.root, "profiles", "open-legal-workbench");
+    const configured = await configureModelSlots(profileRoot, JSON.parse(await readFile(resolve(options.file), "utf8")));
+    return { schemaVersion: "1.0", command: "configure-models", profileId: "open-legal-workbench", slots: Object.keys(configured.slots), ok: true };
+  }
+  throw new Error("usage: olw <init|configure-models|import-pack|activate-pack|rollback-pack|verify-packs> [options]");
 }
 
 const invoked = process.argv[1] ? resolve(process.argv[1]) : "";

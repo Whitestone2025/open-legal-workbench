@@ -10,13 +10,15 @@
   },
   "bin": {
     "olw": "scripts/olw",
-    "olw-render": "scripts/olw-render.mjs"
+    "olw-render": "scripts/olw-render.mjs",
+    "olw-desktop": "scripts/olw-desktop.mjs"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "profile:doctor": "node scripts/olw-profile.mjs doctor",
     "scan": "node scripts/scan-publication.mjs .",
     "documents:canary": "node scripts/verify-document-factory.mjs",
+    "hermes:canary": "node scripts/verify-hermes-runtime.mjs",
     "verify": "node scripts/verify-bootstrap.mjs && node --test tests/*.test.mjs && node scripts/scan-publication.mjs ."
   }
 }

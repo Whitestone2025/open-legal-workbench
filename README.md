@@ -24,6 +24,7 @@ The bootstrap currently provides:
 - five lawyer-owned pack types with quarantined import, exact activation and recoverable rollback;
 - a canonical-first document factory for deterministic HTML and DOCX plus governed PDF conversion;
 - stable anchors, semantic preservation, package-consistency checks, page floors and page-by-page visual QA.
+- an isolated Hermes Desktop application contract with six explicit model slots and an observe-only internal Browser boundary.
 
 ## Development installation
 
@@ -64,6 +65,8 @@ node scripts/olw-profile.mjs rollback --root <isolated-root> --backup <backup-id
 ```
 
 Hermes 0.20.0 also recognizes the repository as a native profile distribution. The dedicated lifecycle manager remains the required development path because it enforces the stronger one-firm/one-home boundary and produces integrity receipts.
+
+The supported interactive surface is a dedicated Hermes Desktop application. See [HERMES-DESKTOP-RUNTIME.md](docs/architecture/HERMES-DESKTOP-RUNTIME.md) for model configuration, Browser boundaries and desktop installation.
 
 ## Safety boundary
 

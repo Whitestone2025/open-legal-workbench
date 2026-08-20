@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { access } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { hermesModelEnvironment, loadModelSlots } from "../runtime/hermes/model-slots.mjs";
 
 const profileRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 try {
@@ -14,10 +15,19 @@ try {
 }
 
 if (process.exitCode !== 2) {
+  let modelEnvironment;
+  try {
+    modelEnvironment = hermesModelEnvironment(await loadModelSlots(profileRoot));
+  } catch (error) {
+    process.stderr.write(`${error.message}\nRun the model-slot configuration step before launching Hermes.\n`);
+    process.exitCode = 2;
+  }
+  if (process.exitCode === 2) process.exit();
   const executable = process.env.HERMES_EXECUTABLE || "hermes";
   const child = spawn(executable, process.argv.slice(2), {
     env: {
       ...process.env,
+      ...modelEnvironment,
       HERMES_HOME: profileRoot,
       HOME: resolve(profileRoot, "home")
     },
