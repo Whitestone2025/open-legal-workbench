@@ -123,11 +123,12 @@ test("Desktop environment pins profile, home, userData, workspace, source and mo
   }
 });
 
-test("Desktop subprocess environment drops unrelated credentials and keeps explicit OLW inputs", () => {
-  const result = isolatedProcessEnvironment({ PATH: "/bin", LANG: "en_US.UTF-8", OPENROUTER_API_KEY: "fixture", RANDOM_TOKEN: "fixture", OLW_GOG_KEYRING_PASSWORD: "fixture" }, { HERMES_HOME: "/isolated/profile" });
+test("Desktop subprocess environment drops unrelated credentials and blocks Google secrets", () => {
+  const result = isolatedProcessEnvironment({ PATH: "/bin", LANG: "en_US.UTF-8", OPENROUTER_API_KEY: "fixture", RANDOM_TOKEN: "fixture", OLW_GOG_KEYRING_PASSWORD: "fixture", GOOGLE_APPLICATION_CREDENTIALS: "/fake/creds.json" }, { HERMES_HOME: "/isolated/profile" });
   assert.equal(result.PATH, "/bin");
   assert.equal(result.HERMES_HOME, "/isolated/profile");
-  assert.equal(result.OLW_GOG_KEYRING_PASSWORD, "fixture");
+  assert.equal(Object.hasOwn(result, "OLW_GOG_KEYRING_PASSWORD"), false);
+  assert.equal(Object.hasOwn(result, "GOOGLE_APPLICATION_CREDENTIALS"), false);
   assert.equal(Object.hasOwn(result, "OPENROUTER_API_KEY"), false);
   assert.equal(Object.hasOwn(result, "RANDOM_TOKEN"), false);
 });

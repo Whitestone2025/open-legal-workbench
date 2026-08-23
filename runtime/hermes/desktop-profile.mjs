@@ -160,6 +160,12 @@ export async function doctorDesktop({ root, hermesSource }) {
   const paths = desktopPaths(root);
   const receipt = JSON.parse(await readFile(paths.receipt, "utf8"));
   const plist = resolve(paths.app, "Contents", "Info.plist");
+  // Check for auth.json in wrong location (root of profile instead of profiles/open-legal-workbench/)
+  const wrongAuthLocation = resolve(paths.root, "auth.json");
+  const correctAuthLocation = resolve(paths.profileRoot, "auth.json");
+  const wrongAuthExists = await exists(wrongAuthLocation);
+  const correctAuthExists = await exists(correctAuthLocation);
+  
   const checks = {
     profileInstalled: await exists(resolve(paths.profileRoot, ".olw-install.json")),
     appPresent: await exists(paths.app),
@@ -170,8 +176,9 @@ export async function doctorDesktop({ root, hermesSource }) {
     payloadPreserved: await hashFile(resolve(paths.app, "Contents", "Resources", "app.asar")) === receipt.sourceAsarSha256,
     modelSlotsConfigured: Boolean((await loadModelSlots(paths.profileRoot)).slots.primary),
     codeSignatureValid: spawnSync("codesign", ["--verify", "--deep", "--strict", paths.app]).status === 0,
-    hermesSourcePinned: receipt.hermesSource === resolve(hermesSource)
-    ,activeProfilePinned: await activeProfilePinned(paths)
+    hermesSourcePinned: receipt.hermesSource === resolve(hermesSource),
+    activeProfilePinned: await activeProfilePinned(paths),
+    authJsonLocation: !wrongAuthExists || correctAuthExists
   };
   return { schemaVersion: "1.0", app: paths.app, checks, ok: Object.values(checks).every(Boolean) };
 }
