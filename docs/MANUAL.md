@@ -320,7 +320,7 @@ sudo apt-get install poppler-utils
 
 Para más información:
 - [QUICKSTART.md](./QUICKSTART.md) - Guía rápida
-- [TROUBLESHOOTING.md](./TROUBLESHOOTING.md) - Solución de problemas avanzada
+- [TROUBLESHOOTING.md](./manuals/TROUBLESHOOTING.md) - Solución de problemas avanzada
 - [SECURITY-ARCHITECTURE.md](./SECURITY-ARCHITECTURE.md) - Arquitectura de seguridad
 - [SKILL-FACTORY.md](./SKILL-FACTORY.md) - Fábrica de skills
 

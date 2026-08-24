@@ -118,5 +118,5 @@ Instala LibreOffice desde https://www.libreoffice.org/ o configura la ruta manua
 
 - [Manual del abogado](./MANUAL.md)
 - [Arquitectura de seguridad](./SECURITY-ARCHITECTURE.md)
-- [Troubleshooting avanzado](./TROUBLESHOOTING.md)
+- [Troubleshooting avanzado](./manuals/TROUBLESHOOTING.md)
 - [Skill fábrica](./SKILL-FACTORY.md)

@@ -161,7 +161,7 @@ node scripts/olw.mjs revert-google-migration --root ./mi-firma
 
 - [QUICKSTART.md](./docs/QUICKSTART.md) - Guía rápida
 - [MANUAL.md](./docs/MANUAL.md) - Manual completo del abogado
-- [TROUBLESHOOTING.md](./docs/TROUBLESHOOTING.md) - Solución de problemas
+- [TROUBLESHOOTING.md](./docs/manuals/TROUBLESHOOTING.md) - Solución de problemas
 - [SECURITY-ARCHITECTURE.md](./docs/SECURITY-ARCHITECTURE.md) - Arquitectura de seguridad
 - [SKILL-FACTORY.md](./docs/SKILL-FACTORY.md) - Fábrica de skills
 
